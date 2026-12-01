@@ -6,7 +6,7 @@ GitHub のプロフィール（https://github.com/kotaooka ）に出る README �
 
 1. `scripts/fetch.mjs`：GitHub の REST API から公開リポジトリ・言語・本人のコミットを集め、QC Workbench の `index.html` を読んで `data.json` に書く
 2. `scripts/render.mjs`：`data.json` から `README.md` と `assets/*.svg`（明・暗の 2 種）を作る。ガラスの見た目と配色は `scripts/glass.mjs`
-3. `.github/workflows/update.yml`：毎日 05:47（JST）ごろに 1・2 を動かし、変わっていればボット名義でコミットする
+3. `.github/workflows/update.yml`：毎日 05:47（JST）ごろに 1 を動かし、描画のテスト（`test/render.test.mjs`）を通してから 2 を動かし、変わっていればボット名義でコミットする。テストに失敗した日は更新せず、前の README のまま残る
 
 README の並びは、ヒーロー（名前と週ごとのコミットの面グラフ）→ 連絡先のリンク → 作ったもの → QC Workbench の帯 → すべてのリポジトリへの帯 → 活動の記録 → 最近の更新 → 支援リンク。
 
