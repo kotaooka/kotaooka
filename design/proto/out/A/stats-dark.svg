@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" role="img" aria-label="活動の記録：直近12週のコミット 729、公開中のツール 14">
+<defs><radialGradient id="gb0"><stop offset="0" stop-color="#2c56ff" stop-opacity="0.9"/><stop offset=".55" stop-color="#2c56ff" stop-opacity="0.405"/><stop offset="1" stop-color="#2c56ff" stop-opacity="0"/></radialGradient><radialGradient id="gb1"><stop offset="0" stop-color="#7a3cff" stop-opacity="0.9"/><stop offset=".55" stop-color="#7a3cff" stop-opacity="0.405"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient><radialGradient id="gb2"><stop offset="0" stop-color="#00b2d6" stop-opacity="0.9"/><stop offset=".55" stop-color="#00b2d6" stop-opacity="0.405"/><stop offset="1" stop-color="#00b2d6" stop-opacity="0"/></radialGradient><radialGradient id="gb3"><stop offset="0" stop-color="#ff3d8b" stop-opacity="0.9"/><stop offset=".55" stop-color="#ff3d8b" stop-opacity="0.405"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
+<clipPath id="gco"><rect width="840" height="264" rx="24"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="824" height="248" rx="16"/></clipPath>
+<filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="824" height="248" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="n"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+<feDisplacementMap in="b" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="d" type="saturate" values="1.4"/>
+</filter>
+<linearGradient id="grim" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".7" stop-color="#7d8cff" stop-opacity=".1"/><stop offset="1" stop-color="#7d8cff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+.o0{animation:o0 11s ease-in-out infinite alternate}
+.o1{animation:o1 14s ease-in-out infinite alternate}
+.o2{animation:o2 9s ease-in-out infinite alternate}
+.o3{animation:o3 16s ease-in-out infinite alternate}
+@keyframes o0{50%{transform:translate(168px,92.4px)}100%{transform:translate(268.8px,-37px)}}
+@keyframes o1{50%{transform:translate(-201.6px,-92.4px)}100%{transform:translate(134.4px,-55.4px)}}
+@keyframes o2{50%{transform:translate(-235.2px,110.9px)}100%{transform:translate(-100.8px,27.7px)}}
+@keyframes o3{50%{transform:translate(218.4px,-73.9px)}100%{transform:translate(-168px,64.7px)}}
+.sheen{animation:sheen 7s cubic-bezier(.45,0,.2,1) 1s infinite}
+@keyframes sheen{0%{transform:translateX(-390px) skewX(-20deg)}45%,100%{transform:translateX(1100px) skewX(-20deg)}}.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}@keyframes hb{from{transform:scaleX(0)}}
+.n{display:none}
+@media (max-width:600px){.w{display:none}.n{display:inline}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#gco)"><rect width="840" height="264" fill="#060819"/><circle class="o0" cx="100.8" cy="39.6" r="321.6" fill="url(#gb0)"/><circle class="o1" cx="420" cy="264" r="321.6" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="26.4" r="321.6" fill="url(#gb2)"/><circle class="o3" cx="294" cy="145.2" r="225.1" fill="url(#gb3)"/><path d="M0 0V264M28 0V264M56 0V264M84 0V264M112 0V264M140 0V264M168 0V264M196 0V264M224 0V264M252 0V264M280 0V264M308 0V264M336 0V264M364 0V264M392 0V264M420 0V264M448 0V264M476 0V264M504 0V264M532 0V264M560 0V264M588 0V264M616 0V264M644 0V264M672 0V264M700 0V264M728 0V264M756 0V264M784 0V264M812 0V264M840 0V264M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840M0 252H840" stroke="#ffffff" stroke-opacity="0.1" stroke-width=".8" fill="none"/></g>
+<rect x="9" y="12" width="822" height="246" rx="16" fill="#000000" fill-opacity=".16"/>
+<g clip-path="url(#gci)"><g filter="url(#grf)"><circle class="o0" cx="100.8" cy="39.6" r="321.6" fill="url(#gb0)"/><circle class="o1" cx="420" cy="264" r="321.6" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="26.4" r="321.6" fill="url(#gb2)"/><circle class="o3" cx="294" cy="145.2" r="225.1" fill="url(#gb3)"/><path d="M0 0V264M28 0V264M56 0V264M84 0V264M112 0V264M140 0V264M168 0V264M196 0V264M224 0V264M252 0V264M280 0V264M308 0V264M336 0V264M364 0V264M392 0V264M420 0V264M448 0V264M476 0V264M504 0V264M532 0V264M560 0V264M588 0V264M616 0V264M644 0V264M672 0V264M700 0V264M728 0V264M756 0V264M784 0V264M812 0V264M840 0V264M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840M0 252H840" stroke="#ffffff" stroke-opacity="0.1" stroke-width=".8" fill="none"/></g><rect width="840" height="264" fill="#0a0e26" fill-opacity="0.44"/>
+<rect x="8" y="8" width="824" height="70" fill="url(#ghl)"/></g>
+<g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
+<text x="32" y="50" font-size="18" font-weight="700" fill="#eef1ff">活動の記録</text>
+<text x="808" y="50" font-size="12" fill="#8b94b9" text-anchor="end"><tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace">2026-12-01 18:36</tspan> 時点</text>
+<text x="32" y="96" font-size="14" fill="#b8c0de">直近12週のコミット</text><text x="32" y="138" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#94b2ff" letter-spacing="-1">729</text><text x="240" y="96" font-size="14" fill="#b8c0de">直近7日</text><text x="240" y="138" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">46</text><text x="32" y="184" font-size="14" fill="#b8c0de">公開中のツール</text><text x="32" y="226" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">14</text><text x="240" y="184" font-size="14" fill="#b8c0de">これまでのコミット</text><text x="240" y="226" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">849</text>
+<line x1="448" y1="80" x2="448" y2="232" stroke="rgba(255,255,255,.12)"/>
+<text x="480" y="96" font-size="14" fill="#b8c0de">JavaScript</text>
+<rect x="584" y="87" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.20s" x="584" y="87" width="160" height="8" rx="4" fill="#6f95ff"/>
+<text x="808" y="96" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">40.2%</text><text x="480" y="124" font-size="14" fill="#b8c0de">HTML</text>
+<rect x="584" y="115" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.30s" x="584" y="115" width="153.6" height="8" rx="4" fill="#ff6f9a"/>
+<text x="808" y="124" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">38.6%</text><text x="480" y="152" font-size="14" fill="#b8c0de">Python</text>
+<rect x="584" y="143" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.40s" x="584" y="143" width="50.5" height="8" rx="4" fill="#2fd1b3"/>
+<text x="808" y="152" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">12.7%</text><text x="480" y="180" font-size="14" fill="#b8c0de">Kotlin</text>
+<rect x="584" y="171" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.50s" x="584" y="171" width="23.5" height="8" rx="4" fill="#a98bff"/>
+<text x="808" y="180" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">5.9%</text><text x="480" y="208" font-size="14" fill="#b8c0de">その他</text>
+<rect x="584" y="199" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.60s" x="584" y="199" width="10.3" height="8" rx="4" fill="#8b94b9"/>
+<text x="808" y="208" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">2.6%</text>
+<text x="480" y="232" font-size="12" fill="#8b94b9">2024-02 から、30 のリポジトリで</text>
+</g>
+<g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
+<text x="32" y="80" font-size="28" fill="#b8c0de">12週のコミット</text><text x="32" y="170" font-size="84" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#94b2ff">729</text><text x="432" y="80" font-size="28" fill="#b8c0de">直近7日</text><text x="432" y="170" font-size="84" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff">46</text>
+<text x="32" y="224" font-size="26" fill="#8b94b9">JavaScript 40%・HTML 39%</text>
+</g>
+<g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="260" height="324" fill="url(#gsh)"/></g>
+<rect x="8.5" y="8.5" width="823" height="247" rx="16" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
+
+</svg>
