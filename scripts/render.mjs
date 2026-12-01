@@ -13,7 +13,8 @@ const F_NUM = `'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace`
 const F_DISP = `'Segoe UI Variable Display','SF Pro Display','Inter Display','Inter','Segoe UI',${F_UI}`;
 const T = { disp: 76, num: 38, head: 18, body: 14, note: 12 };
 
-const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const XML_BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+const esc = s => String(s).replace(/[\t\n\r]/g, " ").replace(XML_BAD, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const f1 = n => +n.toFixed(1);
 function textWidth(s, size, mono = false) {
   let w = 0;

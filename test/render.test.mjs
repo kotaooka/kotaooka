@@ -127,3 +127,14 @@ test("動きを減らす設定のときは、斜めの光の帯を出さない",
     assert.match(reduce, /\.sheen\{display:none\}/, n);
   }
 });
+
+test("XML で使えない文字（制御文字など）が入っても画像が壊れない", async () => {
+  const data = makeData({ repos: 2 });
+  data.commits[0].message = "a\bb\u0001c￿d\te";
+  data.repos[1].description = "説明\u0007です";
+  const { md, svgs } = await render(data, { recentCount: 2 });
+  for (const [n, s] of Object.entries({ ...svgs, "README.md": md })) {
+    assert.doesNotMatch(s, /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/, n);
+  }
+  assert.match(svgs["history-light.svg"], />abcd e</);
+});
