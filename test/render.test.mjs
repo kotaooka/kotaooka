@@ -99,7 +99,8 @@ test("直近 12 週のコミットが 0 件でも数値が壊れない", async (
 test("長い名前・説明・コミットの文は「…」で切る", async () => {
   const { svgs } = await render(makeData({ longName: true }));
   const tile = Object.entries(svgs).find(([n]) => n.startsWith("tile-a-very-long") && n.endsWith("-light.svg"))[1];
-  assert.match(tile, /…/);
+  assert.match(tile, /font-weight="700"[^>]*>a-very-long[^<]*…<\/text>/);
+  assert.doesNotMatch(tile, /keeps-going-and-going-for-testing<\/text>/);
   assert.match(svgs["history-light.svg"], /x{20,}…/);
 });
 
@@ -107,5 +108,22 @@ test("文字は 12px 以上（スマホ用の大きな字は別）", async () =>
   const { svgs } = await render(makeData());
   for (const [n, s] of Object.entries(svgs)) {
     for (const m of s.matchAll(/font-size="([\d.]+)"/g)) assert.ok(+m[1] >= 12, `${n}: ${m[1]}px`);
+  }
+});
+
+test("言語も図も無いリポジトリは、意味の無い文字ではなく記号を出す", async () => {
+  const data = makeData({ repos: 1 });
+  data.repos[1].language = null;
+  const { svgs } = await render(data, { recentCount: 1 });
+  const tile = svgs["tile-tool-0-light.svg"];
+  assert.match(tile, />&lt;\/&gt;</);
+  assert.doesNotMatch(tile, />re</);
+});
+
+test("動きを減らす設定のときは、斜めの光の帯を出さない", async () => {
+  const { svgs } = await render(makeData());
+  for (const [n, s] of Object.entries(svgs)) {
+    const reduce = s.match(/@media \(prefers-reduced-motion: reduce\)\{([^\n]*)\}/)[1];
+    assert.match(reduce, /\.sheen\{display:none\}/, n);
   }
 });

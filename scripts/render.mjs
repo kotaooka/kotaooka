@@ -128,7 +128,7 @@ function doc(mode, W, H, label, parts, narrowPx = 600) {
 <style>${g.css}${p.css || ""}
 .n{display:none}
 @media (max-width: ${narrowPx}px){.w{display:none}.n{display:inline}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.sheen{display:none}}
 </style>
 ${g.back}
 ${p.body}
@@ -146,7 +146,7 @@ function glyph(t, tool, x, y, w, h) {
     const s = Math.min(w / 132, h / 88) * .9;
     return `<svg x="${f1(x + (w - 132 * s) / 2)}" y="${f1(y + (h - 88 * s) / 2)}" width="${f1(132 * s)}" height="${f1(88 * s)}" viewBox="0 0 132 88" overflow="visible"><g color="${t.accent}">${figSvg(tool.fig, t)}</g></svg>`;
   }
-  const ab = ABBR[tool.lang] || (tool.lang || "re").slice(0, 2);
+  const ab = tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>";
   const fs = Math.min(h * .4, w * .34);
   return `<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2)}" font-size="${f1(fs)}" font-weight="600" font-family="${F_NUM}" fill="${t.accent}" text-anchor="middle">${esc(ab)}</text>
 <text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2 + 18)}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="middle">${esc(clip(tool.lang || "", T.note, w - 12, true))}</text>`;
