@@ -115,7 +115,7 @@ test("言語も図も無いリポジトリは、意味の無い文字ではな�
   const data = makeData({ repos: 1 });
   data.repos[1].language = null;
   const { svgs } = await render(data, { recentCount: 1 });
-  const tile = svgs["tile-tool-0-light.svg"];
+  const tile = svgs["tile-tool-0-840-light.svg"];
   assert.match(tile, />&lt;\/&gt;</);
   assert.doesNotMatch(tile, />re</);
 });
@@ -175,4 +175,14 @@ test("すべてのリポジトリへの帯を QC Workbench の帯の下に置き
   assert.ok(qc < repos && repos < stats);
   assert.match(md, /<a href="https:\/\/github\.com\/kotaooka\?tab=repositories"><picture>[^]*?repos-light/);
   assert.match(svgs["repos-light.svg"], new RegExp(`公開 ${data.repos.length} 件`));
+});
+
+test("タイルのファイル名に幅を入れる（位置が入れ替わっても古い形の画像が混ざらない）", async () => {
+  const { md, svgs } = await render(makeData({ repos: 3 }), { recentCount: 3 });
+  const names = [...md.matchAll(/assets\/(tile-[^"?]+)-light\.svg/g)].map(m => m[1]);
+  assert.equal(names.length, 3);
+  assert.match(names[0], /-840$/);
+  assert.match(names[1], /-412$/);
+  assert.match(names[2], /-412$/);
+  for (const n of names) assert.ok(svgs[`${n}-light.svg`] && svgs[`${n}-dark.svg`], n);
 });
