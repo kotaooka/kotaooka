@@ -333,7 +333,7 @@ for (const mode of ["light", "dark"]) {
   links.forEach((l, i) => { files[`link-${l.key}-${mode}.svg`] = linkCard(mode, l, linkWidths[i]); });
   files[`stats-${mode}.svg`] = stats(mode);
   files[`history-${mode}.svg`] = history(mode);
-  works.forEach((tool, i) => { files[`tile-${tool.key}-${mode}.svg`] = tile(mode, tool, widths[i]); });
+  works.forEach((tool, i) => { files[`tile-${tool.key}-${widths[i]}-${mode}.svg`] = tile(mode, tool, widths[i]); });
 }
 for (const [name, svg] of Object.entries(files)) await writeFile(new URL(name, out), svg);
 
@@ -348,7 +348,7 @@ ${pic("hero", OWNER)}
 ${links.length ? `\n<p>${links.map((l, i) => link(l.url, pic(`link-${l.key}`, `${l.label}：${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
 ### 作ったもの
 
-<p>${works.map((tool, i) => link(tool.open, pic(`tile-${tool.key}`, `${tool.name}：${tool.desc}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, pic("qc", `QC Workbench：${portalLead}`))}${link(reposUrl, pic("repos", `GitHub のリポジトリ：公開 ${data.repos.length} 件`))}</p>
+<p>${works.map((tool, i) => link(tool.open, pic(`tile-${tool.key}-${widths[i]}`, `${tool.name}：${tool.desc}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, pic("qc", `QC Workbench：${portalLead}`))}${link(reposUrl, pic("repos", `GitHub のリポジトリ：公開 ${data.repos.length} 件`))}</p>
 
 <p>${pic("stats", "活動の記録")}${pic("history", "最近の更新")}</p>
 `;
