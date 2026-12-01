@@ -1,58 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-label="活動の記録：直近12週のコミット 721、公開中のツール 14">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" role="img" aria-label="活動の記録：直近12週のコミット 738、公開中のツール 14">
+<defs><radialGradient id="gb0"><stop offset="0" stop-color="#2c56ff" stop-opacity="0.9"/><stop offset=".55" stop-color="#2c56ff" stop-opacity="0.4"/><stop offset="1" stop-color="#2c56ff" stop-opacity="0"/></radialGradient><radialGradient id="gb1"><stop offset="0" stop-color="#7a3cff" stop-opacity="0.9"/><stop offset=".55" stop-color="#7a3cff" stop-opacity="0.4"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient><radialGradient id="gb2"><stop offset="0" stop-color="#00b2d6" stop-opacity="0.9"/><stop offset=".55" stop-color="#00b2d6" stop-opacity="0.4"/><stop offset="1" stop-color="#00b2d6" stop-opacity="0"/></radialGradient><radialGradient id="gb3"><stop offset="0" stop-color="#ff3d8b" stop-opacity="0.9"/><stop offset=".55" stop-color="#ff3d8b" stop-opacity="0.4"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
+<clipPath id="gco"><rect width="840" height="264" rx="24"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="824" height="248" rx="16"/></clipPath>
+<filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="824" height="248" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="n"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+<feDisplacementMap in="b" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="d" type="saturate" values="1.4"/>
+</filter>
+<linearGradient id="grim" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".7" stop-color="#7d8cff" stop-opacity=".1"/><stop offset="1" stop-color="#7d8cff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 <style>
-.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
-.seg{animation:ring .7s ease-out both}
-.cell{animation:pop .3s ease-out both}
-[data-today]{animation:grow .5s cubic-bezier(.2,.7,.2,1) both,blink 2.4s 1.2s ease-in-out infinite}
-@keyframes blink{50%{opacity:.35}}
-@keyframes grow{from{transform:scaleY(0)}}
-@keyframes ring{from{stroke-dasharray:0 100}}
-@keyframes pop{from{opacity:0}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.o0{animation:o0 11s ease-in-out infinite alternate}
+.o1{animation:o1 14s ease-in-out infinite alternate}
+.o2{animation:o2 9s ease-in-out infinite alternate}
+.o3{animation:o3 16s ease-in-out infinite alternate}
+@keyframes o0{50%{transform:translate(168px,92.4px)}100%{transform:translate(268.8px,-37px)}}
+@keyframes o1{50%{transform:translate(-201.6px,-92.4px)}100%{transform:translate(134.4px,-55.4px)}}
+@keyframes o2{50%{transform:translate(-235.2px,110.9px)}100%{transform:translate(-100.8px,27.7px)}}
+@keyframes o3{50%{transform:translate(218.4px,-73.9px)}100%{transform:translate(-168px,64.7px)}}
+.sheen{animation:sheen 7s cubic-bezier(.45,0,.2,1) 1s infinite}
+@keyframes sheen{0%{transform:translateX(-390px) skewX(-20deg)}45%,100%{transform:translateX(1100px) skewX(-20deg)}}
+.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}
+@keyframes hb{from{transform:scaleX(0)}}
 .n{display:none}
 @media (max-width: 600px){.w{display:none}.n{display:inline}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.sheen{display:none}}
 </style>
-<rect x=".5" y=".5" width="839" height="389" rx="10" fill="#19212a" stroke="#2b3641"/>
-<g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
-  <text x="24" y="54" font-size="32" font-weight="700" fill="#e6ecf2">活動の記録</text>
-  <text x="816" y="54" font-size="22" fill="#7d8996" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace">2026-12-01</text>
-  <text x="24" y="116" font-size="24" fill="#a9b5c1">直近12週のコミット</text>
-  <text x="24" y="186" font-size="64" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#6ba6df">721</text><text x="428" y="116" font-size="24" fill="#a9b5c1">直近7日</text>
-  <text x="428" y="186" font-size="64" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#e6ecf2">42</text>
-  <text x="24" y="246" font-size="24" fill="#a9b5c1">公開中のツール</text>
-  <text x="24" y="316" font-size="64" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#e6ecf2">14</text><text x="428" y="246" font-size="24" fill="#a9b5c1">これまでのコミット</text>
-  <text x="428" y="316" font-size="64" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#e6ecf2">841</text>
-  <text x="24" y="368" font-size="24" fill="#7d8996">主な言語　<tspan fill="#a9b5c1">JavaScript 40%・HTML 39%</tspan></text>
-</g>
+<g clip-path="url(#gco)"><rect width="840" height="264" fill="#060819"/><circle class="o0" cx="100.8" cy="39.6" r="321.6" fill="url(#gb0)"/><circle class="o1" cx="420" cy="264" r="321.6" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="26.4" r="321.6" fill="url(#gb2)"/><circle class="o3" cx="294" cy="145.2" r="225.1" fill="url(#gb3)"/><path d="M0 0V264M28 0V264M56 0V264M84 0V264M112 0V264M140 0V264M168 0V264M196 0V264M224 0V264M252 0V264M280 0V264M308 0V264M336 0V264M364 0V264M392 0V264M420 0V264M448 0V264M476 0V264M504 0V264M532 0V264M560 0V264M588 0V264M616 0V264M644 0V264M672 0V264M700 0V264M728 0V264M756 0V264M784 0V264M812 0V264M840 0V264M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840M0 252H840" stroke="#ffffff" stroke-opacity="0.1" stroke-width=".8" fill="none"/></g>
+<rect x="9" y="12" width="822" height="246" rx="16" fill="#000000" fill-opacity=".16"/>
+<g clip-path="url(#gci)"><rect x="8" y="8" width="824" height="248" fill="#060819"/><circle class="o0" cx="100.8" cy="39.6" r="321.6" fill="url(#gb0)"/><circle class="o1" cx="420" cy="264" r="321.6" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="26.4" r="321.6" fill="url(#gb2)"/><circle class="o3" cx="294" cy="145.2" r="225.1" fill="url(#gb3)"/><g filter="url(#grf)"><path d="M0 0V264M28 0V264M56 0V264M84 0V264M112 0V264M140 0V264M168 0V264M196 0V264M224 0V264M252 0V264M280 0V264M308 0V264M336 0V264M364 0V264M392 0V264M420 0V264M448 0V264M476 0V264M504 0V264M532 0V264M560 0V264M588 0V264M616 0V264M644 0V264M672 0V264M700 0V264M728 0V264M756 0V264M784 0V264M812 0V264M840 0V264M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840M0 252H840" stroke="#ffffff" stroke-opacity="0.1" stroke-width=".8" fill="none"/></g><rect width="840" height="264" fill="#0a0e26" fill-opacity="0.44"/>
+<rect x="8" y="8" width="824" height="70" fill="url(#ghl)"/></g>
 <g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
-  <text x="24" y="40" font-size="16" font-weight="700" fill="#e6ecf2">活動の記録</text>
-  <text x="816" y="40" font-size="12" fill="#7d8996" text-anchor="end"><tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace">2026-12-01 18:36</tspan> 時点</text>
-  <line x1="556" y1="72" x2="556" y2="282" stroke="#2b3641"/>
-  
-  <text x="24" y="84" font-size="13" fill="#a9b5c1">直近12週のコミット</text>
-  <text x="24" y="118" font-size="32" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#e6ecf2">721</text>
-  <text x="93.6" y="117" font-size="12.5" fill="#7d8996">直近7日 <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace">42</tspan></text>
-  <rect x="29.0" y="260" width="32.7" height="2" fill="#2b3641"/><rect x="71.7" y="260" width="32.7" height="2" fill="#2b3641"/><rect x="114.3" y="260" width="32.7" height="2" fill="#2b3641"/><rect class="bar" style="animation-delay:0.15s" x="157.0" y="258.0" width="32.7" height="4.0" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="173.3" y="252.0" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.20s" x="199.7" y="199.9" width="32.7" height="62.1" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="216.0" y="193.9" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">128</text><rect class="bar" style="animation-delay:0.25s" x="242.3" y="132.0" width="32.7" height="130.0" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="258.7" y="126.0" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">268</text><rect class="bar" style="animation-delay:0.30s" x="285.0" y="231.4" width="32.7" height="30.6" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="301.3" y="225.4" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">63</text><rect class="bar" style="animation-delay:0.35s" x="327.7" y="248.4" width="32.7" height="13.6" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="344.0" y="242.4" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">28</text><rect x="370.3" y="260" width="32.7" height="2" fill="#2b3641"/><rect class="bar" style="animation-delay:0.45s" x="413.0" y="230.0" width="32.7" height="32.0" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="429.3" y="224.0" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">66</text><rect class="bar" style="animation-delay:0.50s" x="455.7" y="200.9" width="32.7" height="61.1" rx="3" fill="#3987e5" fill-opacity="0.55"/><text x="472.0" y="194.9" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">126</text><rect class="bar" style="animation-delay:0.55s" x="498.3" y="242.1" width="32.7" height="19.9" rx="3" fill="#6ba6df" fill-opacity="1" data-today="1"/><text x="514.7" y="236.1" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#6ba6df" text-anchor="middle">41</text>
-  <line x1="24" y1="262" x2="536" y2="262" stroke="#2b3641"/>
-  <text x="45.3" y="282" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">09-09</text><text x="301.3" y="282" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="middle">10-21</text><text x="514.7" y="282" font-size="11" fill="#6ba6df" text-anchor="middle">今週</text>
-  <text x="574" y="84" font-size="13" fill="#a9b5c1">使っている言語</text>
-  <circle cx="628" cy="190" r="46" fill="none" stroke="#11161b" stroke-width="16"/>
-  <circle class="seg" style="animation-delay:0.30s" cx="628" cy="190" r="46" pathLength="100" fill="none" stroke="#3987e5" stroke-width="16" stroke-dasharray="39.57 100" stroke-dashoffset="0.00" transform="rotate(-90 628 190)"/><circle class="seg" style="animation-delay:0.42s" cx="628" cy="190" r="46" pathLength="100" fill="none" stroke="#d95926" stroke-width="16" stroke-dasharray="38.02 100" stroke-dashoffset="-40.17" transform="rotate(-90 628 190)"/><circle class="seg" style="animation-delay:0.54s" cx="628" cy="190" r="46" pathLength="100" fill="none" stroke="#199e70" stroke-width="16" stroke-dasharray="12.08 100" stroke-dashoffset="-78.79" transform="rotate(-90 628 190)"/><circle class="seg" style="animation-delay:0.66s" cx="628" cy="190" r="46" pathLength="100" fill="none" stroke="#a07ae0" stroke-width="16" stroke-dasharray="5.32 100" stroke-dashoffset="-91.47" transform="rotate(-90 628 190)"/><circle class="seg" style="animation-delay:0.78s" cx="628" cy="190" r="46" pathLength="100" fill="none" stroke="#7d8996" stroke-width="16" stroke-dasharray="2.01 100" stroke-dashoffset="-97.39" transform="rotate(-90 628 190)"/>
-  <circle cx="694" cy="128" r="4.5" fill="#3987e5"/>
-<text x="706" y="132" font-size="12.5" fill="#a9b5c1">JavaScript</text>
-<text x="816" y="132" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="end">40.2%</text><circle cx="694" cy="154" r="4.5" fill="#d95926"/>
-<text x="706" y="158" font-size="12.5" fill="#a9b5c1">HTML</text>
-<text x="816" y="158" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="end">38.6%</text><circle cx="694" cy="180" r="4.5" fill="#199e70"/>
-<text x="706" y="184" font-size="12.5" fill="#a9b5c1">Python</text>
-<text x="816" y="184" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="end">12.7%</text><circle cx="694" cy="206" r="4.5" fill="#a07ae0"/>
-<text x="706" y="210" font-size="12.5" fill="#a9b5c1">Kotlin</text>
-<text x="816" y="210" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="end">5.9%</text><circle cx="694" cy="232" r="4.5" fill="#7d8996"/>
-<text x="706" y="236" font-size="12.5" fill="#a9b5c1">その他</text>
-<text x="816" y="236" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996" text-anchor="end">2.6%</text>
-  <line x1="24" y1="300" x2="816" y2="300" stroke="#2b3641"/>
-  <text x="24" y="318" font-size="13" fill="#a9b5c1">公開中のツール <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" font-weight="600" fill="#e6ecf2">14</tspan></text>
-  <rect class="cell" style="animation-delay:0.60s" x="24" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.64s" x="44" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.68s" x="64" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.72s" x="84" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.76s" x="104" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.80s" x="124" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.84s" x="144" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.88s" x="164" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.92s" x="184" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:0.96s" x="204" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:1.00s" x="224" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:1.04s" x="244" y="328" width="16" height="16" rx="3" fill="#7d8996"/><rect class="cell" style="animation-delay:1.08s" x="264" y="328" width="16" height="16" rx="3" fill="#199e70"/><rect class="cell" style="animation-delay:1.12s" x="284" y="328" width="16" height="16" rx="3" fill="#199e70"/><circle cx="28" cy="362" r="4.5" fill="#7d8996"/><text x="38" y="366" font-size="12" fill="#a9b5c1">データ解析（統計） <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996">5</tspan></text><circle cx="176.8" cy="362" r="4.5" fill="#7d8996"/><text x="186.8" y="366" font-size="12" fill="#a9b5c1">工学計算（寸法・機構・色） <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996">7</tspan></text><circle cx="373.6" cy="362" r="4.5" fill="#199e70"/><text x="383.6" y="366" font-size="12" fill="#a9b5c1">問題集 <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#7d8996">2</tspan></text>
-  <text x="816" y="318" font-size="13" fill="#a9b5c1" text-anchor="end">これまでのコミット <tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" font-weight="600" fill="#e6ecf2">841</tspan></text>
-  <text x="816" y="340" font-size="12" fill="#7d8996" text-anchor="end">2024-02 から、30 のリポジトリで</text>
+<text x="32" y="50" font-size="18" font-weight="700" fill="#eef1ff">活動の記録</text>
+<text x="808" y="50" font-size="12" fill="#8b94b9" text-anchor="end"><tspan font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace">2026-12-01 20:54</tspan> 時点</text>
+<text x="32" y="96" font-size="14" fill="#b8c0de">直近12週のコミット</text><text x="32" y="138" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#94b2ff" letter-spacing="-1">738</text><text x="240" y="96" font-size="14" fill="#b8c0de">直近7日</text><text x="240" y="138" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">59</text><text x="32" y="184" font-size="14" fill="#b8c0de">公開中のツール</text><text x="32" y="226" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">14</text><text x="240" y="184" font-size="14" fill="#b8c0de">これまでのコミット</text><text x="240" y="226" font-size="38" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff" letter-spacing="-1">858</text>
+<line x1="448" y1="80" x2="448" y2="232" stroke="rgba(255,255,255,.12)"/>
+<text x="480" y="96" font-size="14" fill="#b8c0de">JavaScript</text>
+<rect x="584" y="87" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.20s" x="584" y="87" width="160" height="8" rx="4" fill="#6f95ff"/>
+<text x="808" y="96" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">40.0%</text><text x="480" y="124" font-size="14" fill="#b8c0de">HTML</text>
+<rect x="584" y="115" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.30s" x="584" y="115" width="154.8" height="8" rx="4" fill="#ff6f9a"/>
+<text x="808" y="124" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">38.7%</text><text x="480" y="152" font-size="14" fill="#b8c0de">Python</text>
+<rect x="584" y="143" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.40s" x="584" y="143" width="50.8" height="8" rx="4" fill="#2fd1b3"/>
+<text x="808" y="152" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">12.7%</text><text x="480" y="180" font-size="14" fill="#b8c0de">Kotlin</text>
+<rect x="584" y="171" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.50s" x="584" y="171" width="23.8" height="8" rx="4" fill="#a98bff"/>
+<text x="808" y="180" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">5.9%</text><text x="480" y="208" font-size="14" fill="#b8c0de">その他</text>
+<rect x="584" y="199" width="160" height="8" rx="4" fill="rgba(4,6,22,.5)"/>
+<rect class="hb" style="animation-delay:0.60s" x="584" y="199" width="10.4" height="8" rx="4" fill="#8b94b9"/>
+<text x="808" y="208" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">2.6%</text>
+<text x="480" y="232" font-size="12" fill="#8b94b9">2024-02 から、30 のリポジトリで</text>
 </g>
+<g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
+<text x="32" y="80" font-size="28" fill="#b8c0de">12週のコミット</text><text x="32" y="170" font-size="84" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#94b2ff">738</text>
+<text x="432" y="80" font-size="28" fill="#b8c0de">直近7日</text><text x="432" y="170" font-size="84" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#eef1ff">59</text>
+<text x="32" y="224" font-size="26" fill="#8b94b9">JavaScript 40%・HTML 39%</text>
+</g>
+<g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="260" height="324" fill="url(#gsh)"/></g>
+<rect x="8.5" y="8.5" width="823" height="247" rx="16" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
 </svg>

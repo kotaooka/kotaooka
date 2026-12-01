@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240" role="img" aria-label="kotaooka">
+<defs><radialGradient id="gb0"><stop offset="0" stop-color="#5b8cff" stop-opacity="0.95"/><stop offset=".55" stop-color="#5b8cff" stop-opacity="0.4"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient><radialGradient id="gb1"><stop offset="0" stop-color="#a07bff" stop-opacity="0.95"/><stop offset=".55" stop-color="#a07bff" stop-opacity="0.4"/><stop offset="1" stop-color="#a07bff" stop-opacity="0"/></radialGradient><radialGradient id="gb2"><stop offset="0" stop-color="#38d0ee" stop-opacity="0.95"/><stop offset=".55" stop-color="#38d0ee" stop-opacity="0.4"/><stop offset="1" stop-color="#38d0ee" stop-opacity="0"/></radialGradient><radialGradient id="gb3"><stop offset="0" stop-color="#ff7ab8" stop-opacity="0.95"/><stop offset=".55" stop-color="#ff7ab8" stop-opacity="0.4"/><stop offset="1" stop-color="#ff7ab8" stop-opacity="0"/></radialGradient>
+<clipPath id="gco"><rect width="840" height="240" rx="24"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="824" height="224" rx="16"/></clipPath>
+<filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="824" height="224" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="n"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+<feDisplacementMap in="b" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="d" type="saturate" values="1.5"/>
+</filter>
+<linearGradient id="grim" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".7" stop-color="#6b7fd6" stop-opacity=".1"/><stop offset="1" stop-color="#6b7fd6" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3352d0"/><stop offset="1" stop-color="#7a4fe0"/></linearGradient>
+<linearGradient id="lh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<clipPath id="ac"><rect class="wipe" x="528" y="24" width="288" height="192"/></clipPath></defs>
+<style>
+.o0{animation:o0 11s ease-in-out infinite alternate}
+.o1{animation:o1 14s ease-in-out infinite alternate}
+.o2{animation:o2 9s ease-in-out infinite alternate}
+.o3{animation:o3 16s ease-in-out infinite alternate}
+@keyframes o0{50%{transform:translate(168px,84px)}100%{transform:translate(268.8px,-33.6px)}}
+@keyframes o1{50%{transform:translate(-201.6px,-84px)}100%{transform:translate(134.4px,-50.4px)}}
+@keyframes o2{50%{transform:translate(-235.2px,100.8px)}100%{transform:translate(-100.8px,25.2px)}}
+@keyframes o3{50%{transform:translate(218.4px,-67.2px)}100%{transform:translate(-168px,58.8px)}}
+.sheen{animation:sheen 7s cubic-bezier(.45,0,.2,1) 1s infinite}
+@keyframes sheen{0%{transform:translateX(-390px) skewX(-20deg)}45%,100%{transform:translateX(1100px) skewX(-20deg)}}
+.wipe{transform-box:fill-box;transform-origin:0 50%;animation:wipe 10s cubic-bezier(.2,0,0,1) infinite}
+@keyframes wipe{0%{transform:scaleX(0)}24%,92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.ping{animation:ping 2.4s cubic-bezier(.2,0,0,1) 2.4s infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.n{display:none}
+@media (max-width: 600px){.w{display:none}.n{display:inline}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.sheen{display:none}}
+</style>
+<g clip-path="url(#gco)"><rect width="840" height="240" fill="#dfe4fa"/><circle class="o0" cx="100.8" cy="36" r="300" fill="url(#gb0)"/><circle class="o1" cx="420" cy="240" r="300" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="24" r="300" fill="url(#gb2)"/><circle class="o3" cx="294" cy="132" r="210" fill="url(#gb3)"/><path d="M0 0V240M28 0V240M56 0V240M84 0V240M112 0V240M140 0V240M168 0V240M196 0V240M224 0V240M252 0V240M280 0V240M308 0V240M336 0V240M364 0V240M392 0V240M420 0V240M448 0V240M476 0V240M504 0V240M532 0V240M560 0V240M588 0V240M616 0V240M644 0V240M672 0V240M700 0V240M728 0V240M756 0V240M784 0V240M812 0V240M840 0V240M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840" stroke="#ffffff" stroke-opacity="0.55" stroke-width=".8" fill="none"/></g>
+<rect x="9" y="12" width="822" height="222" rx="16" fill="#1a2a7a" fill-opacity=".16"/>
+<g clip-path="url(#gci)"><rect x="8" y="8" width="824" height="224" fill="#dfe4fa"/><circle class="o0" cx="100.8" cy="36" r="300" fill="url(#gb0)"/><circle class="o1" cx="420" cy="240" r="300" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="24" r="300" fill="url(#gb2)"/><circle class="o3" cx="294" cy="132" r="210" fill="url(#gb3)"/><g filter="url(#grf)"><path d="M0 0V240M28 0V240M56 0V240M84 0V240M112 0V240M140 0V240M168 0V240M196 0V240M224 0V240M252 0V240M280 0V240M308 0V240M336 0V240M364 0V240M392 0V240M420 0V240M448 0V240M476 0V240M504 0V240M532 0V240M560 0V240M588 0V240M616 0V240M644 0V240M672 0V240M700 0V240M728 0V240M756 0V240M784 0V240M812 0V240M840 0V240M0 0H840M0 28H840M0 56H840M0 84H840M0 112H840M0 140H840M0 168H840M0 196H840M0 224H840" stroke="#ffffff" stroke-opacity="0.55" stroke-width=".8" fill="none"/></g><rect width="840" height="240" fill="#ffffff" fill-opacity="0.46"/>
+<rect x="8" y="8" width="824" height="70" fill="url(#ghl)"/></g>
+<rect x="528" y="30" width="288" height="192" rx="10" fill="#1a2a7a" fill-opacity=".22"/>
+<rect x="528" y="24" width="288" height="192" rx="10" fill="url(#lg)" fill-opacity=".88"/><g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif" fill="#ffffff">
+<text x="544" y="52" font-size="12" fill-opacity=".85">週ごとのコミット</text>
+<text x="544" y="76" font-size="18" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" font-weight="600">738<tspan font-size="12" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif" font-weight="400" fill-opacity=".8"> / 12週</tspan></text>
+<text x="544" y="204" font-size="12" fill-opacity=".75">12週前</text>
+<text x="800" y="204" font-size="12" fill-opacity=".85" text-anchor="end">今週 58</text>
+</g>
+<g clip-path="url(#ac)"><path d="M544 184C547.9 184 559.5 184 567.3 184C575 184 582.8 184 590.5 184C598.3 183.9 606.1 184 613.8 183.7C621.6 176.6 629.3 156.3 637.1 141.5C644.8 126.8 652.6 91.5 660.4 95.1C668.1 98.7 675.9 149.8 683.6 163.1C691.4 176.4 699.2 171.2 706.9 174.7C714.7 178.2 722.4 184 730.2 184C737.9 181.9 745.7 169.1 753.5 162.1C761.2 155.1 769 141.8 776.7 142.2C784.5 142.7 796.1 161 800 164.8L800 184L544 184Z" fill="url(#ag)"/><path d="M544 184C547.9 184 559.5 184 567.3 184C575 184 582.8 184 590.5 184C598.3 183.9 606.1 184 613.8 183.7C621.6 176.6 629.3 156.3 637.1 141.5C644.8 126.8 652.6 91.5 660.4 95.1C668.1 98.7 675.9 149.8 683.6 163.1C691.4 176.4 699.2 171.2 706.9 174.7C714.7 178.2 722.4 184 730.2 184C737.9 181.9 745.7 169.1 753.5 162.1C761.2 155.1 769 141.8 776.7 142.2C784.5 142.7 796.1 161 800 164.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+<circle class="ping" style="transform-origin:800px 164.8px" cx="800" cy="164.8" r="5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="800" cy="164.8" r="4" fill="#ffffff"/><rect x="528" y="24" width="288" height="105.6" rx="10" fill="url(#lh)"/>
+<rect x="528.6" y="24.6" width="286.8" height="190.8" rx="10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="34" y="96" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#5b6582" class="w">github.com/kotaooka</text>
+<text x="29" y="168" font-size="76" font-weight="700" font-family="'Segoe UI Variable Display','SF Pro Display','Inter Display','Inter','Segoe UI','BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif" fill="#0f1730" letter-spacing="-2.5">kotaooka</text>
+<g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="260" height="300" fill="url(#gsh)"/></g>
+<rect x="8.5" y="8.5" width="823" height="223" rx="16" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
+</svg>
