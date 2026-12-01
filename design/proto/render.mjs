@@ -148,7 +148,7 @@ function chart(t, x, y, w, h, id, fg, opts = {}) {
 
 function areaChart(t, x, y, w, h, id) {
   const v = weeks.map(k => k.n);
-  const pad = { l: 18, r: 18, t: 58, b: 30 };
+  const pad = { l: 16, r: 16, t: 64, b: 32 };
   const top = Math.max(...v, 1) * 1.08;
   const px = i => x + pad.l + (w - pad.l - pad.r) * i / (v.length - 1);
   const py = a => y + h - pad.b - (h - pad.t - pad.b) * a / top;
@@ -168,13 +168,13 @@ function areaChart(t, x, y, w, h, id) {
 @keyframes ${id}w{0%{transform:scaleX(0)}24%,92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .ping{animation:ping 2.4s cubic-bezier(.2,0,0,1) 2.4s infinite}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}`,
-    body: `<text x="${x + 20}" y="${y + 28}" font-size="11.5" font-family="${F_UI}" fill="${fg}" fill-opacity=".85">週ごとのコミット</text>
-<text x="${x + 20}" y="${y + 50}" font-size="18" font-family="${F_NUM}" font-weight="600" fill="${fg}">${inWeeks}<tspan font-size="11" font-family="${F_UI}" font-weight="400" fill-opacity=".8"> / 12週</tspan></text>
+    body: `<text x="${x + 16}" y="${y + 28}" font-size="12" font-family="${F_UI}" fill="${fg}" fill-opacity=".85">週ごとのコミット</text>
+<text x="${x + 16}" y="${y + 52}" font-size="18" font-family="${F_NUM}" font-weight="600" fill="${fg}">${inWeeks}<tspan font-size="12" font-family="${F_UI}" font-weight="400" fill-opacity=".8"> / 12週</tspan></text>
 <g clip-path="url(#${id}c)"><path d="${d}L${f1(last[0])} ${f1(base)}L${f1(P[0][0])} ${f1(base)}Z" fill="url(#${id}a)"/><path d="${d}" fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round"/></g>
 <circle class="ping" style="transform-origin:${f1(last[0])}px ${f1(last[1])}px" cx="${f1(last[0])}" cy="${f1(last[1])}" r="5" fill="none" stroke="${fg}" stroke-width="1.5"/>
 <circle cx="${f1(last[0])}" cy="${f1(last[1])}" r="4" fill="${fg}"/>
-<text x="${x + pad.l}" y="${y + h - 10}" font-size="10" font-family="${F_UI}" fill="${fg}" fill-opacity=".75">12週前</text>
-<text x="${x + w - pad.r}" y="${y + h - 10}" font-size="10" font-family="${F_UI}" fill="${fg}" fill-opacity=".85" text-anchor="end">今週 ${v[v.length - 1]}</text>`
+<text x="${x + pad.l}" y="${y + h - 12}" font-size="12" font-family="${F_UI}" fill="${fg}" fill-opacity=".75">12週前</text>
+<text x="${x + w - pad.r}" y="${y + h - 12}" font-size="12" font-family="${F_UI}" fill="${fg}" fill-opacity=".85" text-anchor="end">今週 ${v[v.length - 1]}</text>`
   };
 }
 
@@ -205,7 +205,7 @@ function glyph(t, tool, x, y, w, h, big = 1) {
   const ab = ABBR[tool.lang] || (tool.lang || "re").slice(0, 2);
   const fs = Math.min(h * .52, w * .38) * big;
   return `<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2)}" font-size="${f1(fs)}" font-weight="600" font-family="${F_NUM}" fill="${t.accent}" text-anchor="middle">${esc(ab)}</text>
-<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2 + Math.max(13, fs * .32))}" font-size="${f1(Math.max(10, fs * .2))}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="middle">${esc(tool.lang || "")}</text>`;
+<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2 + 18)}" font-size="12" font-family="${F_NUM}" fill="${t.muted}" text-anchor="middle">${esc(tool.lang || "")}</text>`;
 }
 
 function chips(t, x, y, size = 12) {
@@ -275,77 +275,77 @@ const works = [...recent.map(tool => ({ ...tool, key: repoOf(tool).toLowerCase()
 function heroA(mode) {
   const W = 840, H = 240;
   return doc("A", mode, W, H, OWNER, (t) => {
-    const L = lens(t, 520, 24, 292, 192, 30, "ln");
-    const C = areaChart(t, 520, 24, 292, 192, "ac");
+    const L = lens(t, 528, 24, 288, 192, 10, "ln");
+    const C = areaChart(t, 528, 24, 288, 192, "ac");
     return {
       defs: L.defs + C.defs, css: C.css,
       body: `${L.under}${C.body}${L.over}
-<text x="42" y="92" font-size="12.5" font-family="${F_NUM}" fill="${t.muted}">github.com/${OWNER}</text>
-<text x="38" y="164" font-size="76" font-weight="700" font-family="${F_DISP}" fill="${t.ink}" letter-spacing="-2.5">${OWNER}</text>`
+<text x="34" y="96" font-size="12" font-family="${F_NUM}" fill="${t.muted}">github.com/${OWNER}</text>
+<text x="29" y="168" font-size="76" font-weight="700" font-family="${F_DISP}" fill="${t.ink}" letter-spacing="-2.5">${OWNER}</text>`
     };
   });
 }
 
 function tileA(mode, tool, W = 412) {
-  const H = 150;
+  const H = 152, gx = 24, gs = H - 48, tx = gx + gs + 24, tw = W - tx - 32;
   return doc("A", mode, W, H, `${tool.name}：${tool.desc}`, (t) => ({
-    body: `${inset(t, 22, 22, 106, H - 44, 18)}${glyph(t, tool, 22, 22, 106, H - 44)}
+    body: `${inset(t, gx, 24, gs, gs, 10)}${glyph(t, tool, gx, 24, gs, gs)}
 <g class="w" font-family="${F_UI}">
-<text x="146" y="50" font-size="18" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, 18, W - 170))}</text>
-${wrap(tool.desc, 12.5, (W - 170) * .95, 3).map((l, i) => `<text x="146" y="${74 + i * 18}" font-size="12.5" fill="${t.ink2}">${esc(l)}</text>`).join("")}
-<text x="${W - 26}" y="${H - 24}" font-size="10.5" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${esc(tool.date)}</text>
+<text x="${tx}" y="48" font-size="18" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, 18, tw))}</text>
+${wrap(tool.desc, 14, tw * .94, 2).map((l, i) => `<text x="${tx}" y="${76 + i * 21}" font-size="14" fill="${t.ink2}">${esc(l)}</text>`).join("")}
+<text x="${W - 32}" y="${H - 28}" font-size="12" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${esc(tool.date)}</text>
 </g>
-<g class="n" font-family="${F_UI}"><text x="146" y="${H / 2 + 12}" font-size="32" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, 32, W - 168))}</text></g>`
+<g class="n" font-family="${F_UI}"><text x="${tx}" y="${H / 2 + 11}" font-size="${W > 600 ? 36 : 30}" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, W > 600 ? 36 : 30, (W - tx - 24) * .82))}</text></g>`
   }), W > 600 ? 600 : 260);
 }
 
 function statsA(mode) {
-  const W = 840, H = 252;
+  const W = 840, H = 264;
   const k = [["直近12週のコミット", inWeeks, 1], ["直近7日", in7.length], ["公開中のツール", tools.length], ["これまでのコミット", mine.length]];
   return doc("A", mode, W, H, `活動の記録：直近12週のコミット ${inWeeks}、公開中のツール ${tools.length}`, (t) => {
-    const lx = 488, lw = 250, maxS = Math.max(...langs.map(l => l.share));
+    const lx = 480, bx = lx + 104, bw = W - 32 - 64 - bx, maxS = Math.max(...langs.map(l => l.share));
     const rows = langs.map((l, j) => {
-      const y = 70 + j * 30, col = l.name === "その他" ? t.muted : t.series[j % 4];
-      return `<text x="${lx}" y="${y + 4}" font-size="12.5" fill="${t.ink2}">${esc(l.name)}</text>
-<rect x="${lx + 92}" y="${y - 6}" width="${lw - 92}" height="10" rx="5" fill="${t.inset}"/>
-<rect class="hb" style="animation-delay:${(.2 + j * .1).toFixed(2)}s" x="${lx + 92}" y="${y - 6}" width="${f1(Math.max(4, (lw - 92) * l.share / maxS))}" height="10" rx="5" fill="${col}"/>
-<text x="${W - 40}" y="${y + 4}" font-size="11.5" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${(l.share * 100).toFixed(1)}%</text>`;
+      const y = 96 + j * 28, col = l.name === "その他" ? t.muted : t.series[j % 4];
+      return `<text x="${lx}" y="${y}" font-size="14" fill="${t.ink2}">${esc(l.name)}</text>
+<rect x="${bx}" y="${y - 9}" width="${bw}" height="8" rx="4" fill="${t.inset}"/>
+<rect class="hb" style="animation-delay:${(.2 + j * .1).toFixed(2)}s" x="${bx}" y="${y - 9}" width="${f1(Math.max(4, bw * l.share / maxS))}" height="8" rx="4" fill="${col}"/>
+<text x="${W - 32}" y="${y}" font-size="12" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${(l.share * 100).toFixed(1)}%</text>`;
     }).join("");
     return {
       css: `.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}@keyframes hb{from{transform:scaleX(0)}}`,
       body: `<g class="w" font-family="${F_UI}">
-<text x="40" y="44" font-size="16" font-weight="700" fill="${t.ink}">活動の記録</text>
-<text x="${W - 40}" y="44" font-size="11.5" fill="${t.muted}" text-anchor="end"><tspan font-family="${F_NUM}">${ymd(now)} ${hm(now)}</tspan> 時点</text>
-${k.map(([l, v, hi], i) => { const x = 40 + (i % 2) * 210, y = 92 + Math.floor(i / 2) * 78; return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.ink2}">${l}</text><text x="${x}" y="${y + 40}" font-size="38" font-weight="600" font-family="${F_NUM}" fill="${hi ? t.accent : t.ink}" letter-spacing="-1">${v}</text>`; }).join("")}
-<line x1="${lx - 28}" y1="64" x2="${lx - 28}" y2="${H - 34}" stroke="${t.line}"/>
+<text x="32" y="50" font-size="18" font-weight="700" fill="${t.ink}">活動の記録</text>
+<text x="${W - 32}" y="50" font-size="12" fill="${t.muted}" text-anchor="end"><tspan font-family="${F_NUM}">${ymd(now)} ${hm(now)}</tspan> 時点</text>
+${k.map(([l, v, hi], i) => { const x = 32 + (i % 2) * 208, y = 96 + Math.floor(i / 2) * 88; return `<text x="${x}" y="${y}" font-size="14" fill="${t.ink2}">${l}</text><text x="${x}" y="${y + 42}" font-size="38" font-weight="600" font-family="${F_NUM}" fill="${hi ? t.accent : t.ink}" letter-spacing="-1">${v}</text>`; }).join("")}
+<line x1="${lx - 32}" y1="80" x2="${lx - 32}" y2="${H - 32}" stroke="${t.line}"/>
 ${rows}
-<text x="${lx}" y="${H - 22}" font-size="11.5" fill="${t.muted}">${firstMonth} から、${repoCount} のリポジトリで</text>
+<text x="${lx}" y="${H - 32}" font-size="12" fill="${t.muted}">${firstMonth} から、${repoCount} のリポジトリで</text>
 </g>
 <g class="n" font-family="${F_UI}">
-${k.slice(0, 2).map(([l, v, hi], i) => `<text x="${40 + i * 400}" y="70" font-size="28" fill="${t.ink2}">${i ? "直近7日" : "12週のコミット"}</text><text x="${40 + i * 400}" y="160" font-size="84" font-weight="600" font-family="${F_NUM}" fill="${hi ? t.accent : t.ink}">${v}</text>`).join("")}
-<text x="40" y="212" font-size="26" fill="${t.muted}">${esc(langs.slice(0, 2).map(l => `${l.name} ${(l.share * 100).toFixed(0)}%`).join("・"))}</text>
+${k.slice(0, 2).map(([l, v, hi], i) => `<text x="${32 + i * 400}" y="80" font-size="28" fill="${t.ink2}">${i ? "直近7日" : "12週のコミット"}</text><text x="${32 + i * 400}" y="170" font-size="84" font-weight="600" font-family="${F_NUM}" fill="${hi ? t.accent : t.ink}">${v}</text>`).join("")}
+<text x="32" y="224" font-size="26" fill="${t.muted}">${esc(langs.slice(0, 2).map(l => `${l.name} ${(l.share * 100).toFixed(0)}%`).join("・"))}</text>
 </g>`
     };
   });
 }
 
 function listHistory(V, mode, rows, opts = {}) {
-  const W = 840, rowH = opts.rowH || 36, top = opts.top || 78;
-  const H = top + rows.length * rowH + 26;
+  const W = 840, rowH = opts.rowH || 40, top = opts.top || 72;
+  const H = top + rows.length * rowH + 24;
   return doc(V, mode, W, H, "最近の更新", (t) => {
     let w = "", n = "";
     rows.forEach((r, i) => {
       const y = top + i * rowH;
       const live = r.date === today;
-      if (i) w += `<line x1="36" y1="${y}" x2="${W - 36}" y2="${y}" stroke="${t.line}"/>`;
+      if (i) w += `<line x1="32" y1="${y}" x2="${W - 32}" y2="${y}" stroke="${t.line}"/>`;
       if (opts.log) {
         w += `<text x="40" y="${y + 23}" font-size="12.5" font-family="${F_NUM}" fill="${t.muted}">${r.date} ${r.time}</text>`;
         w += `<text x="210" y="${y + 23}" font-size="12.5" font-family="${F_NUM}" fill="${t.accent}">${esc(clip(nameOfRepo(r.repo), 12.5, 150, true))}</text>`;
         w += `<text x="380" y="${y + 23}" font-size="13" fill="${t.ink2}">${esc(clip(r.message, 13, (W - 380 - 44) * .86))}</text>`;
       } else {
-        w += `<text x="40" y="${y + 23}" font-size="12.5" font-family="${F_NUM}" fill="${live ? t.accent : t.muted}">${r.date}</text>`;
-        w += `<text x="150" y="${y + 23}" font-size="13.5" font-weight="700" fill="${t.ink}">${esc(clip(nameOfRepo(r.repo), 13.5, 190))}</text>`;
-        w += `<text x="350" y="${y + 23}" font-size="13" fill="${t.ink2}">${esc(clip(r.message, 13, (W - 350 - 44) * .86))}</text>`;
+        w += `<text x="32" y="${y + 25}" font-size="12" font-family="${F_NUM}" fill="${live ? t.accent : t.muted}">${r.date}</text>`;
+        w += `<text x="136" y="${y + 25}" font-size="14" font-weight="700" fill="${t.ink}">${esc(clip(nameOfRepo(r.repo), 14, 184))}</text>`;
+        w += `<text x="336" y="${y + 25}" font-size="14" fill="${t.ink2}">${esc(clip(r.message, 14, (W - 336 - 32) * .76))}</text>`;
       }
       const ny = 70 + i * ((H - 90) / rows.length);
       n += `<text x="40" y="${f1(ny + 36)}" font-size="24" font-family="${F_NUM}" fill="${t.muted}">${r.date.slice(5)}</text><text x="140" y="${f1(ny + 36)}" font-size="27" font-weight="700" fill="${t.ink}">${esc(clip(nameOfRepo(r.repo), 27, 640))}</text>`;
@@ -356,8 +356,8 @@ function listHistory(V, mode, rows, opts = {}) {
     }
     return {
       css: `.cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}`,
-      body: `<g font-family="${F_UI}"><text x="40" y="54" font-size="${opts.titleSize || 17}" font-weight="700" fill="${t.ink}" class="w">${opts.title || "最近の更新"}</text>
-<text x="${W - 40}" y="54" font-size="12" fill="${t.muted}" text-anchor="end" class="w">リポジトリごとの最新のコミット</text>
+      body: `<g font-family="${F_UI}"><text x="32" y="50" font-size="${opts.titleSize || 18}" font-weight="700" fill="${t.ink}" class="w">${opts.title || "最近の更新"}</text>
+<text x="${W - 32}" y="50" font-size="12" fill="${t.muted}" text-anchor="end" class="w">リポジトリごとの最新のコミット</text>
 <text x="40" y="50" font-size="32" font-weight="700" fill="${t.ink}" class="n">${opts.title || "最近の更新"}</text>
 <g class="w">${w}</g><g class="n">${n}</g></g>`
     };
@@ -414,13 +414,13 @@ function rowB(mode, tool) {
 }
 
 function qcStrip(V, mode) {
-  const W = 840, H = 68;
+  const W = 840, H = 64;
   return doc(V, mode, W, H, `QC Workbench：${portalLead}`, (t) => ({
-    body: `<g class="w" font-family="${F_UI}"><text x="32" y="40" font-size="15" font-weight="700" fill="${t.ink}">QC Workbench</text>
-<text x="172" y="40" font-size="12.5" fill="${t.ink2}">${esc(clip(portalLead, 12.5, 470))}</text>
-<text x="${W - 56}" y="40" font-size="11" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">kotaooka.github.io</text></g>
-<g class="n" font-family="${F_UI}"><text x="32" y="46" font-size="28" font-weight="700" fill="${t.ink}">QC Workbench</text></g>
-<path d="M${W - 40} 28l6 6l-6 6" fill="none" stroke="${t.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+    body: `<g class="w" font-family="${F_UI}"><text x="32" y="37" font-size="14" font-weight="700" fill="${t.ink}">QC Workbench</text>
+<text x="152" y="37" font-size="14" fill="${t.ink2}">${esc(clip(portalLead, 14, 440))}</text>
+<text x="${W - 64}" y="37" font-size="12" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">kotaooka.github.io</text></g>
+<g class="n" font-family="${F_UI}"><text x="32" y="42" font-size="28" font-weight="700" fill="${t.ink}">QC Workbench</text></g>
+<path d="M${W - 42} 25l7 7l-7 7" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
   }));
 }
 
@@ -490,7 +490,7 @@ for (const mode of ["light", "dark"]) {
     files[`C/row-${tool.key}-${mode}.svg`] = rowC(mode, tool);
   });
 }
-page.A = `${pic("A", "hero", OWNER)}\n<h3>作ったもの</h3>\n<p>${works.map((w, i) => pic("A", `tile-${w.key}`, w.name, i ? "49.6%" : "100%")).join("")}</p>\n${pic("A", "qc", "QC Workbench")}\n${pic("A", "stats", "活動の記録")}\n<p></p>${pic("A", "history", "最近の更新")}`;
+page.A = `${pic("A", "hero", OWNER)}\n<h3>作ったもの</h3>\n<p>${works.map((w, i) => pic("A", `tile-${w.key}`, w.name, i ? "50%" : "100%")).join("")}${pic("A", "qc", "QC Workbench")}</p>\n<p>${pic("A", "stats", "活動の記録")}${pic("A", "history", "最近の更新")}</p>`;
 page.B = `<p>${pic("B", "portal", OWNER, "61.6%")}${pic("B", "gauge", "活動の記録", "37.4%")}</p>\n${works.map(w => pic("B", `row-${w.key}`, w.name)).join("\n")}\n${pic("B", "qc", "QC Workbench")}\n<p></p>${pic("B", "log", "更新ログ")}`;
 page.C = `${pic("C", "hero", OWNER)}\n<h3>作ったもの</h3>\n${works.map(w => pic("C", `row-${w.key}`, w.name)).join("\n")}\n${pic("C", "qc", "QC Workbench")}\n<p></p>${pic("C", "strip", "活動の記録")}\n<p></p>${pic("C", "history", "最近の更新")}`;
 for (const [name, svg] of Object.entries(files)) {

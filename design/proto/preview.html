@@ -27,6 +27,7 @@ h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
 .md h3{font-size:20px;margin:24px 0 16px}
 .md p{margin:0 0 16px}
 .md img{max-width:100%;vertical-align:middle}
+
 .path{font-size:13px;color:var(--mut);margin-bottom:6px}
 @media(max-width:600px){.md{padding:14px}}
 </style>
@@ -55,7 +56,7 @@ const NOTE = {
 };
 const img = (v, m, base, alt, w) => `<img src="${v}/${base}-${m}.svg" width="${w || "100%"}" alt="${alt}">`;
 const pages = {
-  A: m => `${img("A",m,"hero","kotaooka")}<h3>作ったもの</h3><p>${W.map(([k,n],i) => img("A",m,`tile-${k}`,n,i ? "49.6%" : "100%")).join("")}</p>${img("A",m,"qc","QC Workbench")}${img("A",m,"stats","活動の記録")}<p></p>${img("A",m,"history","最近の更新")}`,
+  A: m => `${img("A",m,"hero","kotaooka")}<h3>作ったもの</h3><p class="st">${W.map(([k,n],i) => img("A",m,`tile-${k}`,n,i ? "50%" : "100%")).join("")}${img("A",m,"qc","QC Workbench")}</p><p class="st">${img("A",m,"stats","活動の記録")}${img("A",m,"history","最近の更新")}</p>`,
   B: m => `<p>${img("B",m,"portal","kotaooka","61.6%")}${img("B",m,"gauge","活動の記録","37.4%")}</p>${W.map(([k,n]) => img("B",m,`row-${k}`,n)).join("<br>")}<br>${img("B",m,"qc","QC Workbench")}<p></p>${img("B",m,"log","更新ログ")}`,
   C: m => `${img("C",m,"hero","kotaooka")}<h3>作ったもの</h3>${W.map(([k,n]) => img("C",m,`row-${k}`,n)).join("<br>")}<br>${img("C",m,"qc","QC Workbench")}<p></p>${img("C",m,"strip","活動の記録")}<p></p>${img("C",m,"history","最近の更新")}`
 };

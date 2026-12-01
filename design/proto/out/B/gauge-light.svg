@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="316" height="320" viewBox="0 0 316 320" role="img" aria-label="活動の記録：直近12週のコミット 729">
 <defs><linearGradient id="gl0" x1="0" x2="1"><stop offset="0" stop-color="#00a6d6" stop-opacity="0"/><stop offset=".5" stop-color="#00a6d6" stop-opacity="0.75"/><stop offset="1" stop-color="#00a6d6" stop-opacity="0"/></linearGradient><linearGradient id="gl1" x1="0" x2="1"><stop offset="0" stop-color="#ff9900" stop-opacity="0"/><stop offset=".5" stop-color="#ff9900" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9900" stop-opacity="0"/></linearGradient><linearGradient id="gsg" x1="0" x2="1"><stop offset="0" stop-color="#00b8ea" stop-opacity="0"/><stop offset=".5" stop-color="#00b8ea" stop-opacity=".55"/><stop offset="1" stop-color="#00b8ea" stop-opacity="0"/></linearGradient>
-<clipPath id="gco"><rect width="316" height="320" rx="20"/></clipPath>
-<clipPath id="gci"><rect x="8" y="8" width="300" height="304" rx="15"/></clipPath>
+<clipPath id="gco"><rect width="316" height="320" rx="24"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="300" height="304" rx="16"/></clipPath>
 <filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="300" height="304" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.02 0.02" numOctaves="2" seed="7" result="n"/>
 <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
@@ -25,7 +25,7 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <g clip-path="url(#gco)"><rect width="316" height="320" fill="#d6dce1"/><path d="M0 0V320M14 0V320M28 0V320M42 0V320M56 0V320M70 0V320M84 0V320M98 0V320M112 0V320M126 0V320M140 0V320M154 0V320M168 0V320M182 0V320M196 0V320M210 0V320M224 0V320M238 0V320M252 0V320M266 0V320M280 0V320M294 0V320M308 0V320M0 0H316M0 14H316M0 28H316M0 42H316M0 56H316M0 70H316M0 84H316M0 98H316M0 112H316M0 126H316M0 140H316M0 154H316M0 168H316M0 182H316M0 196H316M0 210H316M0 224H316M0 238H316M0 252H316M0 266H316M0 280H316M0 294H316M0 308H316" stroke="#0f3a4f" stroke-opacity="0.14" stroke-width=".7" fill="none"/><rect class="l0" x="-140" y="0" width="140" height="320" fill="url(#gl0)"/><rect class="l1" x="-140" y="0" width="196" height="320" fill="url(#gl1)"/><g class="scan"><rect x="-14" y="0" width="28" height="320" fill="url(#gsg)"/><rect x="-1" y="0" width="2" height="320" fill="#00b8ea"/></g></g>
-<rect x="9" y="12" width="298" height="302" rx="15" fill="#0b2530" fill-opacity=".16"/>
+<rect x="9" y="12" width="298" height="302" rx="16" fill="#0b2530" fill-opacity=".16"/>
 <g clip-path="url(#gci)"><g filter="url(#grf)"><path d="M0 0V320M14 0V320M28 0V320M42 0V320M56 0V320M70 0V320M84 0V320M98 0V320M112 0V320M126 0V320M140 0V320M154 0V320M168 0V320M182 0V320M196 0V320M210 0V320M224 0V320M238 0V320M252 0V320M266 0V320M280 0V320M294 0V320M308 0V320M0 0H316M0 14H316M0 28H316M0 42H316M0 56H316M0 70H316M0 84H316M0 98H316M0 112H316M0 126H316M0 140H316M0 154H316M0 168H316M0 182H316M0 196H316M0 210H316M0 224H316M0 238H316M0 252H316M0 266H316M0 280H316M0 294H316M0 308H316" stroke="#0f3a4f" stroke-opacity="0.14" stroke-width=".7" fill="none"/><rect class="l0" x="-140" y="0" width="140" height="320" fill="url(#gl0)"/><rect class="l1" x="-140" y="0" width="196" height="320" fill="url(#gl1)"/><g class="scan"><rect x="-14" y="0" width="28" height="320" fill="url(#gsg)"/><rect x="-1" y="0" width="2" height="320" fill="#00b8ea"/></g></g><rect width="316" height="320" fill="#f5f8fa" fill-opacity="0.6"/>
 <rect x="8" y="8" width="300" height="70" fill="url(#ghl)"/></g>
 <circle class="lamp" cx="282" cy="40" r="4" fill="#00739f"/>
@@ -40,6 +40,6 @@
 </g>
 <g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="28" y="170" font-size="96" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#0c1820">729</text><text x="28" y="230" font-size="30" fill="#3a4a55">12週のコミット</text></g>
 <g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="110.6" height="380" fill="url(#gsh)"/></g>
-<rect x="8.5" y="8.5" width="299" height="303" rx="15" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
+<rect x="8.5" y="8.5" width="299" height="303" rx="16" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
 <path d="M13 25V13H25" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M303 25V13H291" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M13 295V307H25" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M303 295V307H291" fill="none" stroke="#00739f" stroke-width="1.6"/>
 </svg>

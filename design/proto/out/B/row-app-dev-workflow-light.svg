@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="100" viewBox="0 0 840 100" role="img" aria-label="app-dev-workflow：Claude にアプリを作らせるときの進め方をまとめたスキル">
 <defs><linearGradient id="gl0" x1="0" x2="1"><stop offset="0" stop-color="#00a6d6" stop-opacity="0"/><stop offset=".5" stop-color="#00a6d6" stop-opacity="0.75"/><stop offset="1" stop-color="#00a6d6" stop-opacity="0"/></linearGradient><linearGradient id="gl1" x1="0" x2="1"><stop offset="0" stop-color="#ff9900" stop-opacity="0"/><stop offset=".5" stop-color="#ff9900" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9900" stop-opacity="0"/></linearGradient><linearGradient id="gsg" x1="0" x2="1"><stop offset="0" stop-color="#00b8ea" stop-opacity="0"/><stop offset=".5" stop-color="#00b8ea" stop-opacity=".55"/><stop offset="1" stop-color="#00b8ea" stop-opacity="0"/></linearGradient>
-<clipPath id="gco"><rect width="840" height="100" rx="20"/></clipPath>
-<clipPath id="gci"><rect x="8" y="8" width="824" height="84" rx="15"/></clipPath>
+<clipPath id="gco"><rect width="840" height="100" rx="24"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="824" height="84" rx="16"/></clipPath>
 <filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="824" height="84" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.02 0.02" numOctaves="2" seed="7" result="n"/>
 <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
@@ -25,11 +25,11 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <g clip-path="url(#gco)"><rect width="840" height="100" fill="#d6dce1"/><path d="M0 0V100M14 0V100M28 0V100M42 0V100M56 0V100M70 0V100M84 0V100M98 0V100M112 0V100M126 0V100M140 0V100M154 0V100M168 0V100M182 0V100M196 0V100M210 0V100M224 0V100M238 0V100M252 0V100M266 0V100M280 0V100M294 0V100M308 0V100M322 0V100M336 0V100M350 0V100M364 0V100M378 0V100M392 0V100M406 0V100M420 0V100M434 0V100M448 0V100M462 0V100M476 0V100M490 0V100M504 0V100M518 0V100M532 0V100M546 0V100M560 0V100M574 0V100M588 0V100M602 0V100M616 0V100M630 0V100M644 0V100M658 0V100M672 0V100M686 0V100M700 0V100M714 0V100M728 0V100M742 0V100M756 0V100M770 0V100M784 0V100M798 0V100M812 0V100M826 0V100M840 0V100M0 0H840M0 14H840M0 28H840M0 42H840M0 56H840M0 70H840M0 84H840M0 98H840" stroke="#0f3a4f" stroke-opacity="0.14" stroke-width=".7" fill="none"/><rect class="l0" x="-168" y="0" width="168" height="100" fill="url(#gl0)"/><rect class="l1" x="-168" y="0" width="235.2" height="100" fill="url(#gl1)"/><g class="scan"><rect x="-14" y="0" width="28" height="100" fill="url(#gsg)"/><rect x="-1" y="0" width="2" height="100" fill="#00b8ea"/></g></g>
-<rect x="9" y="12" width="822" height="82" rx="15" fill="#0b2530" fill-opacity=".16"/>
+<rect x="9" y="12" width="822" height="82" rx="16" fill="#0b2530" fill-opacity=".16"/>
 <g clip-path="url(#gci)"><g filter="url(#grf)"><path d="M0 0V100M14 0V100M28 0V100M42 0V100M56 0V100M70 0V100M84 0V100M98 0V100M112 0V100M126 0V100M140 0V100M154 0V100M168 0V100M182 0V100M196 0V100M210 0V100M224 0V100M238 0V100M252 0V100M266 0V100M280 0V100M294 0V100M308 0V100M322 0V100M336 0V100M350 0V100M364 0V100M378 0V100M392 0V100M406 0V100M420 0V100M434 0V100M448 0V100M462 0V100M476 0V100M490 0V100M504 0V100M518 0V100M532 0V100M546 0V100M560 0V100M574 0V100M588 0V100M602 0V100M616 0V100M630 0V100M644 0V100M658 0V100M672 0V100M686 0V100M700 0V100M714 0V100M728 0V100M742 0V100M756 0V100M770 0V100M784 0V100M798 0V100M812 0V100M826 0V100M840 0V100M0 0H840M0 14H840M0 28H840M0 42H840M0 56H840M0 70H840M0 84H840M0 98H840" stroke="#0f3a4f" stroke-opacity="0.14" stroke-width=".7" fill="none"/><rect class="l0" x="-168" y="0" width="168" height="100" fill="url(#gl0)"/><rect class="l1" x="-168" y="0" width="235.2" height="100" fill="url(#gl1)"/><g class="scan"><rect x="-14" y="0" width="28" height="100" fill="url(#gsg)"/><rect x="-1" y="0" width="2" height="100" fill="#00b8ea"/></g></g><rect width="840" height="100" fill="#f5f8fa" fill-opacity="0.6"/>
 <rect x="8" y="8" width="824" height="42" fill="url(#ghl)"/></g>
 <rect x="24" y="18" width="108" height="64" rx="6" fill="rgba(220,228,233,.7)"/><rect x="24.5" y="18.5" width="107" height="63" rx="6" fill="none" stroke="rgba(0,115,159,.35)"/><text x="78" y="56" font-size="30" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#00739f" text-anchor="middle">Js</text>
-<text x="78" y="69" font-size="10" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#5d6e7a" text-anchor="middle">JavaScript</text>
+<text x="78" y="74" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#5d6e7a" text-anchor="middle">JavaScript</text>
 <g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif">
 <text x="152" y="46" font-size="18" font-weight="700" fill="#0c1820">app-dev-workflow</text>
 <text x="152" y="70" font-size="13" fill="#3a4a55">Claude にアプリを作らせるときの進め方をまとめたスキル</text>
@@ -38,6 +38,6 @@
 <g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="152" y="62" font-size="34" font-weight="700" fill="#0c1820">app-dev-workflow</text></g>
 <path d="M800 44l6 6l-6 6" fill="none" stroke="#00739f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="260" height="160" fill="url(#gsh)"/></g>
-<rect x="8.5" y="8.5" width="823" height="83" rx="15" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
+<rect x="8.5" y="8.5" width="823" height="83" rx="16" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
 <path d="M13 25V13H25" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M827 25V13H815" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M13 75V87H25" fill="none" stroke="#00739f" stroke-width="1.6"/><path d="M827 75V87H815" fill="none" stroke="#00739f" stroke-width="1.6"/>
 </svg>

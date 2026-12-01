@@ -133,7 +133,7 @@ function fieldC(W, H, t, id) {
 }
 
 export function glass(variant, W, H, t, id = "g") {
-  const m = 8, R = 20, r = 15;
+  const m = 8, R = 24, r = 16;
   const iw = W - 2 * m, ih = H - 2 * m;
   const fld = (variant === "A" ? fieldA : variant === "B" ? fieldB : fieldC)(W, H, t, id);
   const sheenW = Math.min(260, W * .35);
