@@ -127,3 +127,52 @@ test("動きを減らす設定のときは、斜めの光の帯を出さない",
     assert.match(reduce, /\.sheen\{display:none\}/, n);
   }
 });
+
+test("XML で使えない文字（制御文字など）が入っても画像が壊れない", async () => {
+  const data = makeData({ repos: 2 });
+  data.commits[0].message = "a\bb\u0001c￿d\te";
+  data.repos[1].description = "説明\u0007です";
+  const { md, svgs } = await render(data, { recentCount: 2 });
+  for (const [n, s] of Object.entries({ ...svgs, "README.md": md })) {
+    assert.doesNotMatch(s, /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/, n);
+  }
+  assert.match(svgs["history-light.svg"], />abcd e</);
+});
+
+const LINKS = [
+  { label: "X", text: "@kotaooka", url: "https://x.com/kotaooka" },
+  { label: "Linktree", text: "linktr.ee/kotaooka", url: "https://linktr.ee/kotaooka" }
+];
+
+test("連絡先のリンクはヒーローのすぐ下に、2 つずつ空白なしで並べる", async () => {
+  const { md, svgs } = await render(makeData(), { links: LINKS });
+  const hero = md.indexOf("hero-light"), works = md.indexOf("### 作ったもの");
+  for (const l of LINKS) {
+    const i = md.indexOf(`<a href="${l.url}">`);
+    assert.ok(i > hero && i < works, l.url);
+  }
+  assert.deepEqual([...md.matchAll(/assets\/link-[^"]+-light\.svg\?v=\w+" width="([\d.]+%)"/g)].map(m => m[1]), ["50%", "50%"]);
+  assert.doesNotMatch(md, /<\/a>\s+<a href="https:\/\/linktr/);
+  assert.match(svgs["link-x-light.svg"], />@kotaooka</);
+  assert.match(svgs["link-linktree-light.svg"], />Linktree</);
+});
+
+test("連絡先のリンクが 3 つなら、3 つ目は横幅いっぱい", async () => {
+  const { md } = await render(makeData(), { links: [...LINKS, { label: "Blog", text: "example.com", url: "https://example.com/" }] });
+  assert.deepEqual([...md.matchAll(/assets\/link-[^"]+-light\.svg\?v=\w+" width="([\d.]+%)"/g)].map(m => m[1]), ["50%", "50%", "100%"]);
+});
+
+test("連絡先のリンクが無ければ、その段を出さない", async () => {
+  const { md, svgs } = await render(makeData());
+  assert.doesNotMatch(md, /assets\/link-/);
+  assert.ok(!Object.keys(svgs).some(n => n.startsWith("link-")));
+});
+
+test("すべてのリポジトリへの帯を QC Workbench の帯の下に置き、件数を出す", async () => {
+  const data = makeData({ repos: 4 });
+  const { md, svgs } = await render(data);
+  const qc = md.indexOf("qc-light"), repos = md.indexOf("repos-light"), stats = md.indexOf("stats-light");
+  assert.ok(qc < repos && repos < stats);
+  assert.match(md, /<a href="https:\/\/github\.com\/kotaooka\?tab=repositories"><picture>[^]*?repos-light/);
+  assert.match(svgs["repos-light.svg"], new RegExp(`公開 ${data.repos.length} 件`));
+});

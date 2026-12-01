@@ -32,6 +32,8 @@ jobs:
         run: node scripts/fetch.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 描画のテストを通す
+        run: node --test test/render.test.mjs
       - name: README と画像を作る
         run: node scripts/render.mjs
       - name: 変わっていればコミットする
