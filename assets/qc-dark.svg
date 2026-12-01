@@ -31,7 +31,7 @@
 <g clip-path="url(#gci)"><rect x="8" y="8" width="824" height="64" fill="#060819"/><circle class="o0" cx="100.8" cy="12" r="156" fill="url(#gb0)"/><circle class="o1" cx="420" cy="80" r="156" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="8" r="156" fill="url(#gb2)"/><circle class="o3" cx="294" cy="44" r="109.2" fill="url(#gb3)"/><g filter="url(#grf)"><path d="M0 0V80M28 0V80M56 0V80M84 0V80M112 0V80M140 0V80M168 0V80M196 0V80M224 0V80M252 0V80M280 0V80M308 0V80M336 0V80M364 0V80M392 0V80M420 0V80M448 0V80M476 0V80M504 0V80M532 0V80M560 0V80M588 0V80M616 0V80M644 0V80M672 0V80M700 0V80M728 0V80M756 0V80M784 0V80M812 0V80M840 0V80M0 0H840M0 28H840M0 56H840" stroke="#ffffff" stroke-opacity="0.1" stroke-width=".8" fill="none"/></g><rect width="840" height="80" fill="#0a0e26" fill-opacity="0.44"/>
 <rect x="8" y="8" width="824" height="32" fill="url(#ghl)"/></g>
 <g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="32" y="46" font-size="18" font-weight="700" fill="#eef1ff">QC Workbench</text>
-<text x="200" y="45" font-size="14" fill="#b8c0de">品質管理のための計算ツールと、QC検定・幾何公差の問題集</text>
+<text x="202" y="45" font-size="14" fill="#b8c0de">品質管理のための計算ツールと、QC検定・幾何公差の問題集</text>
 <text x="776" y="45" font-size="12" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#8b94b9" text-anchor="end">kotaooka.github.io</text></g>
 <g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="32" y="52" font-size="32" font-weight="700" fill="#eef1ff">QC Workbench</text></g>
 <path d="M798 33l7 7l-7 7" fill="none" stroke="#94b2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
