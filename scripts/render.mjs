@@ -227,15 +227,25 @@ ${wrap(tool.desc, T.body, tw * .94, 2).map((l, i) => `<text x="${tx}" y="${76 + 
   }), W > 600 ? 600 : 260);
 }
 
-function qcStrip(mode) {
-  const W = 840, H = 80, y = 46;
-  return doc(mode, W, H, `QC Workbench：${portalLead}`, t => ({
-    body: `<g class="w" font-family="${F_UI}"><text x="32" y="${y}" font-size="${T.head}" font-weight="700" fill="${t.ink}">QC Workbench</text>
-<text x="200" y="${y - 1}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(portalLead, T.body, 400))}</text>
-<text x="${W - 64}" y="${y - 1}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">kotaooka.github.io</text></g>
-<g class="n" font-family="${F_UI}"><text x="32" y="${y + 6}" font-size="32" font-weight="700" fill="${t.ink}">QC Workbench</text></g>
+function strip(mode, { title, lead, meta, label }) {
+  const W = 840, H = 80, y = 46, lx = f1(32 + textWidth(title, T.head) * 1.2 + 24);
+  return doc(mode, W, H, label, t => ({
+    body: `<g class="w" font-family="${F_UI}"><text x="32" y="${y}" font-size="${T.head}" font-weight="700" fill="${t.ink}">${esc(title)}</text>
+<text x="${lx}" y="${y - 1}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(lead, T.body, W - 96 - lx - textWidth(meta, T.note, true) - 24))}</text>
+<text x="${W - 64}" y="${y - 1}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${esc(meta)}</text></g>
+<g class="n" font-family="${F_UI}"><text x="32" y="${y + 6}" font-size="32" font-weight="700" fill="${t.ink}">${esc(clip(title, 32, W - 120))}</text></g>
 <path d="M${W - 42} ${H / 2 - 7}l7 7l-7 7" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
   }));
+}
+
+function linkCard(mode, l, W) {
+  const H = 80, y = 46, lx = f1(32 + textWidth(l.label, T.head) * 1.2 + 16), big = W > 600 ? 32 : 36;
+  return doc(mode, W, H, `${l.label}：${l.text}`, t => ({
+    body: `<g class="w" font-family="${F_UI}"><text x="32" y="${y}" font-size="${T.head}" font-weight="700" font-family="${F_DISP}" fill="${t.ink}">${esc(l.label)}</text>
+<text x="${lx}" y="${y - 1}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(l.text, T.body, W - lx - 72))}</text></g>
+<g class="n" font-family="${F_DISP}"><text x="32" y="${y + 6}" font-size="${big}" font-weight="700" fill="${t.ink}">${esc(clip(l.label, big, W - 100))}</text></g>
+<path d="M${W - 42} ${H / 2 - 7}l7 7l-7 7" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+  }), W > 600 ? 600 : 260);
 }
 
 function stats(mode) {
@@ -298,6 +308,10 @@ function history(mode) {
   });
 }
 
+function pairWidths(n) {
+  return [...Array(n)].map((_, i) => i < n - (n % 2) ? 412 : 840);
+}
+
 function tileWidths(n) {
   const out = [];
   for (let i = 0; i < n; i++) out.push(i === 0 || (i === n - 1 && (n - 1) % 2 === 1) ? 840 : 412);
@@ -309,9 +323,14 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const files = {};
 const widths = tileWidths(works.length);
+const links = (config.links || []).map(l => ({ ...l, key: l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link" }));
+const linkWidths = pairWidths(links.length);
+const reposUrl = `https://github.com/${OWNER}?tab=repositories`;
 for (const mode of ["light", "dark"]) {
   files[`hero-${mode}.svg`] = hero(mode);
-  files[`qc-${mode}.svg`] = qcStrip(mode);
+  files[`qc-${mode}.svg`] = strip(mode, { title: "QC Workbench", lead: portalLead, meta: "kotaooka.github.io", label: `QC Workbench：${portalLead}` });
+  files[`repos-${mode}.svg`] = strip(mode, { title: "GitHub のリポジトリ", lead: `公開 ${data.repos.length} 件`, meta: `github.com/${OWNER}`, label: `GitHub のリポジトリ：公開 ${data.repos.length} 件` });
+  links.forEach((l, i) => { files[`link-${l.key}-${mode}.svg`] = linkCard(mode, l, linkWidths[i]); });
   files[`stats-${mode}.svg`] = stats(mode);
   files[`history-${mode}.svg`] = history(mode);
   works.forEach((tool, i) => { files[`tile-${tool.key}-${mode}.svg`] = tile(mode, tool, widths[i]); });
@@ -326,10 +345,10 @@ const link = (href, inner) => `<a href="${href}">${inner}</a>`;
 let md = `<!-- このファイルは scripts/render.mjs が自動で作ります。直接は編集せず、profile.config.json か scripts/ を直してください -->
 
 ${pic("hero", OWNER)}
-
+${links.length ? `\n<p>${links.map((l, i) => link(l.url, pic(`link-${l.key}`, `${l.label}：${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
 ### 作ったもの
 
-<p>${works.map((tool, i) => link(tool.open, pic(`tile-${tool.key}`, `${tool.name}：${tool.desc}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, pic("qc", `QC Workbench：${portalLead}`))}</p>
+<p>${works.map((tool, i) => link(tool.open, pic(`tile-${tool.key}`, `${tool.name}：${tool.desc}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, pic("qc", `QC Workbench：${portalLead}`))}${link(reposUrl, pic("repos", `GitHub のリポジトリ：公開 ${data.repos.length} 件`))}</p>
 
 <p>${pic("stats", "活動の記録")}${pic("history", "最近の更新")}</p>
 `;

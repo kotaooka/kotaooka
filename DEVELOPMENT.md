@@ -8,7 +8,9 @@ GitHub のプロフィール（https://github.com/kotaooka ）に出る README �
 2. `scripts/render.mjs`：`data.json` から `README.md` と `assets/*.svg`（明・暗の 2 種）を作る。ガラスの見た目と配色は `scripts/glass.mjs`
 3. `.github/workflows/update.yml`：毎日 05:47（JST）ごろに 1・2 を動かし、変わっていればボット名義でコミットする
 
-README の並びは、ヒーロー（名前と週ごとのコミットの面グラフ）→ 作ったもの → QC Workbench の帯 → 活動の記録 → 最近の更新 → 支援リンク。
+README の並びは、ヒーロー（名前と週ごとのコミットの面グラフ）→ 連絡先のリンク → 作ったもの → QC Workbench の帯 → すべてのリポジトリへの帯 → 活動の記録 → 最近の更新 → 支援リンク。
+
+連絡先のリンクは `profile.config.json` の `links`（`label`・`text`・`url`）に書いた順に 2 つずつ並べ、端数は横幅いっぱいにする。空にするとその段は出ない。すべてのリポジトリへの帯は、自作の公開リポジトリ（フォークとこのリポジトリを除く）の件数を出し、リポジトリ一覧へリンクする。
 
 「作ったもの」は、公開リポジトリ（フォーク・アーカイブ・入口ページを除く）を作成日の新しい順に `recentCount` 件出す。QC Workbench に載っているものは入口ページの名前・説明・図を使い、載っていないものはリポジトリの説明文（GitHub の About）を出してリポジトリへリンクする（図の代わりに主な言語名）。1 件目は横幅いっぱい、残りは 2 列で、端数は横幅いっぱいにする。QC Workbench は件数に関係なく下の細い帯で常に出す。出したくないリポジトリは `profile.config.json` の `recentExclude` にリポジトリ名で書く。すぐ反映したいときは Actions の「update-profile」を手動で実行する。
 
