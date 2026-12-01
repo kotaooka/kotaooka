@@ -1,0 +1,77 @@
+<title>プロフィール 3案比較</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work
+   IDEA GitHub のプロフィール欄そのものに 3 案を差し替えて並べる
+   PICTURE 実際に README に載る SVG（動き付き）を GitHub と同じ幅で
+   COLOUR GitHub の地（白 / #0d1117）、文字は GitHub の色
+   TYPE system UI
+   LAYOUT 上に案の切替と明暗の切替、下に README の枠 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#1f2328,#e6edf3);--mut:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--acc:light-dark(#0969da,#4493f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI","Noto Sans",Helvetica,Arial,"BIZ UDPGothic",sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding-block:24px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 20px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.note{font-size:14px;color:var(--mut);margin:0 0 16px}
+.md{border:1px solid var(--line);border-radius:6px;padding:24px}
+.md.dark{background:#0d1117;color:#e6edf3;border-color:#3d444d}
+.md.light{background:#fff;color:#1f2328;border-color:#d1d9e0}
+.md h3{font-size:20px;margin:24px 0 16px}
+.md p{margin:0 0 16px}
+.md img{max-width:100%;vertical-align:middle}
+.path{font-size:13px;color:var(--mut);margin-bottom:6px}
+@media(max-width:600px){.md{padding:14px}}
+</style>
+<div class="wrap">
+<h1>プロフィールの 3 案</h1>
+<p class="lead">GitHub の README と同じ幅・同じ表示のしかた（画像としての SVG）で、動きも実物どおりに再生しています。数字は試作用の仮データです。</p>
+<div class="bar">
+<div class="seg" role="group" aria-label="案">
+<button data-v="A" aria-pressed="true">A オーロラのレンズ</button><button data-v="B" aria-pressed="false">B 検査光のスモークガラス</button><button data-v="C" aria-pressed="false">C 陽極酸化チタン</button>
+</div>
+<div class="seg" role="group" aria-label="明暗">
+<button data-m="light" aria-pressed="false">ライト</button><button data-m="dark" aria-pressed="true">ダーク</button>
+</div>
+</div>
+<p class="note" id="note"></p>
+<div class="path">kotaooka / README.md</div>
+<div class="md dark" id="md"></div>
+</div>
+<script>
+{
+const W = [["car-log","car-log"],["app-dev-workflow","app-dev-workflow"],["iptvviewer-epg","iptvviewer-epg"]];
+const NOTE = {
+  A: "名前の右に管理図の「レンズ」。いちばん新しいものを大きく、残りを 2 列のタイルに。QC Workbench は下に細い帯で固定。色の光がゆっくり巡り、ガラス越しに方眼が揺らいで見えます。",
+  B: "計測盤ふう。名前と活動のゲージを左右に並べ、作ったものは細い行、QC Workbench は最後に細い帯。検査光の帯と走査線がガラスの奥を横切ります。",
+  C: "名前を特大の文字で置くだけのヒーロー。干渉色の帯が流れ、縁の虹色が回り続けます。QC Workbench は細い帯。活動は大きな数字 4 つ。"
+};
+const img = (v, m, base, alt, w) => `<img src="${v}/${base}-${m}.svg" width="${w || "100%"}" alt="${alt}">`;
+const pages = {
+  A: m => `${img("A",m,"hero","kotaooka")}<h3>作ったもの</h3><p>${W.map(([k,n],i) => img("A",m,`tile-${k}`,n,i ? "49.6%" : "100%")).join("")}</p>${img("A",m,"qc","QC Workbench")}${img("A",m,"stats","活動の記録")}<p></p>${img("A",m,"history","最近の更新")}`,
+  B: m => `<p>${img("B",m,"portal","kotaooka","61.6%")}${img("B",m,"gauge","活動の記録","37.4%")}</p>${W.map(([k,n]) => img("B",m,`row-${k}`,n)).join("<br>")}<br>${img("B",m,"qc","QC Workbench")}<p></p>${img("B",m,"log","更新ログ")}`,
+  C: m => `${img("C",m,"hero","kotaooka")}<h3>作ったもの</h3>${W.map(([k,n]) => img("C",m,`row-${k}`,n)).join("<br>")}<br>${img("C",m,"qc","QC Workbench")}<p></p>${img("C",m,"strip","活動の記録")}<p></p>${img("C",m,"history","最近の更新")}`
+};
+let st = { v: "A", m: "dark" };
+try { const s = JSON.parse(localStorage.getItem("glass-cmp") || "null"); if (s && pages[s.v] && (s.m === "light" || s.m === "dark")) st = s; } catch (e) {}
+const md = document.getElementById("md"), note = document.getElementById("note");
+function render() {
+  md.className = "md " + st.m;
+  md.innerHTML = pages[st.v](st.m);
+  note.textContent = NOTE[st.v];
+  document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.v));
+  document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.m));
+  try { localStorage.setItem("glass-cmp", JSON.stringify(st)); } catch (e) {}
+}
+document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { st.v = b.dataset.v; render(); }));
+document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { st.m = b.dataset.m; render(); }));
+render();
+}
+</script>

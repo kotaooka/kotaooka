@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="68" viewBox="0 0 840 68" role="img" aria-label="QC Workbench：品質管理のための計算ツールと、QC検定・幾何公差の問題集">
+<defs><radialGradient id="gb0"><stop offset="0" stop-color="#5b8cff" stop-opacity="0.95"/><stop offset=".55" stop-color="#5b8cff" stop-opacity="0.4275"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient><radialGradient id="gb1"><stop offset="0" stop-color="#a07bff" stop-opacity="0.95"/><stop offset=".55" stop-color="#a07bff" stop-opacity="0.4275"/><stop offset="1" stop-color="#a07bff" stop-opacity="0"/></radialGradient><radialGradient id="gb2"><stop offset="0" stop-color="#38d0ee" stop-opacity="0.95"/><stop offset=".55" stop-color="#38d0ee" stop-opacity="0.4275"/><stop offset="1" stop-color="#38d0ee" stop-opacity="0"/></radialGradient><radialGradient id="gb3"><stop offset="0" stop-color="#ff7ab8" stop-opacity="0.95"/><stop offset=".55" stop-color="#ff7ab8" stop-opacity="0.4275"/><stop offset="1" stop-color="#ff7ab8" stop-opacity="0"/></radialGradient>
+<clipPath id="gco"><rect width="840" height="68" rx="20"/></clipPath>
+<clipPath id="gci"><rect x="8" y="8" width="824" height="52" rx="15"/></clipPath>
+<filter id="grf" filterUnits="userSpaceOnUse" x="8" y="8" width="824" height="52" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="7" result="n"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+<feDisplacementMap in="b" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feColorMatrix in="d" type="saturate" values="1.5"/>
+</filter>
+<linearGradient id="grim" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".7" stop-color="#6b7fd6" stop-opacity=".1"/><stop offset="1" stop-color="#6b7fd6" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ghl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+.o0{animation:o0 11s ease-in-out infinite alternate}
+.o1{animation:o1 14s ease-in-out infinite alternate}
+.o2{animation:o2 9s ease-in-out infinite alternate}
+.o3{animation:o3 16s ease-in-out infinite alternate}
+@keyframes o0{50%{transform:translate(168px,23.8px)}100%{transform:translate(268.8px,-9.5px)}}
+@keyframes o1{50%{transform:translate(-201.6px,-23.8px)}100%{transform:translate(134.4px,-14.3px)}}
+@keyframes o2{50%{transform:translate(-235.2px,28.6px)}100%{transform:translate(-100.8px,7.1px)}}
+@keyframes o3{50%{transform:translate(218.4px,-19px)}100%{transform:translate(-168px,16.7px)}}
+.sheen{animation:sheen 7s cubic-bezier(.45,0,.2,1) 1s infinite}
+@keyframes sheen{0%{transform:translateX(-390px) skewX(-20deg)}45%,100%{transform:translateX(1100px) skewX(-20deg)}}
+.n{display:none}
+@media (max-width:600px){.w{display:none}.n{display:inline}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#gco)"><rect width="840" height="68" fill="#dfe4fa"/><circle class="o0" cx="100.8" cy="10.2" r="150" fill="url(#gb0)"/><circle class="o1" cx="420" cy="68" r="150" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="6.8" r="150" fill="url(#gb2)"/><circle class="o3" cx="294" cy="37.4" r="105" fill="url(#gb3)"/><path d="M0 0V68M28 0V68M56 0V68M84 0V68M112 0V68M140 0V68M168 0V68M196 0V68M224 0V68M252 0V68M280 0V68M308 0V68M336 0V68M364 0V68M392 0V68M420 0V68M448 0V68M476 0V68M504 0V68M532 0V68M560 0V68M588 0V68M616 0V68M644 0V68M672 0V68M700 0V68M728 0V68M756 0V68M784 0V68M812 0V68M840 0V68M0 0H840M0 28H840M0 56H840" stroke="#ffffff" stroke-opacity="0.55" stroke-width=".8" fill="none"/></g>
+<rect x="9" y="12" width="822" height="50" rx="15" fill="#1a2a7a" fill-opacity=".16"/>
+<g clip-path="url(#gci)"><g filter="url(#grf)"><circle class="o0" cx="100.8" cy="10.2" r="150" fill="url(#gb0)"/><circle class="o1" cx="420" cy="68" r="150" fill="url(#gb1)"/><circle class="o2" cx="722.4" cy="6.8" r="150" fill="url(#gb2)"/><circle class="o3" cx="294" cy="37.4" r="105" fill="url(#gb3)"/><path d="M0 0V68M28 0V68M56 0V68M84 0V68M112 0V68M140 0V68M168 0V68M196 0V68M224 0V68M252 0V68M280 0V68M308 0V68M336 0V68M364 0V68M392 0V68M420 0V68M448 0V68M476 0V68M504 0V68M532 0V68M560 0V68M588 0V68M616 0V68M644 0V68M672 0V68M700 0V68M728 0V68M756 0V68M784 0V68M812 0V68M840 0V68M0 0H840M0 28H840M0 56H840" stroke="#ffffff" stroke-opacity="0.55" stroke-width=".8" fill="none"/></g><rect width="840" height="68" fill="#ffffff" fill-opacity="0.46"/>
+<rect x="8" y="8" width="824" height="26" fill="url(#ghl)"/></g>
+<g class="w" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="32" y="40" font-size="15" font-weight="700" fill="#0f1730">QC Workbench</text>
+<text x="172" y="40" font-size="12.5" fill="#3a4562">品質管理のための計算ツールと、QC検定・幾何公差の問題集</text>
+<text x="784" y="40" font-size="11" font-family="'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace" fill="#5b6582" text-anchor="end">kotaooka.github.io</text></g>
+<g class="n" font-family="'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif"><text x="32" y="46" font-size="28" font-weight="700" fill="#0f1730">QC Workbench</text></g>
+<path d="M800 28l6 6l-6 6" fill="none" stroke="#3352d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#gci)"><rect class="sheen" x="0" y="-30" width="260" height="128" fill="url(#gsh)"/></g>
+<rect x="8.5" y="8.5" width="823" height="51" rx="15" fill="none" stroke="url(#grim)" stroke-width="1.3"/>
+
+</svg>
