@@ -1,56 +1,16 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
-import { THEMES, glass, R_IN } from "./glass.mjs";
+import { C, M, card, iconBox, chevron } from "./neon.mjs";
+import { Typesetter, esc, clean, width, wrap } from "./type.mjs";
 
 const root = process.env.PROFILE_DIR ? pathToFileURL(process.env.PROFILE_DIR.replace(/\/?$/, "/")) : new URL("../", import.meta.url);
 const config = JSON.parse(await readFile(new URL("profile.config.json", root), "utf8"));
 const data = JSON.parse(await readFile(new URL("data.json", root), "utf8"));
 const OWNER = config.owner;
+const W = 840;
 
-const F_UI = `'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif`;
-const F_NUM = `'IBM Plex Mono',ui-monospace,Consolas,'SFMono-Regular',monospace`;
-const F_DISP = `'Segoe UI Variable Display','SF Pro Display','Inter Display','Inter','Segoe UI',${F_UI}`;
-const T = { disp: 76, num: 38, head: 18, body: 14, note: 12 };
-
-const XML_BAD = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
-const esc = s => String(s).replace(/[\t\n\r]/g, " ").replace(XML_BAD, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const f1 = n => +n.toFixed(1);
-function textWidth(s, size, mono = false) {
-  let w = 0;
-  for (const ch of s) {
-    const c = ch.codePointAt(0);
-    if (c >= 0x2e80 || (c >= 0xff00 && c <= 0xffef)) w += 1;
-    else if (mono) w += 0.6;
-    else if (ch === " ") w += 0.3;
-    else if (/[A-Z0-9]/.test(ch)) w += 0.66;
-    else w += 0.56;
-  }
-  return w * size;
-}
-function clip(s, size, max, mono = false) {
-  if (textWidth(s, size, mono) <= max) return s;
-  const chars = [...s];
-  while (chars.length && textWidth(chars.join("") + "…", size, mono) > max) chars.pop();
-  return chars.join("") + "…";
-}
-function wrap(s, size, max, lines) {
-  const out = [];
-  let cur = "";
-  for (const ch of s) {
-    if (textWidth(cur + ch, size) > max) {
-      if (/[、。，．）」』]/.test(ch)) { cur += ch; continue; }
-      out.push(cur); cur = ch;
-    } else cur += ch;
-  }
-  if (cur) out.push(cur);
-  if (out.length > lines) {
-    out.length = lines;
-    out[lines - 1] = clip(out[lines - 1] + "…", size, max).replace(/……$/, "…");
-  }
-  return out;
-}
-
 const toJst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3);
 const ymd = iso => toJst(iso).toISOString().slice(0, 10);
 const hm = iso => toJst(iso).toISOString().slice(11, 16);
@@ -66,30 +26,26 @@ function loadPortal(html) {
   vm.runInContext(html.slice(start, end) + "\n;globalThis.__out = { groups, tools, figs };", ctx, { timeout: 2000 });
   return ctx.__out;
 }
-const { tools, figs } = loadPortal(data.portalHtml);
+const { tools } = loadPortal(data.portalHtml);
 const portalLead = ((data.portalHtml.match(/<p class="lead">([^<]+)<\/p>/) || [])[1] || "").trim();
 const repoOf = t => t.repo.replace(/\/+$/, "").split("/").pop();
 const toolByRepo = Object.fromEntries(tools.map(t => [repoOf(t).toLowerCase(), t]));
 const nameOfRepo = r => r.toLowerCase() === `${OWNER}.github.io`.toLowerCase() ? "QC Workbench" : (toolByRepo[r.toLowerCase()]?.name || r);
-function figSvg(key, t) {
-  const fn = figs[key];
-  if (!fn) return "";
-  return fn.call(figs)
-    .replaceAll("var(--fig-weak)", t.figWeak)
-    .replaceAll("var(--panel)", t.surface)
-    .replaceAll('"var(--f-num)"', `"${F_NUM}"`);
-}
+const repoByName = Object.fromEntries(data.repos.map(r => [r.name.toLowerCase(), r]));
 
 const exclude = new Set([`${OWNER}.github.io`, ...(config.recentExclude || [])].map(s => s.toLowerCase()));
 const works = data.repos
   .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()))
   .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   .slice(0, config.recentCount)
-  .map(r => ({
-    ...(toolByRepo[r.name.toLowerCase()] || { name: r.name, desc: r.description || "（説明なし）", open: r.url, fig: null, lang: r.language || "" }),
-    key: r.name.toLowerCase(),
-    date: ymd(r.createdAt)
-  }));
+  .map(r => {
+    const portal = toolByRepo[r.name.toLowerCase()];
+    return {
+      ...(portal ? { name: portal.name, desc: portal.desc, open: portal.open, lang: "QC" } : { name: r.name, desc: r.description || "", open: r.url, lang: r.language || "" }),
+      key: r.name.toLowerCase(),
+      date: ymd(r.createdAt)
+    };
+  });
 
 const mine = data.commits.slice().sort((a, b) => b.date.localeCompare(a.date));
 const in7 = mine.filter(c => daysAgo(c.date) <= 7);
@@ -99,7 +55,7 @@ const langTotals = {};
 for (const ls of Object.values(data.languages)) for (const [k, v] of Object.entries(ls)) langTotals[k] = (langTotals[k] || 0) + v;
 const langAll = sumBy(Object.values(langTotals), v => v) || 1;
 let langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ name: k, share: v / langAll }));
-if (langs.length > 5) langs = [...langs.slice(0, 4), { name: "その他", share: sumBy(langs.slice(4), l => l.share) }];
+if (langs.length > 5) langs = [...langs.slice(0, 4), { name: "Other", share: sumBy(langs.slice(4), l => l.share) }];
 const today = ymd(now);
 const dayIndex = d => Math.round((new Date(today + "T00:00:00Z") - new Date(d + "T00:00:00Z")) / 86400e3);
 const WEEKS = 12;
@@ -120,55 +76,79 @@ function historyRows() {
   return rows;
 }
 
-function doc(mode, W, H, label, parts, narrowPx = 600) {
-  const t = THEMES[mode];
-  const g = glass(W, H, t);
-  const p = parts(t);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
-<defs>${g.defs}${p.defs || ""}</defs>
-<style>${g.css}${p.css || ""}
+const LANG_COLOR = { JavaScript: C.yellow, TypeScript: C.cyan, HTML: C.magenta, CSS: C.violet, Kotlin: C.violet, Python: C.cyan, QC: C.cyan };
+const ABBR = { Kotlin: "Kt", JavaScript: "Js", TypeScript: "Ts", Python: "Py", HTML: "Ht", CSS: "Cs", Shell: "Sh", Java: "Jv", "C#": "C#", PowerShell: "Ps", Go: "Go", Rust: "Rs", Batchfile: "Ba", QC: "QC" };
+const langColor = l => LANG_COLOR[l] || C.green;
+const SERIES = [C.cyan, C.magenta, C.yellow, C.violet, C.green];
+
+function svg(Wd, H, label, opts, build, narrowPx = 600) {
+  const ts = new Typesetter();
+  const c = card(Wd, H, opts);
+  const p = build(ts);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(label)}">
+<defs>${c.defs}${p.defs || ""}${ts.defs()}</defs>
+<style>${c.css}${p.css || ""}
 .n{display:none}
 @media (max-width: ${narrowPx}px){.w{display:none}.n{display:inline}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}.sheen{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-${g.back}
+${c.back}
 ${p.body}
-${g.front}
+${c.front}
 </svg>`;
 }
 
-function inset(t, x, y, w, h) {
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R_IN}" fill="${t.inset}"/><rect x="${x + .5}" y="${y + .5}" width="${w - 1}" height="${h - 1}" rx="${R_IN}" fill="none" stroke="${t.insetLine}"/>`;
+const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in{from{transform:translateY(8px)}}`;
+
+function hero() {
+  const H = 300, size = 112, x = 34, y1 = 150, y2 = 252;
+  const layers = (id, cols) => cols.map((c, i) => `<use href="#${id}" x="${i + 1}" y="${i + 1}" fill="${c}"/>`).join("");
+  return svg(W, H, OWNER, { surface: false, glow: 1.5, orbs: true }, ts => {
+    const a = ts.text(OWNER.slice(0, 4), { style: "display", size, x, y: y1, track: -.04, fill: "#fff", id: "l1" });
+    const b = ts.text(OWNER.slice(4), { style: "display", size, x, y: y2, track: -.04, fill: C.cyan, id: "l2" });
+    return {
+      css: `.rise{animation:rise .9s cubic-bezier(.05,.7,.1,1) both}.rise2{animation-delay:.12s}@keyframes rise{from{transform:translateY(${size + 10}px)}}`,
+      defs: `<clipPath id="k1"><rect x="0" y="${y1 - size}" width="${W}" height="${size + 18}"/></clipPath><clipPath id="k2"><rect x="0" y="${y2 - size}" width="${W}" height="${size + 18}"/></clipPath>
+<g id="g1">${a.replace(/ fill="#fff"/, "").replace(' id="l1"', "")}</g><g id="g2">${b.replace(` fill="${C.cyan}"`, "").replace(' id="l2"', "")}</g>`,
+      body: `<g clip-path="url(#k1)"><g class="rise">${layers("g1", ["#2a1f5c", "#241a52", "#1e1647", "#18123c", "#130e32", "#0e0a28"])}<use href="#g1" fill="#fff"/></g></g>
+<g clip-path="url(#k2)"><g class="rise rise2">${layers("g2", ["#1b8f99", "#187f88", "#156f77", "#125f66", "#0f4f55", "#0c3f44"])}<use href="#g2" fill="${C.cyan}"/></g></g>
+<g data-text="${esc(OWNER)}"/>`
+    };
+  });
 }
 
-const ABBR = { Kotlin: "Kt", JavaScript: "Js", TypeScript: "Ts", Python: "Py", HTML: "Ht", CSS: "Cs", Shell: "Sh", Java: "Jv", "C#": "C#", PowerShell: "Ps", Go: "Go", Rust: "Rs" };
-function glyph(t, tool, x, y, w, h) {
-  if (tool.fig && figs[tool.fig]) {
-    const s = Math.min(w / 132, h / 88) * .9;
-    return `<svg x="${f1(x + (w - 132 * s) / 2)}" y="${f1(y + (h - 88 * s) / 2)}" width="${f1(132 * s)}" height="${f1(88 * s)}" viewBox="0 0 132 88" overflow="visible"><g color="${t.accent}">${figSvg(tool.fig, t)}</g></svg>`;
-  }
-  const ab = tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>";
-  const fs = Math.min(h * .4, w * .34);
-  return `<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2)}" font-size="${f1(fs)}" font-weight="600" font-family="${F_NUM}" fill="${t.accent}" text-anchor="middle">${esc(ab)}</text>
-<text x="${f1(x + w / 2)}" y="${f1(y + h / 2 + fs * .2 + 18)}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="middle">${esc(clip(tool.lang || "", T.note, w - 12, true))}</text>`;
+function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
+  return svg(Wd, H, label, {}, ts => {
+    const ix = M + 18, s = 48, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
+    const metaW = meta ? width(meta, "text", 12) + 16 : 0;
+    const subLines = sub ? wrap(sub, "text", 14, right - tx, H > 110 ? 2 : 1) : [];
+    const ty = subLines.length > 1 ? H / 2 - 12 : subLines.length ? H / 2 - 2 : H / 2 + 6;
+    return {
+      css: ENTER,
+      body: `<g class="in">${iconBox(ix, iy, s, color)}
+${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: "#fff" })}
+<g class="w">${ts.text(title, { style: "bold", size: 18, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
+${subLines.map((l, i) => ts.text(l, { style: "text", size: 14, x: tx, y: ty + 22 + i * 20, fill: C.muted })).join("")}
+${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
+<g class="n">${ts.text(title, { style: "bold", size: Wd > 600 ? 34 : 30, x: tx, y: H / 2 + 11, fill: C.text, max: (Wd - tx - 24) * .95 })}</g>
+${chevron(Wd - M - 18, H / 2, color)}</g>`
+    };
+  }, narrowPx);
 }
 
-function lens(t, x, y, w, h) {
-  return {
-    defs: `<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.accent}"/><stop offset="1" stop-color="${t.accent2}"/></linearGradient>
-<linearGradient id="lh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
-    under: `<rect x="${x}" y="${y + 6}" width="${w}" height="${h}" rx="${R_IN}" fill="${t.shadow}" fill-opacity=".22"/>
-<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${R_IN}" fill="url(#lg)" fill-opacity=".88"/>`,
-    over: `<rect x="${x}" y="${y}" width="${w}" height="${f1(h * .55)}" rx="${R_IN}" fill="url(#lh)"/>
-<rect x="${x + .6}" y="${y + .6}" width="${w - 1.2}" height="${h - 1.2}" rx="${R_IN}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`
-  };
+function heading(title, note, color) {
+  const H = 64;
+  return svg(W, H, title, { glow: .7 }, ts => ({
+    body: `<rect x="${M + 20}" y="${H / 2 - 1}" width="22" height="2" fill="${color}"/>
+<g class="w">${ts.text(title, { style: "head", size: 16, x: M + 52, y: H / 2 + 6, fill: C.muted })}${ts.text(note, { style: "text", size: 12, x: W - M - 20, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
+<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 52, y: H / 2 + 11, fill: C.text })}</g>`
+  }));
 }
 
-function areaChart(t, x, y, w, h) {
-  const pad = { l: 16, r: 16, t: 64, b: 32 };
-  const top = Math.max(...weeks, 1) * 1.08;
-  const px = i => x + pad.l + (w - pad.l - pad.r) * i / (weeks.length - 1);
-  const py = a => y + h - pad.b - (h - pad.t - pad.b) * a / top;
+function area(ts, x, y, w, h) {
+  const top = Math.max(...weeks, 1) * 1.1;
+  const px = i => x + w * i / (weeks.length - 1);
+  const py = a => y + h - h * a / top;
   const P = weeks.map((a, i) => [px(i), py(a)]);
   const base = py(0);
   let d = `M${f1(P[0][0])} ${f1(P[0][1])}`;
@@ -178,132 +158,81 @@ function areaChart(t, x, y, w, h) {
     const c2 = [p2[0] - (p3[0] - p1[0]) / 6, Math.min(base, p2[1] - (p3[1] - p1[1]) / 6)];
     d += `C${f1(c1[0])} ${f1(c1[1])} ${f1(c2[0])} ${f1(c2[1])} ${f1(p2[0])} ${f1(p2[1])}`;
   }
-  const last = P[P.length - 1], fg = t.mark;
+  const last = P[P.length - 1];
   return {
-    defs: `<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fg}" stop-opacity=".55"/><stop offset="1" stop-color="${fg}" stop-opacity="0"/></linearGradient>
-<clipPath id="ac"><rect class="wipe" x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`,
-    css: `
-.wipe{transform-box:fill-box;transform-origin:0 50%;animation:wipe 10s cubic-bezier(.2,0,0,1) infinite}
-@keyframes wipe{0%{transform:scaleX(0)}24%,92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.ping{animation:ping 2.4s cubic-bezier(.2,0,0,1) 2.4s infinite}
-@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}`,
-    body: `<g class="w" font-family="${F_UI}" fill="${fg}">
-<text x="${x + 16}" y="${y + 28}" font-size="${T.note}" fill-opacity=".85">週ごとのコミット</text>
-<text x="${x + 16}" y="${y + 52}" font-size="${T.head}" font-family="${F_NUM}" font-weight="600">${inWeeks}<tspan font-size="${T.note}" font-family="${F_UI}" font-weight="400" fill-opacity=".8"> / 12週</tspan></text>
-<text x="${x + pad.l}" y="${y + h - 12}" font-size="${T.note}" fill-opacity=".75">12週前</text>
-<text x="${x + w - pad.r}" y="${y + h - 12}" font-size="${T.note}" fill-opacity=".85" text-anchor="end">今週 ${weeks[weeks.length - 1]}</text>
-</g>
-<g clip-path="url(#ac)"><path d="${d}L${f1(last[0])} ${f1(base)}L${f1(P[0][0])} ${f1(base)}Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round"/></g>
-<circle class="ping" style="transform-origin:${f1(last[0])}px ${f1(last[1])}px" cx="${f1(last[0])}" cy="${f1(last[1])}" r="5" fill="none" stroke="${fg}" stroke-width="1.5"/>
-<circle cx="${f1(last[0])}" cy="${f1(last[1])}" r="4" fill="${fg}"/>`
+    defs: `<linearGradient id="al" x1="0" x2="1"><stop offset="0" stop-color="${C.magenta}"/><stop offset="1" stop-color="${C.cyan}"/></linearGradient>
+<linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.magenta}" stop-opacity=".35"/><stop offset="1" stop-color="${C.magenta}" stop-opacity="0"/></linearGradient>
+<clipPath id="aw"><rect class="wipe" x="${x - 6}" y="${y - 10}" width="${w + 12}" height="${h + 16}"/></clipPath>`,
+    css: `.wipe{transform-box:fill-box;transform-origin:0 50%;animation:wipe 1.4s cubic-bezier(.2,0,0,1) .3s both}@keyframes wipe{from{transform:scaleX(0)}}
+.ping{animation:ping 2.4s cubic-bezier(.2,0,0,1) 1.6s infinite}@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}`,
+    body: `<line x1="${x}" y1="${f1(base)}" x2="${x + w}" y2="${f1(base)}" stroke="${C.border}"/>
+<g clip-path="url(#aw)"><path d="${d}L${f1(last[0])} ${f1(base)}L${f1(P[0][0])} ${f1(base)}Z" fill="url(#af)"/><path d="${d}" fill="none" stroke="url(#al)" stroke-width="2.4" stroke-linecap="round"/></g>
+<circle class="ping" style="transform-origin:${f1(last[0])}px ${f1(last[1])}px" cx="${f1(last[0])}" cy="${f1(last[1])}" r="5" fill="none" stroke="${C.cyan}" stroke-width="1.5"/>
+<circle cx="${f1(last[0])}" cy="${f1(last[1])}" r="4" fill="${C.cyan}"/>
+${ts.text("12 weeks ago", { style: "text", size: 12, x, y: y + h + 20, fill: C.muted })}
+${ts.text(`This week ${weeks[weeks.length - 1]}`, { style: "text", size: 12, x: x + w, y: y + h + 20, anchor: "end", fill: C.muted })}`
   };
 }
 
-function hero(mode) {
-  const W = 840, H = 240, lx = 528, ly = 24, lw = 288, lh = 192;
-  return doc(mode, W, H, OWNER, t => {
-    const L = lens(t, lx, ly, lw, lh);
-    const C = areaChart(t, lx, ly, lw, lh);
-    return {
-      defs: L.defs + C.defs, css: C.css,
-      body: `${L.under}${C.body}${L.over}
-<text x="34" y="96" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" class="w">github.com/${OWNER}</text>
-<text x="29" y="168" font-size="${T.disp}" font-weight="700" font-family="${F_DISP}" fill="${t.ink}" letter-spacing="-2.5">${esc(clip(OWNER, T.disp, lx - 56))}</text>`
-    };
-  });
-}
-
-function tile(mode, tool, W) {
-  const H = 152, gx = 24, gs = H - 48, tx = gx + gs + 24, tw = W - tx - 32;
-  const nameN = W > 600 ? 36 : 30;
-  return doc(mode, W, H, `${tool.name}：${tool.desc}`, t => ({
-    body: `${inset(t, gx, 24, gs, gs)}${glyph(t, tool, gx, 24, gs, gs)}
-<g class="w" font-family="${F_UI}">
-<text x="${tx}" y="48" font-size="${T.head}" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, T.head, tw))}</text>
-${wrap(tool.desc, T.body, tw * .94, 2).map((l, i) => `<text x="${tx}" y="${76 + i * 21}" font-size="${T.body}" fill="${t.ink2}">${esc(l)}</text>`).join("")}
-<text x="${W - 32}" y="${H - 28}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${esc(tool.date)}</text>
-</g>
-<g class="n" font-family="${F_UI}"><text x="${tx}" y="${H / 2 + 11}" font-size="${nameN}" font-weight="700" fill="${t.ink}">${esc(clip(tool.name, nameN, (W - tx - 24) * .82))}</text></g>`
-  }), W > 600 ? 600 : 260);
-}
-
-function strip(mode, { title, lead, meta, label }) {
-  const W = 840, H = 80, y = 46, lx = f1(32 + textWidth(title, T.head) * 1.2 + 24);
-  return doc(mode, W, H, label, t => ({
-    body: `<g class="w" font-family="${F_UI}"><text x="32" y="${y}" font-size="${T.head}" font-weight="700" fill="${t.ink}">${esc(title)}</text>
-<text x="${lx}" y="${y - 1}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(lead, T.body, W - 96 - lx - textWidth(meta, T.note, true) - 24))}</text>
-<text x="${W - 64}" y="${y - 1}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${esc(meta)}</text></g>
-<g class="n" font-family="${F_UI}"><text x="32" y="${y + 6}" font-size="32" font-weight="700" fill="${t.ink}">${esc(clip(title, 32, W - 120))}</text></g>
-<path d="M${W - 42} ${H / 2 - 7}l7 7l-7 7" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
-  }));
-}
-
-function linkCard(mode, l, W) {
-  const H = 80, y = 46, lx = f1(32 + textWidth(l.label, T.head) * 1.2 + 16), big = W > 600 ? 32 : 36;
-  return doc(mode, W, H, `${l.label}：${l.text}`, t => ({
-    body: `<g class="w" font-family="${F_UI}"><text x="32" y="${y}" font-size="${T.head}" font-weight="700" font-family="${F_DISP}" fill="${t.ink}">${esc(l.label)}</text>
-<text x="${lx}" y="${y - 1}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(l.text, T.body, W - lx - 72))}</text></g>
-<g class="n" font-family="${F_DISP}"><text x="32" y="${y + 6}" font-size="${big}" font-weight="700" fill="${t.ink}">${esc(clip(l.label, big, W - 100))}</text></g>
-<path d="M${W - 42} ${H / 2 - 7}l7 7l-7 7" fill="none" stroke="${t.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
-  }), W > 600 ? 600 : 260);
-}
-
-function stats(mode) {
-  const W = 840, H = 264;
-  const k = [["直近12週のコミット", inWeeks, true], ["直近7日", in7.length], ["公開中のツール", tools.length], ["これまでのコミット", mine.length]];
-  return doc(mode, W, H, `活動の記録：直近12週のコミット ${inWeeks}、公開中のツール ${tools.length}`, t => {
-    const lx = 480, bx = lx + 104, bw = W - 32 - 64 - bx, maxS = Math.max(...langs.map(l => l.share), .01);
+function activity() {
+  const H = 316;
+  const k = [["Commits, 12 weeks", inWeeks, C.cyan], ["Last 7 days", in7.length, C.text], ["Tools", tools.length, C.text], ["All commits", mine.length, C.text]];
+  return svg(W, H, `Activity: ${inWeeks} commits in 12 weeks, ${tools.length} tools`, {}, ts => {
+    const A = area(ts, M + 24, 168, 440, 88);
+    const lx = 530, bx = lx + 92, bw = W - M - 24 - 52 - bx, maxS = Math.max(...langs.map(l => l.share), .01);
     const rows = langs.map((l, j) => {
-      const y = 96 + j * 28, col = l.name === "その他" ? t.muted : t.series[j % 4];
-      return `<text x="${lx}" y="${y}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(l.name, T.body, 96))}</text>
-<rect x="${bx}" y="${y - 9}" width="${bw}" height="8" rx="4" fill="${t.inset}"/>
-<rect class="hb" style="animation-delay:${(.2 + j * .1).toFixed(2)}s" x="${bx}" y="${y - 9}" width="${f1(Math.max(4, bw * l.share / maxS))}" height="8" rx="4" fill="${col}"/>
-<text x="${W - 32}" y="${y}" font-size="${T.note}" font-family="${F_NUM}" fill="${t.muted}" text-anchor="end">${(l.share * 100).toFixed(1)}%</text>`;
+      const y = 176 + j * 24, col = l.name === "Other" ? C.muted : SERIES[j % SERIES.length];
+      return `${ts.text(l.name, { style: "text", size: 13, x: lx, y, fill: C.text, max: 88 })}
+<rect x="${bx}" y="${y - 8}" width="${bw}" height="6" rx="3" fill="#fff" fill-opacity=".06"/>
+<rect class="hb" style="animation-delay:${(.3 + j * .08).toFixed(2)}s" x="${bx}" y="${y - 8}" width="${f1(Math.max(3, bw * l.share / maxS))}" height="6" rx="3" fill="${col}"/>
+${ts.text(`${(l.share * 100).toFixed(1)}%`, { style: "text", size: 12, x: W - M - 24, y, anchor: "end", fill: C.muted })}`;
     }).join("");
-    const top2 = langs.filter(l => l.name !== "その他").slice(0, 2).map(l => `${l.name} ${(l.share * 100).toFixed(0)}%`).join("・");
     return {
-      css: `
-.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}
-@keyframes hb{from{transform:scaleX(0)}}`,
-      body: `<g class="w" font-family="${F_UI}">
-<text x="32" y="50" font-size="${T.head}" font-weight="700" fill="${t.ink}">活動の記録</text>
-<text x="${W - 32}" y="50" font-size="${T.note}" fill="${t.muted}" text-anchor="end"><tspan font-family="${F_NUM}">${ymd(now)} ${hm(now)}</tspan> 時点</text>
-${k.map(([l, v, hi], i) => { const x = 32 + (i % 2) * 208, y = 96 + Math.floor(i / 2) * 88; return `<text x="${x}" y="${y}" font-size="${T.body}" fill="${t.ink2}">${l}</text><text x="${x}" y="${y + 42}" font-size="${T.num}" font-weight="600" font-family="${F_NUM}" fill="${hi ? t.accent : t.ink}" letter-spacing="-1">${v}</text>`; }).join("")}
-<line x1="${lx - 32}" y1="80" x2="${lx - 32}" y2="${H - 32}" stroke="${t.line}"/>
+      defs: A.defs,
+      css: A.css + ENTER + `.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}@keyframes hb{from{transform:scaleX(0)}}`,
+      body: `<g class="w">
+<rect x="${M + 24}" y="${M + 31}" width="22" height="2" fill="${C.cyan}"/>
+${ts.text("Activity", { style: "head", size: 16, x: M + 56, y: M + 38, fill: C.muted })}
+${ts.text(`${ymd(now)} ${hm(now)} JST`, { style: "text", size: 12, x: W - M - 24, y: M + 37, anchor: "end", fill: C.muted })}
+${k.map(([l, v, col], i) => `<g class="in" style="animation-delay:${(.1 + i * .06).toFixed(2)}s">${ts.text(String(v), { style: "display", size: 38, x: M + 24 + i * 198, y: 114, fill: col, track: -.02 })}${ts.text(l, { style: "text", size: 13, x: M + 24 + i * 198, y: 138, fill: C.muted })}</g>`).join("")}
+${A.body}
+<line x1="${lx - 28}" y1="160" x2="${lx - 28}" y2="${H - 30}" stroke="${C.border}"/>
 ${rows}
-${mine.length ? `<text x="${lx}" y="${H - 32}" font-size="${T.note}" fill="${t.muted}">${firstMonth} から、${repoCount} のリポジトリで</text>` : ""}
+${mine.length ? ts.text(`Since ${firstMonth}, ${repoCount} repositories`, { style: "text", size: 12, x: lx, y: H - 26, fill: C.muted }) : ""}
 </g>
-<g class="n" font-family="${F_UI}">
-<text x="32" y="80" font-size="28" fill="${t.ink2}">12週のコミット</text><text x="32" y="170" font-size="84" font-weight="600" font-family="${F_NUM}" fill="${t.accent}">${inWeeks}</text>
-<text x="432" y="80" font-size="28" fill="${t.ink2}">直近7日</text><text x="432" y="170" font-size="84" font-weight="600" font-family="${F_NUM}" fill="${t.ink}">${in7.length}</text>
-<text x="32" y="224" font-size="26" fill="${t.muted}">${esc(clip(top2, 26, 760))}</text>
+<g class="n">
+${ts.text(String(inWeeks), { style: "display", size: 84, x: 34, y: 150, fill: C.cyan })}
+${ts.text("commits, 12 weeks", { style: "text", size: 28, x: 34, y: 200, fill: C.muted })}
+${ts.text(String(in7.length), { style: "display", size: 84, x: 460, y: 150, fill: C.text })}
+${ts.text("last 7 days", { style: "text", size: 28, x: 460, y: 200, fill: C.muted })}
 </g>`
     };
   });
 }
 
-function history(mode) {
+function recently() {
   const rows = historyRows();
-  const W = 840, rowH = 40, top = 72;
-  const H = top + Math.max(rows.length, 1) * rowH + 24;
-  return doc(mode, W, H, "最近の更新", t => {
+  const top = 70, rowH = 50;
+  const H = top + Math.max(rows.length, 1) * rowH + 18;
+  return svg(W, H, "Recently", {}, ts => {
     let w = "", n = "";
     rows.forEach((r, i) => {
       const y = top + i * rowH, live = r.date === today;
-      if (i) w += `<line x1="32" y1="${y}" x2="${W - 32}" y2="${y}" stroke="${t.line}"/>`;
-      w += `<text x="32" y="${y + 25}" font-size="${T.note}" font-family="${F_NUM}" fill="${live ? t.accent : t.muted}">${r.date}</text>`;
-      w += `<text x="136" y="${y + 25}" font-size="${T.body}" font-weight="700" fill="${t.ink}">${esc(clip(nameOfRepo(r.repo), T.body, 184))}</text>`;
-      w += `<text x="336" y="${y + 25}" font-size="${T.body}" fill="${t.ink2}">${esc(clip(r.message, T.body, (W - 336 - 32) * .9))}</text>`;
-      const ny = 70 + i * ((H - 90) / rows.length);
-      n += `<text x="32" y="${f1(ny + 36)}" font-size="24" font-family="${F_NUM}" fill="${live ? t.accent : t.muted}">${r.date.slice(5)}</text><text x="132" y="${f1(ny + 36)}" font-size="27" font-weight="700" fill="${t.ink}">${esc(clip(nameOfRepo(r.repo), 27, 640))}</text>`;
+      w += `<g class="in" style="animation-delay:${(.05 * i).toFixed(2)}s">${ts.text(nameOfRepo(r.repo), { style: "bold", size: 15, x: M + 44, y: y + 18, fill: C.text, max: 360 })}
+${ts.text(`${r.date}${live ? " · today" : ""}`, { style: "text", size: 12, x: W - M - 24, y: y + 18, anchor: "end", fill: live ? C.cyan : C.muted })}
+${ts.text(r.message, { style: "text", size: 13, x: M + 44, y: y + 38, fill: C.muted, max: W - M * 2 - 44 - 24 })}</g>`;
+      const ny = 64 + i * ((H - 84) / rows.length);
+      n += ts.text(nameOfRepo(r.repo), { style: "bold", size: 27, x: 44, y: ny + 34, fill: C.text, max: 760 });
     });
-    if (!rows.length) w += `<text x="32" y="${top + 25}" font-size="${T.body}" fill="${t.muted}">まだコミットがありません</text>`;
+    if (!rows.length) w += ts.text("No commits yet", { style: "text", size: 14, x: M + 44, y: top + 20, fill: C.muted });
     return {
-      body: `<g font-family="${F_UI}">
-<g class="w"><text x="32" y="50" font-size="${T.head}" font-weight="700" fill="${t.ink}">最近の更新</text>
-<text x="${W - 32}" y="50" font-size="${T.note}" fill="${t.muted}" text-anchor="end">リポジトリごとの最新のコミット</text>${w}</g>
-<g class="n"><text x="32" y="50" font-size="32" font-weight="700" fill="${t.ink}">最近の更新</text>${n}</g>
-</g>`
+      css: ENTER,
+      body: `<circle cx="${M + 29}" cy="${M + 33}" r="4" fill="${C.cyan}"/>
+<g class="w">${ts.text("Recently", { style: "bold", size: 14, x: M + 42, y: M + 38, fill: C.cyan })}</g>
+<g class="n">${ts.text("Recently", { style: "bold", size: 28, x: M + 42, y: M + 46, fill: C.cyan })}</g>
+<rect x="${M + 24}" y="${top - 8}" width="2" height="${H - top - 10}" fill="${C.cyan}"/>
+<g class="w">${ts.text("Latest commit per repository", { style: "text", size: 12, x: W - M - 24, y: M + 37, anchor: "end", fill: C.muted })}${w}</g>
+<g class="n">${n}</g>`
     };
   });
 }
@@ -311,11 +240,8 @@ function history(mode) {
 function pairWidths(n) {
   return [...Array(n)].map((_, i) => i < n - (n % 2) ? 412 : 840);
 }
-
 function tileWidths(n) {
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(i === 0 || (i === n - 1 && (n - 1) % 2 === 1) ? 840 : 412);
-  return out;
+  return [...Array(n)].map((_, i) => i === 0 || (i === n - 1 && (n - 1) % 2 === 1) ? 840 : 412);
 }
 
 const out = new URL("assets/", root);
@@ -326,31 +252,34 @@ const widths = tileWidths(works.length);
 const links = (config.links || []).map(l => ({ ...l, key: l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link" }));
 const linkWidths = pairWidths(links.length);
 const reposUrl = `https://github.com/${OWNER}?tab=repositories`;
-for (const mode of ["light", "dark"]) {
-  files[`hero-${mode}.svg`] = hero(mode);
-  files[`qc-${mode}.svg`] = strip(mode, { title: "QC Workbench", lead: portalLead, meta: "kotaooka.github.io", label: `QC Workbench：${portalLead}` });
-  files[`repos-${mode}.svg`] = strip(mode, { title: "GitHub のリポジトリ", lead: `公開 ${data.repos.length} 件`, meta: `github.com/${OWNER}`, label: `GitHub のリポジトリ：公開 ${data.repos.length} 件` });
-  links.forEach((l, i) => { files[`link-${l.key}-${mode}.svg`] = linkCard(mode, l, linkWidths[i]); });
-  files[`stats-${mode}.svg`] = stats(mode);
-  files[`history-${mode}.svg`] = history(mode);
-  works.forEach((tool, i) => { files[`tile-${tool.key}-${widths[i]}-${mode}.svg`] = tile(mode, tool, widths[i]); });
-}
-for (const [name, svg] of Object.entries(files)) await writeFile(new URL(name, out), svg);
+const reposLabel = `${data.repos.length} public repositories`;
+
+files["hero.svg"] = hero();
+if (config.linksPage) files["links.svg"] = row(W, 84, { title: "Links", sub: config.linksPage.replace(/^https?:\/\//, "").replace(/\/$/, ""), color: C.magenta, glyph: "↗", label: `Links: ${config.linksPage}` });
+links.forEach((l, i) => { files[`link-${l.key}.svg`] = row(linkWidths[i], 84, { title: l.label, sub: l.text, color: C.magenta, glyph: l.label.slice(0, 1), label: `${l.label}: ${l.text}` }, linkWidths[i] > 600 ? 600 : 260); });
+files["works.svg"] = heading("Works", "Latest repositories", C.yellow);
+works.forEach((tool, i) => {
+  files[`tile-${tool.key}-${widths[i]}.svg`] = row(widths[i], 124, {
+    title: tool.name, sub: tool.desc, meta: tool.date, color: langColor(tool.lang), glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
+  }, widths[i] > 600 ? 600 : 260);
+});
+files["qc.svg"] = row(W, 84, { title: "QC Workbench", sub: portalLead, meta: "kotaooka.github.io", color: C.cyan, glyph: "QC", label: `QC Workbench: ${portalLead}` });
+files["repos.svg"] = row(W, 84, { title: "Repositories", sub: reposLabel, meta: `github.com/${OWNER}`, color: C.green, glyph: "{}", label: `Repositories: ${reposLabel}` });
+files["activity.svg"] = activity();
+files["recently.svg"] = recently();
+for (const [name, s] of Object.entries(files)) await writeFile(new URL(name, out), s);
 
 const ver = new Date(now).getTime().toString(36);
-const pic = (base, alt, width = "100%") =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/${base}-dark.svg?v=${ver}"><img src="./assets/${base}-light.svg?v=${ver}" width="${width}" alt="${esc(alt)}"></picture>`;
-const link = (href, inner) => `<a href="${href}">${inner}</a>`;
+const img = (base, alt, w = "100%") => `<img src="./assets/${base}.svg?v=${ver}" width="${w}" alt="${esc(alt)}">`;
+const link = (href, inner) => `<a href="${esc(href)}">${inner}</a>`;
 
 let md = `<!-- このファイルは scripts/render.mjs が自動で作ります。直接は編集せず、profile.config.json か scripts/ を直してください -->
 
-${pic("hero", OWNER)}
-${links.length ? `\n<p>${links.map((l, i) => link(l.url, pic(`link-${l.key}`, `${l.label}：${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
-### 作ったもの
+${img("hero", OWNER)}
+${config.linksPage ? link(config.linksPage, img("links", `Links: ${config.linksPage}`)) + "\n" : ""}${links.length ? `<p>${links.map((l, i) => link(l.url, img(`link-${l.key}`, `${l.label}: ${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
+<p>${img("works", "Works")}${works.map((tool, i) => link(tool.open, img(`tile-${tool.key}-${widths[i]}`, `${tool.name}: ${clean(tool.desc)}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, img("qc", `QC Workbench: ${portalLead}`))}${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
 
-<p>${works.map((tool, i) => link(tool.open, pic(`tile-${tool.key}-${widths[i]}`, `${tool.name}：${tool.desc}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, pic("qc", `QC Workbench：${portalLead}`))}${link(reposUrl, pic("repos", `GitHub のリポジトリ：公開 ${data.repos.length} 件`))}</p>
-
-<p>${pic("stats", "活動の記録")}${pic("history", "最近の更新")}</p>
+<p>${img("activity", "Activity")}${img("recently", "Recently")}</p>
 `;
 if (config.support) md += `\n<p align="right"><sub><a href="${config.support}">☕ 開発を応援する（Buy Me a Coffee）</a></sub></p>\n`;
 await writeFile(new URL("README.md", root), md);
