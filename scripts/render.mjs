@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
-import { C, M, card, iconBox, chevron, neonBar } from "./neon.mjs";
+import { C, M, card, iconBox, chevron } from "./neon.mjs";
 import { Typesetter, esc, clean, width, wrap } from "./type.mjs";
 
 const root = process.env.PROFILE_DIR ? pathToFileURL(process.env.PROFILE_DIR.replace(/\/?$/, "/")) : new URL("../", import.meta.url);
@@ -84,9 +84,7 @@ function historyRows() {
   return rows;
 }
 
-const LANG_COLOR = { JavaScript: C.yellow, TypeScript: C.cyan, HTML: C.magenta, CSS: C.violet, Kotlin: C.violet, Python: C.cyan, QC: C.cyan };
 const ABBR = { Kotlin: "Kt", JavaScript: "Js", TypeScript: "Ts", Python: "Py", HTML: "Ht", CSS: "Cs", Shell: "Sh", Java: "Jv", "C#": "C#", PowerShell: "Ps", Go: "Go", Rust: "Rs", Batchfile: "Ba", QC: "QC" };
-const langColor = l => LANG_COLOR[l] || C.green;
 const SERIES = [C.cyan, C.magenta, C.yellow, C.violet, C.green];
 
 function svg(Wd, H, label, opts, build, narrowPx = 600) {
@@ -109,17 +107,17 @@ ${c.front}
 const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in{from{transform:translateY(8px)}}`;
 
 function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
-  return svg(Wd, H, label, { accent: color }, ts => {
-    const ix = M + 18, s = 48, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
+  return svg(Wd, H, label, {}, ts => {
+    const ix = M + 18, s = 40, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
     const metaW = meta ? width(meta, "text", 12) + 16 : 0;
-    const subLines = sub ? wrap(sub, "text", 14, right - tx, H > 110 ? 2 : 1) : [];
+    const subLines = sub ? wrap(sub, "text", 13, right - tx, H > 110 ? 2 : 1) : [];
     const ty = subLines.length > 1 ? H / 2 - 12 : subLines.length ? H / 2 - 2 : H / 2 + 6;
     return {
       css: ENTER,
       body: `<g class="in">${iconBox(ix, iy, s, color)}
-${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: color })}
-<g class="w">${ts.text(title, { style: "bold", size: 18, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
-${subLines.map((l, i) => ts.text(l, { style: "text", size: 14, x: tx, y: ty + 22 + i * 20, fill: C.muted })).join("")}
+${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: "#fff" })}
+<g class="w">${ts.text(title, { style: "bold", size: 17, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
+${subLines.map((l, i) => ts.text(l, { style: "text", size: 13, x: tx, y: ty + 21 + i * 19, fill: C.muted })).join("")}
 ${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
 <g class="n">${ts.text(title, { style: "bold", size: Wd > 600 ? 34 : 30, x: tx, y: H / 2 + 11, fill: C.text, max: (Wd - tx - 24) * .95 })}</g>
 ${chevron(Wd - M - 18, H / 2, color)}</g>`
@@ -128,11 +126,11 @@ ${chevron(Wd - M - 18, H / 2, color)}</g>`
 }
 
 function heading(title, note, color) {
-  const H = 64;
-  return svg(W, H, title, { glow: .7, accent: color }, ts => ({
-    body: `${neonBar(M + 20, H / 2, 22, color)}
-<g class="w">${ts.text(title, { style: "head", size: 16, x: M + 52, y: H / 2 + 6, fill: color })}${ts.text(note, { style: "text", size: 12, x: W - M - 20, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
-<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 52, y: H / 2 + 11, fill: color })}</g>`
+  const H = 48;
+  return svg(W, H, title, { bare: true }, ts => ({
+    body: `<rect x="${M}" y="${H / 2 - 1}" width="22" height="2" fill="${color}"/>
+<g class="w">${ts.text(title, { style: "head", size: 15, x: M + 32, y: H / 2 + 5.5, fill: C.muted })}${ts.text(note, { style: "text", size: 12, x: W - M, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
+<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 32, y: H / 2 + 11, fill: C.muted })}</g>`
   }));
 }
 
@@ -168,7 +166,7 @@ ${ts.text(`This week ${weeks[weeks.length - 1]}`, { style: "text", size: 12, x: 
 function activity() {
   const H = 316;
   const k = [["Commits, 12 weeks", inWeeks, C.cyan], ["Last 7 days", in7.length, C.text], ["Tools", tools.length, C.text], ["All commits", mine.length, C.text]];
-  return svg(W, H, `Activity: ${inWeeks} commits in 12 weeks, ${tools.length} tools`, { accent: C.cyan }, ts => {
+  return svg(W, H, `Activity: ${inWeeks} commits in 12 weeks, ${tools.length} tools`, {}, ts => {
     const A = area(ts, M + 24, 168, 440, 88);
     const lx = 530, bx = lx + 92, bw = W - M - 24 - 52 - bx, maxS = Math.max(...langs.map(l => l.share), .01);
     const rows = langs.map((l, j) => {
@@ -182,8 +180,8 @@ ${ts.text(`${(l.share * 100).toFixed(1)}%`, { style: "text", size: 12, x: W - M 
       defs: A.defs,
       css: A.css + ENTER + `.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}@keyframes hb{from{transform:scaleX(0)}}`,
       body: `<g class="w">
-${neonBar(M + 24, M + 32, 22, C.cyan)}
-${ts.text("Activity", { style: "head", size: 16, x: M + 56, y: M + 38, fill: C.cyan })}
+<rect x="${M + 24}" y="${M + 31}" width="22" height="2" fill="${C.cyan}"/>
+${ts.text("Activity", { style: "head", size: 16, x: M + 56, y: M + 38, fill: C.muted })}
 ${ts.text(`${ymd(now)} ${hm(now)} JST`, { style: "text", size: 12, x: W - M - 24, y: M + 37, anchor: "end", fill: C.muted })}
 ${k.map(([l, v, col], i) => `<g class="in" style="animation-delay:${(.1 + i * .06).toFixed(2)}s">${ts.text(String(v), { style: "display", size: 38, x: M + 24 + i * 198, y: 114, fill: col, track: -.02 })}${ts.text(l, { style: "text", size: 13, x: M + 24 + i * 198, y: 138, fill: C.muted })}</g>`).join("")}
 ${A.body}
@@ -205,7 +203,7 @@ function recently() {
   const rows = historyRows();
   const top = 70, rowH = 50;
   const H = top + Math.max(rows.length, 1) * rowH + 18;
-  return svg(W, H, "Recently", { accent: C.cyan }, ts => {
+  return svg(W, H, "Recently", {}, ts => {
     let w = "", n = "";
     rows.forEach((r, i) => {
       const y = top + i * rowH, live = r.date === today;
@@ -251,13 +249,13 @@ links.forEach((l, i) => { files[`link-${l.key}.svg`] = row(linkWidths[i], 84, { 
 files["works.svg"] = heading("Works", "Pinned projects", C.yellow);
 if (latest.length) files["latest.svg"] = heading("Latest", "Newest repositories", C.cyan);
 const tileFile = (tool, w) => `tile-${tool.key}-${w}`;
-const tile = (tool, w) => {
+const tile = (tool, w, color) => {
   files[`${tileFile(tool, w)}.svg`] = row(w, 124, {
-    title: tool.name, sub: tool.desc, meta: tool.meta, color: langColor(tool.lang), glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
+    title: tool.name, sub: tool.desc, meta: tool.meta, color, glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
   }, w > 600 ? 600 : 260);
 };
-featured.forEach((tool, i) => tile(tool, featuredWidths[i]));
-latest.forEach((tool, i) => tile(tool, latestWidths[i]));
+featured.forEach((tool, i) => tile(tool, featuredWidths[i], C.yellow));
+latest.forEach((tool, i) => tile(tool, latestWidths[i], C.cyan));
 files["repos.svg"] = row(W, 84, { title: "Repositories", sub: reposLabel, meta: `github.com/${OWNER}`, color: C.green, glyph: "{}", label: `Repositories: ${reposLabel}` });
 files["activity.svg"] = activity();
 files["recently.svg"] = recently();
