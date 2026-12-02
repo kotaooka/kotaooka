@@ -6,7 +6,7 @@ export const C = {
   muted: "#b3abd6",
   magenta: "#ff3dcb",
   cyan: "#3df5ff",
-  violet: "#a99cff",
+  violet: "#8c7bff",
   yellow: "#ffd23d",
   green: "#5bff9e"
 };
@@ -15,7 +15,7 @@ export const M = 6, R = 14;
 
 const f = n => +n.toFixed(1);
 
-export function card(W, H, { surface = true, glow = 1 } = {}) {
+export function card(W, H, { surface = true, glow = 1, bare = false } = {}) {
   const iw = W - 2 * M, ih = H - 2 * M;
   const big = Math.max(iw, ih * 2);
   const blobs = [
@@ -39,6 +39,7 @@ export function card(W, H, { surface = true, glow = 1 } = {}) {
   const back = `<g clip-path="url(#cc)"><rect x="${M}" y="${M}" width="${iw}" height="${ih}" fill="${C.night}"/>${shapes}${surface ? `<rect x="${M}" y="${M}" width="${iw}" height="${ih}" fill="${C.surface}"/>` : ""}<rect x="${M}" y="${M}" width="${iw}" height="${ih}" fill="url(#gr)"/></g>`;
   const front = `<rect x="${M + .5}" y="${M + .5}" width="${iw - 1}" height="${ih - 1}" rx="${R}" fill="none" stroke="${C.border}"/>
 <path d="M${M + R} ${M + 1}H${W - M - R}" stroke="#fff" stroke-opacity=".06"/>`;
+  if (bare) return { defs: "", back: "", front: "", css: "" };
   return { defs, back, front, css };
 }
 
@@ -47,5 +48,5 @@ export function iconBox(x, y, s, color) {
 }
 
 export function chevron(x, cy, color) {
-  return `<path d="M${f(x - 5)} ${f(cy - 6)}l6 6l-6 6" fill="none" stroke="${color}" stroke-opacity=".75" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>`;
+  return `<path d="M${f(x - 5)} ${f(cy - 6)}l6 6l-6 6" fill="none" stroke="${color}" stroke-opacity=".6" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>`;
 }

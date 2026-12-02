@@ -2,10 +2,11 @@
   "owner": "kotaooka",
   "portal": "https://kotaooka.github.io/",
   "portalSource": "https://raw.githubusercontent.com/kotaooka/kotaooka.github.io/main/index.html",
-  "recentCount": 4,
-  "recentExclude": [],
+  "recentCount": 2,
+  "recentExclude": ["links"],
   "pinned": [
-    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" }
+    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" },
+    { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" }
   ],
   "historyRows": 8,
   "support": "https://buymeacoffee.com/kotaooka",

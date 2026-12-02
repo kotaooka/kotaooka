@@ -42,17 +42,18 @@ const toWork = (r, url) => {
   return {
     ...(portal ? { name: portal.name, desc: portal.desc, open: portal.open, lang: "QC" } : { name: r.name, desc: r.description || "", open: url || r.homepage || r.url, lang: r.language || "" }),
     key: r.name.toLowerCase(),
-    date: ymd(r.createdAt)
+    meta: ymd(r.createdAt)
   };
 };
-const works = [
+const featured = [
   ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url)),
-  ...data.repos
-    .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, config.recentCount)
-    .map(r => toWork(r, r.url))
+  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench", meta: config.portal.replace(/^https?:\/\//, "").replace(/\/$/, "") }
 ];
+const latest = data.repos
+  .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
+  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .slice(0, config.recentCount)
+  .map(r => toWork(r, r.url));
 
 const mine = data.commits.slice().sort((a, b) => b.date.localeCompare(a.date));
 const in7 = mine.filter(c => daysAgo(c.date) <= 7);
@@ -83,9 +84,7 @@ function historyRows() {
   return rows;
 }
 
-const LANG_COLOR = { JavaScript: C.yellow, TypeScript: C.cyan, HTML: C.magenta, CSS: C.violet, Kotlin: C.violet, Python: C.cyan, QC: C.cyan };
 const ABBR = { Kotlin: "Kt", JavaScript: "Js", TypeScript: "Ts", Python: "Py", HTML: "Ht", CSS: "Cs", Shell: "Sh", Java: "Jv", "C#": "C#", PowerShell: "Ps", Go: "Go", Rust: "Rs", Batchfile: "Ba", QC: "QC" };
-const langColor = l => LANG_COLOR[l] || C.green;
 const SERIES = [C.cyan, C.magenta, C.yellow, C.violet, C.green];
 
 function svg(Wd, H, label, opts, build, narrowPx = 600) {
@@ -109,16 +108,16 @@ const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in
 
 function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
   return svg(Wd, H, label, {}, ts => {
-    const ix = M + 18, s = 48, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
+    const ix = M + 18, s = 40, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
     const metaW = meta ? width(meta, "text", 12) + 16 : 0;
-    const subLines = sub ? wrap(sub, "text", 14, right - tx, H > 110 ? 2 : 1) : [];
+    const subLines = sub ? wrap(sub, "text", 13, right - tx, H > 110 ? 2 : 1) : [];
     const ty = subLines.length > 1 ? H / 2 - 12 : subLines.length ? H / 2 - 2 : H / 2 + 6;
     return {
       css: ENTER,
       body: `<g class="in">${iconBox(ix, iy, s, color)}
 ${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: "#fff" })}
-<g class="w">${ts.text(title, { style: "bold", size: 18, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
-${subLines.map((l, i) => ts.text(l, { style: "text", size: 14, x: tx, y: ty + 22 + i * 20, fill: C.muted })).join("")}
+<g class="w">${ts.text(title, { style: "bold", size: 17, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
+${subLines.map((l, i) => ts.text(l, { style: "text", size: 13, x: tx, y: ty + 21 + i * 19, fill: C.muted })).join("")}
 ${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
 <g class="n">${ts.text(title, { style: "bold", size: Wd > 600 ? 34 : 30, x: tx, y: H / 2 + 11, fill: C.text, max: (Wd - tx - 24) * .95 })}</g>
 ${chevron(Wd - M - 18, H / 2, color)}</g>`
@@ -127,11 +126,11 @@ ${chevron(Wd - M - 18, H / 2, color)}</g>`
 }
 
 function heading(title, note, color) {
-  const H = 64;
-  return svg(W, H, title, { glow: .7 }, ts => ({
-    body: `<rect x="${M + 20}" y="${H / 2 - 1}" width="22" height="2" fill="${color}"/>
-<g class="w">${ts.text(title, { style: "head", size: 16, x: M + 52, y: H / 2 + 6, fill: C.muted })}${ts.text(note, { style: "text", size: 12, x: W - M - 20, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
-<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 52, y: H / 2 + 11, fill: C.text })}</g>`
+  const H = 48;
+  return svg(W, H, title, { bare: true }, ts => ({
+    body: `<rect x="${M}" y="${H / 2 - 1}" width="22" height="2" fill="${color}"/>
+<g class="w">${ts.text(title, { style: "head", size: 15, x: M + 32, y: H / 2 + 5.5, fill: C.muted })}${ts.text(note, { style: "text", size: 12, x: W - M, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
+<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 32, y: H / 2 + 11, fill: C.muted })}</g>`
   }));
 }
 
@@ -238,7 +237,8 @@ const out = new URL("assets/", root);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const files = {};
-const widths = tileWidths(works.length);
+const featuredWidths = tileWidths(featured.length);
+const latestWidths = pairWidths(latest.length);
 const links = (config.links || []).map(l => ({ ...l, key: l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link" }));
 const linkWidths = pairWidths(links.length);
 const reposUrl = `https://github.com/${OWNER}?tab=repositories`;
@@ -246,13 +246,16 @@ const reposLabel = `${data.repos.length} public repositories`;
 
 if (config.linksPage) files["links.svg"] = row(W, 84, { title: "Links", sub: config.linksPage.replace(/^https?:\/\//, "").replace(/\/$/, ""), color: C.magenta, glyph: "↗", label: `Links: ${config.linksPage}` });
 links.forEach((l, i) => { files[`link-${l.key}.svg`] = row(linkWidths[i], 84, { title: l.label, sub: l.text, color: C.magenta, glyph: l.label.slice(0, 1), label: `${l.label}: ${l.text}` }, linkWidths[i] > 600 ? 600 : 260); });
-files["works.svg"] = heading("Works", "Latest repositories", C.yellow);
-works.forEach((tool, i) => {
-  files[`tile-${tool.key}-${widths[i]}.svg`] = row(widths[i], 124, {
-    title: tool.name, sub: tool.desc, meta: tool.date, color: langColor(tool.lang), glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
-  }, widths[i] > 600 ? 600 : 260);
-});
-files["qc.svg"] = row(W, 84, { title: "QC Workbench", sub: portalLead, meta: "kotaooka.github.io", color: C.cyan, glyph: "QC", label: `QC Workbench: ${portalLead}` });
+files["works.svg"] = heading("Works", "Pinned projects", C.yellow);
+if (latest.length) files["latest.svg"] = heading("Latest", "Newest repositories", C.cyan);
+const tileFile = (tool, w) => `tile-${tool.key}-${w}`;
+const tile = (tool, w, color) => {
+  files[`${tileFile(tool, w)}.svg`] = row(w, 124, {
+    title: tool.name, sub: tool.desc, meta: tool.meta, color, glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
+  }, w > 600 ? 600 : 260);
+};
+featured.forEach((tool, i) => tile(tool, featuredWidths[i], C.yellow));
+latest.forEach((tool, i) => tile(tool, latestWidths[i], C.cyan));
 files["repos.svg"] = row(W, 84, { title: "Repositories", sub: reposLabel, meta: `github.com/${OWNER}`, color: C.green, glyph: "{}", label: `Repositories: ${reposLabel}` });
 files["activity.svg"] = activity();
 files["recently.svg"] = recently();
@@ -261,14 +264,17 @@ for (const [name, s] of Object.entries(files)) await writeFile(new URL(name, out
 const ver = new Date(now).getTime().toString(36);
 const img = (base, alt, w = "100%") => `<img src="./assets/${base}.svg?v=${ver}" width="${w}" alt="${esc(alt)}">`;
 const link = (href, inner) => `<a href="${esc(href)}">${inner}</a>`;
+const tiles = (list, ws) => list.map((tool, i) => link(tool.open, img(tileFile(tool, ws[i]), `${tool.name}: ${clean(tool.desc)}`, ws[i] > 600 ? "100%" : "50%"))).join("");
 
 let md = `<!-- このファイルは scripts/render.mjs が自動で作ります。直接は編集せず、profile.config.json か scripts/ を直してください -->
 
 ${config.linksPage ? link(config.linksPage, img("links", `Links: ${config.linksPage}`)) + "\n" : ""}${links.length ? `<p>${links.map((l, i) => link(l.url, img(`link-${l.key}`, `${l.label}: ${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
-<p>${img("works", "Works")}${works.map((tool, i) => link(tool.open, img(`tile-${tool.key}-${widths[i]}`, `${tool.name}: ${clean(tool.desc)}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, img("qc", `QC Workbench: ${portalLead}`))}${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
+<p>${img("works", "Works")}${tiles(featured, featuredWidths)}</p>
+${latest.length ? `\n<p>${img("latest", "Latest")}${tiles(latest, latestWidths)}</p>\n` : ""}
+<p>${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
 
 <p>${img("activity", "Activity")}${img("recently", "Recently")}</p>
 `;
 if (config.support) md += `\n<p align="right"><sub><a href="${config.support}">☕ 開発を応援する（Buy Me a Coffee）</a></sub></p>\n`;
 await writeFile(new URL("README.md", root), md);
-console.log(`svg ${Object.keys(files).length} / works ${works.length} / tools ${tools.length} / history ${historyRows().length}`);
+console.log(`svg ${Object.keys(files).length} / pinned ${pins.length} / latest ${latest.length} / tools ${tools.length} / history ${historyRows().length}`);
