@@ -8,7 +8,7 @@ GitHub のプロフィール（https://github.com/kotaooka ）に出る README �
 2. `scripts/render.mjs`：`data.json` から `README.md` と `assets/*.svg` を作る。配色とカードの地は `scripts/neon.mjs`、文字を線で描く部品は `scripts/type.mjs`
 3. `.github/workflows/update.yml`：毎日 05:47（JST）ごろに 1 を動かし、描画のテスト（`test/render.test.mjs`）を通してから 2 を動かし、変わっていればボット名義でコミットする。テストに失敗した日は更新せず、前の README のまま残る
 
-README の並びは、ヒーロー（名前だけ）→ リンク集のカード（`profile.config.json` の `linksPage`）→ 連絡先のリンク（`links` に書いたときだけ）→ Works の見出し → 作ったもの → QC Workbench → Repositories → Activity（数字 4 つ・週ごとのコミットの面グラフ・言語）→ Recently → 支援リンク。
+README の並びは、リンク集のカード（`profile.config.json` の `linksPage`）→ 連絡先のリンク（`links` に書いたときだけ）→ Works の見出し → 作ったもの → QC Workbench → Repositories → Activity（数字 4 つ・週ごとのコミットの面グラフ・言語）→ Recently → 支援リンク。
 
 連絡先のリンクは `profile.config.json` の `links`（`label`・`text`・`url`）に書いた順に 2 つずつ並べ、端数は横幅いっぱいにする。空にするとその段は出ない。すべてのリポジトリへの帯は、自作の公開リポジトリ（フォークとこのリポジトリを除く）の件数を出し、リポジトリ一覧へリンクする。
 
@@ -37,10 +37,10 @@ node --test test/render.test.mjs
 - 見た目はリンク集（https://kotaooka.github.io/links/ 、リポジトリは `kotaooka/links`）とトーンをそろえる。ダークだけで、明暗の出し分けはしない（OS がライトでも同じ画像）
 - 配色はリンク集と同じ（`scripts/neon.mjs` の `C`）：夜空 `#070514`、マゼンタ `#ff3dcb`、シアン `#3df5ff`、バイオレット `#a99cff`、イエロー `#ffd23d`、グリーン `#5bff9e`。カードは半透明の濃紺 `rgba(20,12,50,.62)` と白 8% の枠線
 - 画像 1 枚がカード 1 枚。外周 6px は透明、角は R14。中は夜空の色に光（マゼンタ・シアン・バイオレット）がゆっくり流れ、細かな粒を重ねる。フィルターは使わない（描画を軽くするため）
-- 字体はリンク集と同じ Unbounded（名前・見出し・数字）と Manrope（本文）。画像の中では Web フォントを読めないので、`scripts/fonts/glyphs.json` に入れた字形を線（パス）で描く。字形にない文字（和文など）だけ、閲覧する端末の字体になる
+- 字体はリンク集と同じ Unbounded（見出し・数字）と Manrope（本文）。画像の中では Web フォントを読めないので、`scripts/fonts/glyphs.json` に入れた字形を線（パス）で描く。字形にない文字（和文など）だけ、閲覧する端末の字体になる
 - 字形は `scripts/fonts/make-glyphs.py` でリンク集の woff2 から作る（`pip install fonttools brotli` のうえで `python scripts/fonts/make-glyphs.py <woff2 のあるフォルダ> scripts/fonts/glyphs.json`）。書体のライセンスは `scripts/fonts/OFL.txt`（SIL Open Font License 1.1）
 - 見出し・ラベルは英語（Works・Activity・Recently・Repositories など）。ツールの説明とコミットの文は元のまま
-- 動きはすべて CSS アニメーション（SMIL は使わない）。背景の光、名前のせり上がり、カードの中身の小さな浮き上がり、グラフと言語の棒の伸び。文字を透明から出す動きにはしない（動きが始まらない環境で文字が消えないように）。OS で動きを減らす設定にしていると止まる
-- 文字の大きさは、名前 112・数字 38・見出し 16〜18・本文 13〜15・注記 12px。最小 12px
+- 動きはすべて CSS アニメーション（SMIL は使わない）。背景の光、カードの中身の小さな浮き上がり、グラフと言語の棒の伸び。文字を透明から出す動きにはしない（動きが始まらない環境で文字が消えないように）。OS で動きを減らす設定にしていると止まる
+- 文字の大きさは、数字 38・見出し 16〜18・本文 13〜15・注記 12px。最小 12px
 - 数字は公開リポジトリだけから数える。このリポジトリと、ボットのコミットは数えない
 - スマホなど画像の表示幅が狭いときは、画像の中の `@media` で字を大きくした簡略版に切り替わる（カードは名前だけ、Activity は数字 2 つ、Recently はリポジトリ名だけ）

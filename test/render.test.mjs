@@ -56,9 +56,9 @@ async function render(data, config = {}) {
 const widthsOf = (md, prefix) => [...md.matchAll(new RegExp(`assets/${prefix}-[^"]+\\.svg\\?v=\\w+" width="([\\d.]+%)"`, "g"))].map(m => m[1]);
 const texts = s => [...s.matchAll(/data-text="([^"]*)"/g)].map(m => m[1]);
 
-test("並び順：ヒーロー、リンク集、Works、作ったもの、QC Workbench、リポジトリ、Activity、Recently、支援リンク", async () => {
+test("並び順：リンク集、Works、作ったもの、QC Workbench、リポジトリ、Activity、Recently、支援リンク", async () => {
   const { md } = await render(makeData());
-  const order = ["assets/hero.svg", "https://kotaooka.github.io/links/", "assets/works.svg", "assets/tile-", "assets/qc.svg", "assets/repos.svg", "assets/activity.svg", "assets/recently.svg", "buymeacoffee"].map(k => md.indexOf(k));
+  const order = ["https://kotaooka.github.io/links/", "assets/works.svg", "assets/tile-", "assets/qc.svg", "assets/repos.svg", "assets/activity.svg", "assets/recently.svg", "buymeacoffee"].map(k => md.indexOf(k));
   assert.ok(order.every(i => i >= 0), `欠けている部品がある: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
@@ -77,16 +77,15 @@ test("見出しは英語", async () => {
   assert.ok(texts(svgs["repos.svg"]).includes("Repositories"));
 });
 
-test("ヒーローは名前だけを 2 段で出し、名前は字体の線で描く", async () => {
-  const { svgs } = await render(makeData());
-  const t = texts(svgs["hero.svg"]);
-  assert.ok(t.includes("kota") && t.includes("ooka"), t.join(","));
-  assert.doesNotMatch(svgs["hero.svg"], /<text/);
+test("名前のカード（ヒーロー）は出さない", async () => {
+  const { md, svgs } = await render(makeData());
+  assert.doesNotMatch(md, /hero/);
+  assert.ok(!svgs["hero.svg"]);
 });
 
-test("リンク集のカードはヒーローのすぐ下。設定に無ければ出さない", async () => {
+test("リンク集のカードはいちばん上。設定に無ければ出さない", async () => {
   const a = await render(makeData());
-  assert.match(a.md, /assets\/hero\.svg[^\n]*\n<a href="https:\/\/kotaooka\.github\.io\/links\/"><img src="\.\/assets\/links\.svg/);
+  assert.match(a.md, /-->\n\n<a href="https:\/\/kotaooka\.github\.io\/links\/"><img src="\.\/assets\/links\.svg/);
   const b = await render(makeData(), { linksPage: undefined });
   assert.doesNotMatch(b.md, /links\.svg/);
   assert.ok(!b.svgs["links.svg"]);

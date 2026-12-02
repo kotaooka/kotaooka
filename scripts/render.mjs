@@ -100,23 +100,6 @@ ${c.front}
 
 const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in{from{transform:translateY(8px)}}`;
 
-function hero() {
-  const H = 300, size = 112, x = 34, y1 = 150, y2 = 252;
-  const layers = (id, cols) => cols.map((c, i) => `<use href="#${id}" x="${i + 1}" y="${i + 1}" fill="${c}"/>`).join("");
-  return svg(W, H, OWNER, { surface: false, glow: 1.5, orbs: true }, ts => {
-    const a = ts.text(OWNER.slice(0, 4), { style: "display", size, x, y: y1, track: -.04, fill: "#fff", id: "l1" });
-    const b = ts.text(OWNER.slice(4), { style: "display", size, x, y: y2, track: -.04, fill: C.cyan, id: "l2" });
-    return {
-      css: `.rise{animation:rise .9s cubic-bezier(.05,.7,.1,1) both}.rise2{animation-delay:.12s}@keyframes rise{from{transform:translateY(${size + 10}px)}}`,
-      defs: `<clipPath id="k1"><rect x="0" y="${y1 - size}" width="${W}" height="${size + 18}"/></clipPath><clipPath id="k2"><rect x="0" y="${y2 - size}" width="${W}" height="${size + 18}"/></clipPath>
-<g id="g1">${a.replace(/ fill="#fff"/, "").replace(' id="l1"', "")}</g><g id="g2">${b.replace(` fill="${C.cyan}"`, "").replace(' id="l2"', "")}</g>`,
-      body: `<g clip-path="url(#k1)"><g class="rise">${layers("g1", ["#2a1f5c", "#241a52", "#1e1647", "#18123c", "#130e32", "#0e0a28"])}<use href="#g1" fill="#fff"/></g></g>
-<g clip-path="url(#k2)"><g class="rise rise2">${layers("g2", ["#1b8f99", "#187f88", "#156f77", "#125f66", "#0f4f55", "#0c3f44"])}<use href="#g2" fill="${C.cyan}"/></g></g>
-<g data-text="${esc(OWNER)}"/>`
-    };
-  });
-}
-
 function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
   return svg(Wd, H, label, {}, ts => {
     const ix = M + 18, s = 48, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
@@ -254,7 +237,6 @@ const linkWidths = pairWidths(links.length);
 const reposUrl = `https://github.com/${OWNER}?tab=repositories`;
 const reposLabel = `${data.repos.length} public repositories`;
 
-files["hero.svg"] = hero();
 if (config.linksPage) files["links.svg"] = row(W, 84, { title: "Links", sub: config.linksPage.replace(/^https?:\/\//, "").replace(/\/$/, ""), color: C.magenta, glyph: "↗", label: `Links: ${config.linksPage}` });
 links.forEach((l, i) => { files[`link-${l.key}.svg`] = row(linkWidths[i], 84, { title: l.label, sub: l.text, color: C.magenta, glyph: l.label.slice(0, 1), label: `${l.label}: ${l.text}` }, linkWidths[i] > 600 ? 600 : 260); });
 files["works.svg"] = heading("Works", "Latest repositories", C.yellow);
@@ -275,7 +257,6 @@ const link = (href, inner) => `<a href="${esc(href)}">${inner}</a>`;
 
 let md = `<!-- このファイルは scripts/render.mjs が自動で作ります。直接は編集せず、profile.config.json か scripts/ を直してください -->
 
-${img("hero", OWNER)}
 ${config.linksPage ? link(config.linksPage, img("links", `Links: ${config.linksPage}`)) + "\n" : ""}${links.length ? `<p>${links.map((l, i) => link(l.url, img(`link-${l.key}`, `${l.label}: ${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
 <p>${img("works", "Works")}${works.map((tool, i) => link(tool.open, img(`tile-${tool.key}-${widths[i]}`, `${tool.name}: ${clean(tool.desc)}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, img("qc", `QC Workbench: ${portalLead}`))}${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
 
