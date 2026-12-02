@@ -2,7 +2,7 @@
   "owner": "kotaooka",
   "portal": "https://kotaooka.github.io/",
   "portalSource": "https://raw.githubusercontent.com/kotaooka/kotaooka.github.io/main/index.html",
-  "recentCount": 5,
+  "recentCount": 4,
   "recentExclude": [],
   "pinned": [
     { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" }
