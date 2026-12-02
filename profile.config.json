@@ -3,7 +3,7 @@
   "portal": "https://kotaooka.github.io/",
   "portalSource": "https://raw.githubusercontent.com/kotaooka/kotaooka.github.io/main/index.html",
   "recentCount": 2,
-  "recentExclude": [],
+  "recentExclude": ["links"],
   "pinned": [
     { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" },
     { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" }
