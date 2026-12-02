@@ -206,3 +206,22 @@ test("支援リンクの文言は DESIGN.md のまま", async () => {
   const { md } = await render(makeData());
   assert.match(md, /☕ 開発を応援する（Buy Me a Coffee）/);
 });
+
+test("pinned のリポジトリは作成日に関係なく先頭に出て、指定の URL へリンクする", async () => {
+  const data = makeData({ repos: 4 });
+  data.repos.push({ name: "old-site", createdAt: day(500), language: "JavaScript", description: "古いサイト", url: "https://github.com/kotaooka/old-site", homepage: "", archived: false, pushedAt: NOW });
+  const { md, svgs } = await render(data, { recentCount: 2, pinned: [{ repo: "old-site", url: "https://kotaooka.github.io/old-site/" }, "missing-repo"] });
+  const tiles = [...md.matchAll(/<a href="([^"]+)"><img src="\.\/assets\/tile-([a-z0-9-]+)-(\d+)\.svg/g)].map(m => [m[1], m[2], m[3]]);
+  assert.deepEqual(tiles, [
+    ["https://kotaooka.github.io/old-site/", "old-site", "840"],
+    ["https://github.com/kotaooka/tool-0", "tool-0", "412"],
+    ["https://github.com/kotaooka/tool-1", "tool-1", "412"]
+  ]);
+  assert.ok(svgs["tile-old-site-840.svg"]);
+});
+
+test("pinned に入れたリポジトリは Latest の側で重ねて出さない", async () => {
+  const { md } = await render(makeData({ repos: 3 }), { recentCount: 3, pinned: ["tool-1"] });
+  const keys = [...md.matchAll(/assets\/tile-([a-z0-9-]+)-\d+\.svg/g)].map(m => m[1]);
+  assert.deepEqual(keys, ["tool-1", "tool-0", "tool-2", "cpk-calc"]);
+});

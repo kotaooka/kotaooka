@@ -34,18 +34,25 @@ const nameOfRepo = r => r.toLowerCase() === `${OWNER}.github.io`.toLowerCase() ?
 const repoByName = Object.fromEntries(data.repos.map(r => [r.name.toLowerCase(), r]));
 
 const exclude = new Set([`${OWNER}.github.io`, ...(config.recentExclude || [])].map(s => s.toLowerCase()));
-const works = data.repos
-  .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()))
-  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  .slice(0, config.recentCount)
-  .map(r => {
-    const portal = toolByRepo[r.name.toLowerCase()];
-    return {
-      ...(portal ? { name: portal.name, desc: portal.desc, open: portal.open, lang: "QC" } : { name: r.name, desc: r.description || "", open: r.url, lang: r.language || "" }),
-      key: r.name.toLowerCase(),
-      date: ymd(r.createdAt)
-    };
-  });
+const pins = (config.pinned || []).map(p => typeof p === "string" ? { repo: p } : p)
+  .filter(p => p.repo && repoByName[p.repo.toLowerCase()]);
+const pinned = new Set(pins.map(p => p.repo.toLowerCase()));
+const toWork = (r, url) => {
+  const portal = toolByRepo[r.name.toLowerCase()];
+  return {
+    ...(portal ? { name: portal.name, desc: portal.desc, open: portal.open, lang: "QC" } : { name: r.name, desc: r.description || "", open: url || r.homepage || r.url, lang: r.language || "" }),
+    key: r.name.toLowerCase(),
+    date: ymd(r.createdAt)
+  };
+};
+const works = [
+  ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url)),
+  ...data.repos
+    .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, config.recentCount)
+    .map(r => toWork(r, r.url))
+];
 
 const mine = data.commits.slice().sort((a, b) => b.date.localeCompare(a.date));
 const in7 = mine.filter(c => daysAgo(c.date) <= 7);
