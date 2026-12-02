@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
-import { C, M, card, iconBox, chevron } from "./neon.mjs";
+import { C, M, card, iconBox, chevron, neonBar } from "./neon.mjs";
 import { Typesetter, esc, clean, width, wrap } from "./type.mjs";
 
 const root = process.env.PROFILE_DIR ? pathToFileURL(process.env.PROFILE_DIR.replace(/\/?$/, "/")) : new URL("../", import.meta.url);
@@ -42,17 +42,18 @@ const toWork = (r, url) => {
   return {
     ...(portal ? { name: portal.name, desc: portal.desc, open: portal.open, lang: "QC" } : { name: r.name, desc: r.description || "", open: url || r.homepage || r.url, lang: r.language || "" }),
     key: r.name.toLowerCase(),
-    date: ymd(r.createdAt)
+    meta: ymd(r.createdAt)
   };
 };
-const works = [
+const featured = [
   ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url)),
-  ...data.repos
-    .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, config.recentCount)
-    .map(r => toWork(r, r.url))
+  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench", meta: config.portal.replace(/^https?:\/\//, "").replace(/\/$/, "") }
 ];
+const latest = data.repos
+  .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
+  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .slice(0, config.recentCount)
+  .map(r => toWork(r, r.url));
 
 const mine = data.commits.slice().sort((a, b) => b.date.localeCompare(a.date));
 const in7 = mine.filter(c => daysAgo(c.date) <= 7);
@@ -108,7 +109,7 @@ ${c.front}
 const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in{from{transform:translateY(8px)}}`;
 
 function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
-  return svg(Wd, H, label, {}, ts => {
+  return svg(Wd, H, label, { accent: color }, ts => {
     const ix = M + 18, s = 48, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
     const metaW = meta ? width(meta, "text", 12) + 16 : 0;
     const subLines = sub ? wrap(sub, "text", 14, right - tx, H > 110 ? 2 : 1) : [];
@@ -116,7 +117,7 @@ function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
     return {
       css: ENTER,
       body: `<g class="in">${iconBox(ix, iy, s, color)}
-${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: "#fff" })}
+${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: color })}
 <g class="w">${ts.text(title, { style: "bold", size: 18, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
 ${subLines.map((l, i) => ts.text(l, { style: "text", size: 14, x: tx, y: ty + 22 + i * 20, fill: C.muted })).join("")}
 ${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
@@ -128,10 +129,10 @@ ${chevron(Wd - M - 18, H / 2, color)}</g>`
 
 function heading(title, note, color) {
   const H = 64;
-  return svg(W, H, title, { glow: .7 }, ts => ({
-    body: `<rect x="${M + 20}" y="${H / 2 - 1}" width="22" height="2" fill="${color}"/>
-<g class="w">${ts.text(title, { style: "head", size: 16, x: M + 52, y: H / 2 + 6, fill: C.muted })}${ts.text(note, { style: "text", size: 12, x: W - M - 20, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
-<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 52, y: H / 2 + 11, fill: C.text })}</g>`
+  return svg(W, H, title, { glow: .7, accent: color }, ts => ({
+    body: `${neonBar(M + 20, H / 2, 22, color)}
+<g class="w">${ts.text(title, { style: "head", size: 16, x: M + 52, y: H / 2 + 6, fill: color })}${ts.text(note, { style: "text", size: 12, x: W - M - 20, y: H / 2 + 5, anchor: "end", fill: C.muted })}</g>
+<g class="n">${ts.text(title, { style: "head", size: 30, x: M + 52, y: H / 2 + 11, fill: color })}</g>`
   }));
 }
 
@@ -167,7 +168,7 @@ ${ts.text(`This week ${weeks[weeks.length - 1]}`, { style: "text", size: 12, x: 
 function activity() {
   const H = 316;
   const k = [["Commits, 12 weeks", inWeeks, C.cyan], ["Last 7 days", in7.length, C.text], ["Tools", tools.length, C.text], ["All commits", mine.length, C.text]];
-  return svg(W, H, `Activity: ${inWeeks} commits in 12 weeks, ${tools.length} tools`, {}, ts => {
+  return svg(W, H, `Activity: ${inWeeks} commits in 12 weeks, ${tools.length} tools`, { accent: C.cyan }, ts => {
     const A = area(ts, M + 24, 168, 440, 88);
     const lx = 530, bx = lx + 92, bw = W - M - 24 - 52 - bx, maxS = Math.max(...langs.map(l => l.share), .01);
     const rows = langs.map((l, j) => {
@@ -181,8 +182,8 @@ ${ts.text(`${(l.share * 100).toFixed(1)}%`, { style: "text", size: 12, x: W - M 
       defs: A.defs,
       css: A.css + ENTER + `.hb{transform-box:fill-box;transform-origin:0 50%;animation:hb 1s cubic-bezier(.05,.7,.1,1) both}@keyframes hb{from{transform:scaleX(0)}}`,
       body: `<g class="w">
-<rect x="${M + 24}" y="${M + 31}" width="22" height="2" fill="${C.cyan}"/>
-${ts.text("Activity", { style: "head", size: 16, x: M + 56, y: M + 38, fill: C.muted })}
+${neonBar(M + 24, M + 32, 22, C.cyan)}
+${ts.text("Activity", { style: "head", size: 16, x: M + 56, y: M + 38, fill: C.cyan })}
 ${ts.text(`${ymd(now)} ${hm(now)} JST`, { style: "text", size: 12, x: W - M - 24, y: M + 37, anchor: "end", fill: C.muted })}
 ${k.map(([l, v, col], i) => `<g class="in" style="animation-delay:${(.1 + i * .06).toFixed(2)}s">${ts.text(String(v), { style: "display", size: 38, x: M + 24 + i * 198, y: 114, fill: col, track: -.02 })}${ts.text(l, { style: "text", size: 13, x: M + 24 + i * 198, y: 138, fill: C.muted })}</g>`).join("")}
 ${A.body}
@@ -204,7 +205,7 @@ function recently() {
   const rows = historyRows();
   const top = 70, rowH = 50;
   const H = top + Math.max(rows.length, 1) * rowH + 18;
-  return svg(W, H, "Recently", {}, ts => {
+  return svg(W, H, "Recently", { accent: C.cyan }, ts => {
     let w = "", n = "";
     rows.forEach((r, i) => {
       const y = top + i * rowH, live = r.date === today;
@@ -238,7 +239,8 @@ const out = new URL("assets/", root);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const files = {};
-const widths = tileWidths(works.length);
+const featuredWidths = tileWidths(featured.length);
+const latestWidths = pairWidths(latest.length);
 const links = (config.links || []).map(l => ({ ...l, key: l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link" }));
 const linkWidths = pairWidths(links.length);
 const reposUrl = `https://github.com/${OWNER}?tab=repositories`;
@@ -246,13 +248,16 @@ const reposLabel = `${data.repos.length} public repositories`;
 
 if (config.linksPage) files["links.svg"] = row(W, 84, { title: "Links", sub: config.linksPage.replace(/^https?:\/\//, "").replace(/\/$/, ""), color: C.magenta, glyph: "↗", label: `Links: ${config.linksPage}` });
 links.forEach((l, i) => { files[`link-${l.key}.svg`] = row(linkWidths[i], 84, { title: l.label, sub: l.text, color: C.magenta, glyph: l.label.slice(0, 1), label: `${l.label}: ${l.text}` }, linkWidths[i] > 600 ? 600 : 260); });
-files["works.svg"] = heading("Works", "Latest repositories", C.yellow);
-works.forEach((tool, i) => {
-  files[`tile-${tool.key}-${widths[i]}.svg`] = row(widths[i], 124, {
-    title: tool.name, sub: tool.desc, meta: tool.date, color: langColor(tool.lang), glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
-  }, widths[i] > 600 ? 600 : 260);
-});
-files["qc.svg"] = row(W, 84, { title: "QC Workbench", sub: portalLead, meta: "kotaooka.github.io", color: C.cyan, glyph: "QC", label: `QC Workbench: ${portalLead}` });
+files["works.svg"] = heading("Works", "Pinned projects", C.yellow);
+if (latest.length) files["latest.svg"] = heading("Latest", "Newest repositories", C.cyan);
+const tileFile = (tool, w) => `tile-${tool.key}-${w}`;
+const tile = (tool, w) => {
+  files[`${tileFile(tool, w)}.svg`] = row(w, 124, {
+    title: tool.name, sub: tool.desc, meta: tool.meta, color: langColor(tool.lang), glyph: tool.lang ? (ABBR[tool.lang] || tool.lang.slice(0, 2)) : "</>", label: `${tool.name}: ${tool.desc}`
+  }, w > 600 ? 600 : 260);
+};
+featured.forEach((tool, i) => tile(tool, featuredWidths[i]));
+latest.forEach((tool, i) => tile(tool, latestWidths[i]));
 files["repos.svg"] = row(W, 84, { title: "Repositories", sub: reposLabel, meta: `github.com/${OWNER}`, color: C.green, glyph: "{}", label: `Repositories: ${reposLabel}` });
 files["activity.svg"] = activity();
 files["recently.svg"] = recently();
@@ -261,14 +266,17 @@ for (const [name, s] of Object.entries(files)) await writeFile(new URL(name, out
 const ver = new Date(now).getTime().toString(36);
 const img = (base, alt, w = "100%") => `<img src="./assets/${base}.svg?v=${ver}" width="${w}" alt="${esc(alt)}">`;
 const link = (href, inner) => `<a href="${esc(href)}">${inner}</a>`;
+const tiles = (list, ws) => list.map((tool, i) => link(tool.open, img(tileFile(tool, ws[i]), `${tool.name}: ${clean(tool.desc)}`, ws[i] > 600 ? "100%" : "50%"))).join("");
 
 let md = `<!-- このファイルは scripts/render.mjs が自動で作ります。直接は編集せず、profile.config.json か scripts/ を直してください -->
 
 ${config.linksPage ? link(config.linksPage, img("links", `Links: ${config.linksPage}`)) + "\n" : ""}${links.length ? `<p>${links.map((l, i) => link(l.url, img(`link-${l.key}`, `${l.label}: ${l.text}`, linkWidths[i] > 600 ? "100%" : "50%"))).join("")}</p>\n` : ""}
-<p>${img("works", "Works")}${works.map((tool, i) => link(tool.open, img(`tile-${tool.key}-${widths[i]}`, `${tool.name}: ${clean(tool.desc)}`, widths[i] > 600 ? "100%" : "50%"))).join("")}${link(config.portal, img("qc", `QC Workbench: ${portalLead}`))}${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
+<p>${img("works", "Works")}${tiles(featured, featuredWidths)}</p>
+${latest.length ? `\n<p>${img("latest", "Latest")}${tiles(latest, latestWidths)}</p>\n` : ""}
+<p>${link(reposUrl, img("repos", `Repositories: ${reposLabel}`))}</p>
 
 <p>${img("activity", "Activity")}${img("recently", "Recently")}</p>
 `;
 if (config.support) md += `\n<p align="right"><sub><a href="${config.support}">☕ 開発を応援する（Buy Me a Coffee）</a></sub></p>\n`;
 await writeFile(new URL("README.md", root), md);
-console.log(`svg ${Object.keys(files).length} / works ${works.length} / tools ${tools.length} / history ${historyRows().length}`);
+console.log(`svg ${Object.keys(files).length} / pinned ${pins.length} / latest ${latest.length} / tools ${tools.length} / history ${historyRows().length}`);
