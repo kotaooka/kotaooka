@@ -5,7 +5,8 @@
   "recentCount": 4,
   "recentExclude": [],
   "pinned": [
-    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" }
+    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" },
+    { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" }
   ],
   "historyRows": 8,
   "support": "https://buymeacoffee.com/kotaooka",
