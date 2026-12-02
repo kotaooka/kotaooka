@@ -25,7 +25,7 @@ const day = n => new Date(Date.parse(NOW) - n * 86400e3).toISOString();
 function makeData({ repos = 3, weekly = true, longName = false } = {}) {
   const list = [{ name: "kotaooka.github.io", createdAt: day(400), language: "HTML", description: "", url: "https://github.com/kotaooka/kotaooka.github.io" }];
   for (let i = 0; i < repos; i++) {
-    const name = longName && i === 0 ? "a-very-long-repository-name-that-keeps-going-and-going-for-testing" : `tool-${i}`;
+    const name = longName && i === 0 ? "a-very-long-" + "repository-name-".repeat(6) + "keeps-going-and-going-for-testing" : `tool-${i}`;
     list.push({ name, createdAt: day(10 + i), language: i % 2 ? "Kotlin" : "JavaScript", description: longName ? "とても長い説明文です。".repeat(12) : `説明 ${i}`, url: `https://github.com/kotaooka/${name}` });
   }
   list.push({ name: "cpk-calc", createdAt: day(300), language: "HTML", description: "", url: "https://github.com/kotaooka/cpk-calc" });
@@ -44,7 +44,7 @@ function makeData({ repos = 3, weekly = true, longName = false } = {}) {
 async function render(data, config = {}) {
   const dir = await mkdtemp(join(tmpdir(), "profile-"));
   await writeFile(join(dir, "data.json"), JSON.stringify(data));
-  const cfg = { owner: "kotaooka", portal: "https://kotaooka.github.io/", recentCount: 3, recentExclude: [], historyRows: 6, support: "https://buymeacoffee.com/kotaooka", ...config };
+  const cfg = { owner: "kotaooka", portal: "https://kotaooka.github.io/", linksPage: "https://kotaooka.github.io/links/", recentCount: 3, recentExclude: [], historyRows: 6, support: "https://buymeacoffee.com/kotaooka", ...config };
   await writeFile(join(dir, "profile.config.json"), JSON.stringify(cfg));
   await run(process.execPath, [script], { env: { ...process.env, PROFILE_DIR: dir } });
   const md = await readFile(join(dir, "README.md"), "utf8");
@@ -53,41 +53,86 @@ async function render(data, config = {}) {
   return { md, svgs };
 }
 
-const tileWidths = md => [...md.matchAll(/assets\/tile-[^"]+-light\.svg\?v=\w+" width="([\d.]+%)"/g)].map(m => m[1]);
+const widthsOf = (md, prefix) => [...md.matchAll(new RegExp(`assets/${prefix}-[^"]+\\.svg\\?v=\\w+" width="([\\d.]+%)"`, "g"))].map(m => m[1]);
+const texts = s => [...s.matchAll(/data-text="([^"]*)"/g)].map(m => m[1]);
 
-test("並び順：ヒーロー、作ったもの、QC Workbench の帯、活動の記録、最近の更新、支援リンク", async () => {
+test("並び順：リンク集、Works、作ったもの、QC Workbench、リポジトリ、Activity、Recently、支援リンク", async () => {
   const { md } = await render(makeData());
-  const order = ["hero-light", "### 作ったもの", "tile-", "qc-light", "stats-light", "history-light", "buymeacoffee"].map(k => md.indexOf(k));
+  const order = ["https://kotaooka.github.io/links/", "assets/works.svg", "assets/tile-", "assets/qc.svg", "assets/repos.svg", "assets/activity.svg", "assets/recently.svg", "buymeacoffee"].map(k => md.indexOf(k));
   assert.ok(order.every(i => i >= 0), `欠けている部品がある: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
+});
+
+test("ダークだけ：明暗の出し分けをせず、画像は 1 種類", async () => {
+  const { md, svgs } = await render(makeData());
+  assert.doesNotMatch(md, /prefers-color-scheme|<picture>/);
+  assert.ok(!Object.keys(svgs).some(n => /-(light|dark)\.svg$/.test(n)));
+});
+
+test("見出しは英語", async () => {
+  const { svgs } = await render(makeData());
+  assert.ok(texts(svgs["works.svg"]).includes("Works"));
+  assert.ok(texts(svgs["activity.svg"]).includes("Activity"));
+  assert.ok(texts(svgs["recently.svg"]).includes("Recently"));
+  assert.ok(texts(svgs["repos.svg"]).includes("Repositories"));
+});
+
+test("名前のカード（ヒーロー）は出さない", async () => {
+  const { md, svgs } = await render(makeData());
+  assert.doesNotMatch(md, /hero/);
+  assert.ok(!svgs["hero.svg"]);
+});
+
+test("リンク集のカードはいちばん上。設定に無ければ出さない", async () => {
+  const a = await render(makeData());
+  assert.match(a.md, /-->\n\n<a href="https:\/\/kotaooka\.github\.io\/links\/"><img src="\.\/assets\/links\.svg/);
+  const b = await render(makeData(), { linksPage: undefined });
+  assert.doesNotMatch(b.md, /links\.svg/);
+  assert.ok(!b.svgs["links.svg"]);
 });
 
 test("作ったもの：1 件目は横幅いっぱい、残りは 2 列、端数は横幅いっぱい", async () => {
   for (const [n, want] of [[1, ["100%"]], [2, ["100%", "100%"]], [3, ["100%", "50%", "50%"]], [4, ["100%", "50%", "50%", "100%"]]]) {
     const { md } = await render(makeData({ repos: 4 }), { recentCount: n });
-    assert.deepEqual(tileWidths(md), want, `recentCount ${n}`);
+    assert.deepEqual(widthsOf(md, "tile"), want, `recentCount ${n}`);
   }
 });
 
 test("2 列のタイルは間に空白を入れず並べる（入れると折り返す）", async () => {
   const { md } = await render(makeData());
-  assert.doesNotMatch(md, /<\/a>\s+<a href="[^"]+"><picture><source[^>]+tile-/);
+  assert.doesNotMatch(md, /<\/a>\s+<a href="[^"]+"><img src="\.\/assets\/tile-/);
 });
 
-test("明暗の画像がそろっている", async () => {
-  const { svgs } = await render(makeData());
-  const light = Object.keys(svgs).filter(n => n.endsWith("-light.svg")).map(n => n.replace("-light", ""));
-  const dark = Object.keys(svgs).filter(n => n.endsWith("-dark.svg")).map(n => n.replace("-dark", ""));
-  assert.deepEqual(light.sort(), dark.sort());
-  assert.ok(light.includes("hero.svg") && light.includes("qc.svg") && light.includes("stats.svg") && light.includes("history.svg"));
+test("タイルのファイル名に幅を入れる（位置が入れ替わっても古い形の画像が混ざらない）", async () => {
+  const { md, svgs } = await render(makeData({ repos: 3 }), { recentCount: 3 });
+  const names = [...md.matchAll(/assets\/(tile-[^"?]+)\.svg/g)].map(m => m[1]);
+  assert.equal(names.length, 3);
+  assert.match(names[0], /-840$/);
+  assert.match(names[1], /-412$/);
+  assert.match(names[2], /-412$/);
+  for (const n of names) assert.ok(svgs[`${n}.svg`], n);
 });
 
 test("どの画像も読み上げ用の名前を持ち、動きを減らす設定で止まり、SMIL を使わない", async () => {
   const { svgs } = await render(makeData());
   for (const [n, s] of Object.entries(svgs)) {
     assert.match(s, /role="img" aria-label="[^"]+"/, n);
-    assert.match(s, /prefers-reduced-motion: reduce/, n);
+    assert.match(s, /@media \(prefers-reduced-motion: reduce\)\{\*\{animation:none!important\}\}/, n);
     assert.doesNotMatch(s, /<animate|<set /, n);
+  }
+});
+
+test("文字の出てくる動きで透明にしない（動きが始まらない環境で文字が消えないように）", async () => {
+  const { svgs } = await render(makeData());
+  for (const [n, s] of Object.entries(svgs)) assert.doesNotMatch(s, /@keyframes in\{from\{[^}]*opacity/, n);
+});
+
+test("字体の線は、使った文字の分だけ定義し、参照先が必ずある", async () => {
+  const { svgs } = await render(makeData());
+  for (const [n, s] of Object.entries(svgs)) {
+    const defined = new Set([...s.matchAll(/<path id="([^"]+)"/g)].map(m => m[1]));
+    const used = new Set([...s.matchAll(/<use href="#([^"]+)"/g)].map(m => m[1]));
+    for (const u of used) assert.ok(defined.has(u) || /^g\d$/.test(u), `${n}: #${u}`);
   }
 });
 
@@ -98,16 +143,18 @@ test("直近 12 週のコミットが 0 件でも数値が壊れない", async (
 
 test("長い名前・説明・コミットの文は「…」で切る", async () => {
   const { svgs } = await render(makeData({ longName: true }));
-  const tile = Object.entries(svgs).find(([n]) => n.startsWith("tile-a-very-long") && n.endsWith("-light.svg"))[1];
-  assert.match(tile, /font-weight="700"[^>]*>a-very-long[^<]*…<\/text>/);
-  assert.doesNotMatch(tile, /keeps-going-and-going-for-testing<\/text>/);
-  assert.match(svgs["history-light.svg"], /x{20,}…/);
+  const tile = Object.entries(svgs).find(([n]) => n.startsWith("tile-a-very-long"))[1];
+  const t = texts(tile);
+  assert.ok(t.some(x => x.startsWith("a-very-long") && x.endsWith("…")), t.join(" | "));
+  assert.ok(!t.some(x => x.includes("keeps-going-and-going-for-testing")));
+  assert.ok(texts(svgs["recently.svg"]).some(x => /^x{20,}…$/.test(x)));
 });
 
-test("文字は 12px 以上（スマホ用の大きな字は別）", async () => {
+test("端末の字体で描く文字（和文など）は 12px 以上（スマホ用の大きな字は別）", async () => {
   const { svgs } = await render(makeData());
   for (const [n, s] of Object.entries(svgs)) {
-    for (const m of s.matchAll(/font-size="([\d.]+)"/g)) assert.ok(+m[1] >= 12, `${n}: ${m[1]}px`);
+    for (const m of s.matchAll(/<text [^>]*font-size="([\d.]+)"/g)) assert.ok(+m[1] >= 12, `${n}: ${m[1]}px`);
+    for (const m of s.matchAll(/scale\(([\d.]+)\)/g)) assert.ok(+m[1] * 1000 >= 12 - 1e-9, `${n}: ${+m[1] * 1000}px`);
   }
 });
 
@@ -115,17 +162,8 @@ test("言語も図も無いリポジトリは、意味の無い文字ではな�
   const data = makeData({ repos: 1 });
   data.repos[1].language = null;
   const { svgs } = await render(data, { recentCount: 1 });
-  const tile = svgs["tile-tool-0-840-light.svg"];
-  assert.match(tile, />&lt;\/&gt;</);
-  assert.doesNotMatch(tile, />re</);
-});
-
-test("動きを減らす設定のときは、斜めの光の帯を出さない", async () => {
-  const { svgs } = await render(makeData());
-  for (const [n, s] of Object.entries(svgs)) {
-    const reduce = s.match(/@media \(prefers-reduced-motion: reduce\)\{([^\n]*)\}/)[1];
-    assert.match(reduce, /\.sheen\{display:none\}/, n);
-  }
+  const t = texts(svgs["tile-tool-0-840.svg"]);
+  assert.ok(t.includes("&lt;/&gt;"), t.join(","));
 });
 
 test("XML で使えない文字（制御文字など）が入っても画像が壊れない", async () => {
@@ -136,7 +174,7 @@ test("XML で使えない文字（制御文字など）が入っても画像が�
   for (const [n, s] of Object.entries({ ...svgs, "README.md": md })) {
     assert.doesNotMatch(s, /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/, n);
   }
-  assert.match(svgs["history-light.svg"], />abcd e</);
+  assert.ok(texts(svgs["recently.svg"]).includes("abcd e"));
 });
 
 const LINKS = [
@@ -144,22 +182,11 @@ const LINKS = [
   { label: "Linktree", text: "linktr.ee/kotaooka", url: "https://linktr.ee/kotaooka" }
 ];
 
-test("連絡先のリンクはヒーローのすぐ下に、2 つずつ空白なしで並べる", async () => {
-  const { md, svgs } = await render(makeData(), { links: LINKS });
-  const hero = md.indexOf("hero-light"), works = md.indexOf("### 作ったもの");
-  for (const l of LINKS) {
-    const i = md.indexOf(`<a href="${l.url}">`);
-    assert.ok(i > hero && i < works, l.url);
-  }
-  assert.deepEqual([...md.matchAll(/assets\/link-[^"]+-light\.svg\?v=\w+" width="([\d.]+%)"/g)].map(m => m[1]), ["50%", "50%"]);
+test("連絡先のリンクを設定に書けば 2 つずつ空白なしで並び、3 つ目は横幅いっぱい", async () => {
+  const { md, svgs } = await render(makeData(), { links: [...LINKS, { label: "Blog", text: "example.com", url: "https://example.com/" }] });
+  assert.deepEqual(widthsOf(md, "link"), ["50%", "50%", "100%"]);
   assert.doesNotMatch(md, /<\/a>\s+<a href="https:\/\/linktr/);
-  assert.match(svgs["link-x-light.svg"], />@kotaooka</);
-  assert.match(svgs["link-linktree-light.svg"], />Linktree</);
-});
-
-test("連絡先のリンクが 3 つなら、3 つ目は横幅いっぱい", async () => {
-  const { md } = await render(makeData(), { links: [...LINKS, { label: "Blog", text: "example.com", url: "https://example.com/" }] });
-  assert.deepEqual([...md.matchAll(/assets\/link-[^"]+-light\.svg\?v=\w+" width="([\d.]+%)"/g)].map(m => m[1]), ["50%", "50%", "100%"]);
+  assert.ok(texts(svgs["link-x.svg"]).includes("@kotaooka"));
 });
 
 test("連絡先のリンクが無ければ、その段を出さない", async () => {
@@ -168,21 +195,14 @@ test("連絡先のリンクが無ければ、その段を出さない", async ()
   assert.ok(!Object.keys(svgs).some(n => n.startsWith("link-")));
 });
 
-test("すべてのリポジトリへの帯を QC Workbench の帯の下に置き、件数を出す", async () => {
+test("リポジトリの帯は件数を出し、一覧へリンクする", async () => {
   const data = makeData({ repos: 4 });
   const { md, svgs } = await render(data);
-  const qc = md.indexOf("qc-light"), repos = md.indexOf("repos-light"), stats = md.indexOf("stats-light");
-  assert.ok(qc < repos && repos < stats);
-  assert.match(md, /<a href="https:\/\/github\.com\/kotaooka\?tab=repositories"><picture>[^]*?repos-light/);
-  assert.match(svgs["repos-light.svg"], new RegExp(`公開 ${data.repos.length} 件`));
+  assert.match(md, /<a href="https:\/\/github\.com\/kotaooka\?tab=repositories"><img src="\.\/assets\/repos\.svg/);
+  assert.ok(texts(svgs["repos.svg"]).includes(`${data.repos.length} public repositories`));
 });
 
-test("タイルのファイル名に幅を入れる（位置が入れ替わっても古い形の画像が混ざらない）", async () => {
-  const { md, svgs } = await render(makeData({ repos: 3 }), { recentCount: 3 });
-  const names = [...md.matchAll(/assets\/(tile-[^"?]+)-light\.svg/g)].map(m => m[1]);
-  assert.equal(names.length, 3);
-  assert.match(names[0], /-840$/);
-  assert.match(names[1], /-412$/);
-  assert.match(names[2], /-412$/);
-  for (const n of names) assert.ok(svgs[`${n}-light.svg`] && svgs[`${n}-dark.svg`], n);
+test("支援リンクの文言は DESIGN.md のまま", async () => {
+  const { md } = await render(makeData());
+  assert.match(md, /☕ 開発を応援する（Buy Me a Coffee）/);
 });

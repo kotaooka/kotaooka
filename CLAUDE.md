@@ -14,12 +14,12 @@
 ## 編集する場所
 - 仕組み・手元での動かし方・画像の注意は `DEVELOPMENT.md` にある。
 - `README.md` と `assets/` は `scripts/render.mjs` が作る。直接は編集しない。
-- リンク・件数は `profile.config.json`、配置と文言は `scripts/render.mjs`、ガラスの見た目と配色は `scripts/glass.mjs` を直す。
+- リンク・件数は `profile.config.json`、配置と文言は `scripts/render.mjs`、配色とカードの地は `scripts/neon.mjs`、文字を線で描く部品は `scripts/type.mjs` を直す。字形のデータ `scripts/fonts/glyphs.json` は手で直さず `make-glyphs.py` で作り直す。
 - 直したら `node --test test/render.test.mjs` を通す。
 - ツールの一覧・説明・図は QC Workbench（kotaooka.github.io）の `index.html` の `tools` 配列と `figs` から取る。ここには写さない。
   QC Workbench に載っていないリポジトリは、GitHub のリポジトリの説明文（About）を使う。
 
 ## 見た目と言葉づかい
-- 字体・文言の規則は kotaooka.github.io の `DESIGN.md` に従う。
-- 色はこのプロフィール独自の配色（`scripts/glass.mjs` の `THEMES`）にする。DESIGN.md の基本色にはそろえない。
-- 角の R・余白・文字の大きさの決まりは `DEVELOPMENT.md` の「画像について」に従う。
+- 文言の規則（支援リンクなど）は kotaooka.github.io の `DESIGN.md` に従う。字体と配色はリンク集にそろえる（下の行）。
+- 見た目（配色・字体・カード・動き）はリンク集（`kotaooka/links`）とトーンをそろえる。DESIGN.md の基本色にはそろえない。決まりは `DEVELOPMENT.md` の「画像について」にある。
+- 見出し・ラベルは英語。支援リンクの文言は DESIGN.md 4 章のまま。
