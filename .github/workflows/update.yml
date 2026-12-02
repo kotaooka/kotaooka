@@ -1,10 +1,10 @@
 # プロフィールの README と画像を作り直す
-# 毎日 05:47（JST）ごろと、手動実行・scripts や設定を直したときに動く
+# 6 時間ごと（JST で 05:47・11:47・17:47・23:47 ごろ）と、手動実行・scripts や設定を直したときに動く
 name: update-profile
 
 on:
   schedule:
-    - cron: "47 20 * * *"   # UTC。JST では 05:47
+    - cron: "47 2,8,14,20 * * *"   # UTC。JST では 11:47・17:47・23:47・05:47
   workflow_dispatch:
   push:
     branches: [main]
