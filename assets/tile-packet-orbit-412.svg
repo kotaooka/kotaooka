@@ -14,13 +14,13 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <g clip-path="url(#cc)"><rect x="6" y="6" width="400" height="112" fill="#070514"/><circle class="b1" cx="46" cy="-5.2" r="220" fill="url(#b1)"/><circle class="b2" cx="386" cy="17.2" r="200" fill="url(#b2)"/><circle class="b3" cx="246" cy="129.2" r="180" fill="url(#b3)"/><rect x="6" y="6" width="400" height="112" fill="rgba(20,12,50,.62)"/><rect x="6" y="6" width="400" height="112" fill="url(#gr)"/></g>
-<g class="in"><rect x="24" y="42" width="40" height="40" rx="12" fill="#3df5ff" fill-opacity=".24"/>
+<g class="in"><rect x="24" y="42" width="40" height="40" rx="12" fill="#ffd23d" fill-opacity=".24"/>
 <g transform="translate(30.55 68.5) scale(0.017)" fill="#fff" data-text="Js"><use href="#d4a" x="0"/><use href="#d73" x="815"/></g>
 <g class="w"><g transform="translate(82 50) scale(0.017)" fill="#f2eeff" data-text="packet-orbit"><use href="#b70" x="0"/><use href="#b61" x="616"/><use href="#b63" x="1192"/><use href="#b6b" x="1768"/><use href="#b65" x="2306"/><use href="#b74" x="2908"/><use href="#b2d" x="3341"/><use href="#b6f" x="3761"/><use href="#b72" x="4379"/><use href="#b62" x="4778"/><use href="#b69" x="5394"/><use href="#b74" x="5674"/></g>
 <text x="82" y="71" font-size="13" font-weight="400" font-family="'Manrope','Segoe UI','Hiragino Sans','BIZ UDPGothic','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif" fill="#b3abd6" data-text="PC の通信先を 3D の地球儀に光の弧で描く Win">PC の通信先を 3D の地球儀に光の弧で描く Win</text><text x="82" y="90" font-size="13" font-weight="400" font-family="'Manrope','Segoe UI','Hiragino Sans','BIZ UDPGothic','Yu Gothic UI','Meiryo','Noto Sans CJK JP',system-ui,sans-serif" fill="#b3abd6" data-text="dows アプリ">dows アプリ</text>
 <g transform="translate(300.61 50) scale(0.012)" fill="#b3abd6" data-text="2026-12-04"><use href="#t32" x="0"/><use href="#t30" x="578"/><use href="#t32" x="1204"/><use href="#t36" x="1782"/><use href="#t2d" x="2403"/><use href="#t31" x="2823"/><use href="#t32" x="3229"/><use href="#t2d" x="3807"/><use href="#t30" x="4227"/><use href="#t34" x="4853"/></g></g>
 <g class="n"><g transform="translate(82 73) scale(0.03)" fill="#f2eeff" data-text="packet-orbit"><use href="#b70" x="0"/><use href="#b61" x="616"/><use href="#b63" x="1192"/><use href="#b6b" x="1768"/><use href="#b65" x="2306"/><use href="#b74" x="2908"/><use href="#b2d" x="3341"/><use href="#b6f" x="3761"/><use href="#b72" x="4379"/><use href="#b62" x="4778"/><use href="#b69" x="5394"/><use href="#b74" x="5674"/></g></g>
-<path d="M383 56l6 6l-6 6" fill="none" stroke="#3df5ff" stroke-opacity=".6" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></g>
+<path d="M383 56l6 6l-6 6" fill="none" stroke="#ffd23d" stroke-opacity=".6" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></g>
 <rect x="6.5" y="6.5" width="399" height="111" rx="14" fill="none" stroke="rgba(255,255,255,.08)"/>
 <path d="M20 7H392" stroke="#fff" stroke-opacity=".06"/>
 </svg>
