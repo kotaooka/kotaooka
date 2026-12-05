@@ -24,7 +24,7 @@ const NOW = "2026-12-01T09:00:00Z";
 const day = n => new Date(Date.parse(NOW) - n * 86400e3).toISOString();
 
 function makeData({ repos = 3, weekly = true, longName = false } = {}) {
-  const list = [{ name: "kotaooka.github.io", createdAt: day(400), language: "HTML", description: "", url: "https://github.com/kotaooka/kotaooka.github.io" }];
+  const list = [{ name: "qc-workbench", createdAt: day(400), language: "HTML", description: "", url: "https://github.com/kotaooka/qc-workbench" }];
   for (let i = 0; i < repos; i++) {
     const name = longName && i === 0 ? "a-very-long-" + "repository-name-".repeat(6) + "keeps-going-and-going-for-testing" : `tool-${i}`;
     list.push({ name, createdAt: day(10 + i), language: i % 2 ? "Kotlin" : "JavaScript", description: longName ? "とても長い説明文です。".repeat(12) : `説明 ${i}`, url: `https://github.com/kotaooka/${name}` });
@@ -45,7 +45,7 @@ function makeData({ repos = 3, weekly = true, longName = false } = {}) {
 async function render(data, config = {}) {
   const dir = await mkdtemp(join(tmpdir(), "profile-"));
   await writeFile(join(dir, "data.json"), JSON.stringify(data));
-  const cfg = { owner: "kotaooka", portal: "https://kotaooka.github.io/", linksPage: "https://kotaooka.github.io/links/", recentCount: 3, recentExclude: [], historyRows: 6, support: "https://buymeacoffee.com/kotaooka", ...config };
+  const cfg = { owner: "kotaooka", portal: "https://kotaooka.github.io/qc-workbench/", linksPage: "https://kotaooka.github.io/links/", recentCount: 3, recentExclude: [], historyRows: 6, support: "https://buymeacoffee.com/kotaooka", ...config };
   await writeFile(join(dir, "profile.config.json"), JSON.stringify(cfg));
   await run(process.execPath, [script], { env: { ...process.env, PROFILE_DIR: dir } });
   const md = await readFile(join(dir, "README.md"), "utf8");
@@ -230,7 +230,7 @@ test("pinned のリポジトリは作成日に関係なく先頭に出て、指�
   const tiles = [...md.matchAll(/<a href="([^"]+)"><img src="\.\/assets\/tile-([a-z0-9-]+)-(\d+)\.svg/g)].map(m => [m[1], m[2], m[3]]);
   assert.deepEqual(tiles, [
     ["https://kotaooka.github.io/old-site/", "old-site", "840"],
-    ["https://kotaooka.github.io/", "qc-workbench", "840"],
+    ["https://kotaooka.github.io/qc-workbench/", "qc-workbench", "840"],
     ["https://github.com/kotaooka/tool-0", "tool-0", "412"],
     ["https://github.com/kotaooka/tool-1", "tool-1", "412"]
   ]);

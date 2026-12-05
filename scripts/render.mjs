@@ -30,10 +30,11 @@ const { tools } = loadPortal(data.portalHtml);
 const portalLead = ((data.portalHtml.match(/<p class="lead">([^<]+)<\/p>/) || [])[1] || "").trim();
 const repoOf = t => t.repo.replace(/\/+$/, "").split("/").pop();
 const toolByRepo = Object.fromEntries(tools.map(t => [repoOf(t).toLowerCase(), t]));
-const nameOfRepo = r => r.toLowerCase() === `${OWNER}.github.io`.toLowerCase() ? "QC Workbench" : (toolByRepo[r.toLowerCase()]?.name || r);
+const PORTAL_REPO = (config.portalRepo || "qc-workbench").toLowerCase();
+const nameOfRepo = r => r.toLowerCase() === PORTAL_REPO ? "QC Workbench" : (toolByRepo[r.toLowerCase()]?.name || r);
 const repoByName = Object.fromEntries(data.repos.map(r => [r.name.toLowerCase(), r]));
 
-const exclude = new Set([`${OWNER}.github.io`, ...(config.recentExclude || [])].map(s => s.toLowerCase()));
+const exclude = new Set([PORTAL_REPO, ...(config.recentExclude || [])].map(s => s.toLowerCase()));
 const pins = (config.pinned || []).map(p => typeof p === "string" ? { repo: p } : p)
   .filter(p => p.repo && repoByName[p.repo.toLowerCase()]);
 const pinned = new Set(pins.map(p => p.repo.toLowerCase()));

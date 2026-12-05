@@ -1,7 +1,7 @@
 {
   "owner": "kotaooka",
-  "portal": "https://kotaooka.github.io/",
-  "portalSource": "https://raw.githubusercontent.com/kotaooka/kotaooka.github.io/main/index.html",
+  "portal": "https://kotaooka.github.io/qc-workbench/",
+  "portalSource": "https://raw.githubusercontent.com/kotaooka/qc-workbench/main/index.html",
   "recentCount": 2,
   "recentExclude": ["links"],
   "pinned": [
