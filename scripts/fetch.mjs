@@ -1,6 +1,3 @@
-// GitHub の REST API から公開リポジトリ・言語・コミットを集め、data.json に書く
-// 使い方: GITHUB_TOKEN=... node scripts/fetch.mjs
-// GitHub Actions では GITHUB_TOKEN が自動で入る（依存パッケージなし、Node 20 以上）
 import { readFile, writeFile } from "node:fs/promises";
 
 const config = JSON.parse(await readFile(new URL("../profile.config.json", import.meta.url), "utf8"));
@@ -8,7 +5,6 @@ const OWNER = config.owner;
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const API = "https://api.github.com";
 
-// API を 1 回呼ぶ。空のリポジトリ（409）は null を返す
 async function call(url) {
   const res = await fetch(url, {
     headers: {
@@ -25,7 +21,6 @@ async function call(url) {
   return { body: await res.json(), next };
 }
 
-// ページ送りをたどって全件を集める
 async function callAll(path) {
   let url = API + path, out = [];
   while (url) {
@@ -37,12 +32,10 @@ async function callAll(path) {
   return out;
 }
 
-// 公開・自作（フォークでない）のリポジトリ。プロフィール用のこのリポジトリは数えない
 const repos = (await callAll(`/users/${OWNER}/repos?type=owner&per_page=100`))
   .filter(r => !r.fork && !r.private && r.name.toLowerCase() !== OWNER.toLowerCase())
   .map(r => ({
     name: r.name, archived: r.archived, createdAt: r.created_at, pushedAt: r.pushed_at, language: r.language,
-    // QC Workbench に載っていないリポジトリを「最近作ったツール」に出すときに使う
     description: r.description || "", url: r.html_url, homepage: r.homepage || ""
   }));
 
@@ -50,7 +43,6 @@ const languages = {};
 const commits = [];
 for (const r of repos) {
   if (!r.archived) languages[r.name] = (await call(`${API}/repos/${OWNER}/${r.name}/languages`)).body || {};
-  // 本人が書いたコミットだけ（Actions のボットなどは入れない）
   const list = await callAll(`/repos/${OWNER}/${r.name}/commits?author=${OWNER}&per_page=100`);
   for (const c of list) {
     commits.push({
@@ -61,7 +53,6 @@ for (const r of repos) {
   }
 }
 
-// 入口ページ（QC Workbench）からツール一覧と図を取り出す元の HTML
 const portalRes = await fetch(config.portalSource);
 if (!portalRes.ok) throw new Error(`${portalRes.status} ${config.portalSource}`);
 const portalHtml = await portalRes.text();
