@@ -5,9 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 
 const run = promisify(execFile);
-const script = new URL("../scripts/render.mjs", import.meta.url).pathname;
+const script = fileURLToPath(new URL("../scripts/render.mjs", import.meta.url));
 
 const portalHtml = `<p class="lead">品質管理のための計算ツール</p><script>
 const groups = { calc: { title: "計算" }, drill: { title: "問題集" } };
