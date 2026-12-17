@@ -47,8 +47,8 @@ const toWork = (r, url) => {
   };
 };
 const featured = [
-  ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url)),
-  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench" }
+  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench" },
+  ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url))
 ];
 const latest = data.repos
   .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))

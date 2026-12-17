@@ -57,9 +57,9 @@ async function render(data, config = {}) {
 const widthsOf = (md, prefix) => [...md.matchAll(new RegExp(`assets/${prefix}-[^"]+\\.svg\\?v=\\w+" width="([\\d.]+%)"`, "g"))].map(m => m[1]);
 const texts = s => [...s.matchAll(/data-text="([^"]*)"/g)].map(m => m[1]);
 
-test("並び順：リンク集、Works（固定と QC Workbench）、Latest、リポジトリ、Activity、Recently、支援リンク", async () => {
+test("並び順：リンク集、Works（QC Workbench と固定）、Latest、リポジトリ、Activity、Recently、支援リンク", async () => {
   const { md } = await render(makeData(), { pinned: ["tool-2"] });
-  const order = ["https://kotaooka.github.io/links/", "assets/works.svg", "assets/tile-tool-2-", "assets/tile-qc-workbench-", "assets/latest.svg", "assets/tile-tool-0-", "assets/repos.svg", "assets/activity.svg", "assets/recently.svg", "buymeacoffee"].map(k => md.indexOf(k));
+  const order = ["https://kotaooka.github.io/links/", "assets/works.svg", "assets/tile-qc-workbench-", "assets/tile-tool-2-", "assets/latest.svg", "assets/tile-tool-0-", "assets/repos.svg", "assets/activity.svg", "assets/recently.svg", "buymeacoffee"].map(k => md.indexOf(k));
   assert.ok(order.every(i => i >= 0), `欠けている部品がある: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
@@ -101,17 +101,17 @@ test("リンク集のカードはいちばん上。設定に無ければ出さ�
   assert.ok(!b.svgs["links.svg"]);
 });
 
-test("Works：1 件目は横幅いっぱい、残りは 2 列、端数は横幅いっぱい（QC Workbench を最後に含む）", async () => {
+test("Works：1 件目は横幅いっぱい、残りは 2 列、端数は横幅いっぱい（QC Workbench を先頭に含む）", async () => {
   for (const [pins, want] of [[[], ["100%"]], [["tool-0"], ["100%", "100%"]], [["tool-0", "tool-1"], ["100%", "50%", "50%"]], [["tool-0", "tool-1", "tool-2"], ["100%", "50%", "50%", "100%"]]]) {
     const { md } = await render(makeData({ repos: 4 }), { recentCount: 0, pinned: pins });
     assert.deepEqual(widthsOf(md, "tile"), want, `pinned ${pins.length}`);
-    assert.match(md, new RegExp(`tile-qc-workbench-${want.at(-1) === "100%" ? 840 : 412}\\.svg`));
+    assert.match(md, /tile-qc-workbench-840\.svg/);
   }
 });
 
-test("QC Workbench のカードは半分の幅でも名前を省略せず、URL を出さない", async () => {
+test("QC Workbench のカードは名前を省略せず、URL を出さない", async () => {
   const { svgs } = await render(makeData({ repos: 4 }), { recentCount: 0, pinned: ["tool-0", "tool-1"] });
-  const shown = texts(svgs["tile-qc-workbench-412.svg"]);
+  const shown = texts(svgs["tile-qc-workbench-840.svg"]);
   assert.ok(shown.includes("QC Workbench"), shown.join(" / "));
   assert.ok(!shown.some(t => t.includes("github.io")), shown.join(" / "));
 });
@@ -230,14 +230,14 @@ test("支援リンクの文言は DESIGN.md のまま", async () => {
   assert.match(md, /☕ 開発を応援する（Buy Me a Coffee）/);
 });
 
-test("pinned のリポジトリは作成日に関係なく先頭に出て、指定の URL へリンクする", async () => {
+test("pinned のリポジトリは作成日に関係なく QC Workbench の次に出て、指定の URL へリンクする", async () => {
   const data = makeData({ repos: 4 });
   data.repos.push({ name: "old-site", createdAt: day(500), language: "JavaScript", description: "古いサイト", url: "https://github.com/kotaooka/old-site", homepage: "", archived: false, pushedAt: NOW });
   const { md, svgs } = await render(data, { recentCount: 2, pinned: [{ repo: "old-site", url: "https://kotaooka.github.io/old-site/" }, "missing-repo"] });
   const tiles = [...md.matchAll(/<a href="([^"]+)"><img src="\.\/assets\/tile-([a-z0-9-]+)-(\d+)\.svg/g)].map(m => [m[1], m[2], m[3]]);
   assert.deepEqual(tiles, [
-    ["https://kotaooka.github.io/old-site/", "old-site", "840"],
     ["https://kotaooka.github.io/qc-workbench/", "qc-workbench", "840"],
+    ["https://kotaooka.github.io/old-site/", "old-site", "840"],
     ["https://github.com/kotaooka/tool-0", "tool-0", "412"],
     ["https://github.com/kotaooka/tool-1", "tool-1", "412"]
   ]);
@@ -246,5 +246,5 @@ test("pinned のリポジトリは作成日に関係なく先頭に出て、指�
 test("pinned に入れたリポジトリは Latest の側で重ねて出さない", async () => {
   const { md } = await render(makeData({ repos: 3 }), { recentCount: 3, pinned: ["tool-1"] });
   const keys = [...md.matchAll(/assets\/tile-([a-z0-9-]+)-\d+\.svg/g)].map(m => m[1]);
-  assert.deepEqual(keys, ["tool-1", "qc-workbench", "tool-0", "tool-2", "cpk-calc"]);
+  assert.deepEqual(keys, ["qc-workbench", "tool-1", "tool-0", "tool-2", "cpk-calc"]);
 });
