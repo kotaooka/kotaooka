@@ -107,23 +107,30 @@ ${c.front}
 
 const ENTER = `.in{animation:in .6s cubic-bezier(.05,.7,.1,1) both}@keyframes in{from{transform:translateY(8px)}}`;
 
+const PHONE = `
+.p{display:none}
+@media (max-width: 420px){.m{display:none}.p{display:inline}}`;
+
 function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
   return svg(Wd, H, label, {}, ts => {
     const ix = M + 18, s = 40, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
     const metaW = meta ? width(meta, "text", 12) + 16 : 0;
     const subLines = sub ? wrap(sub, "text", 13, right - tx, H > 110 ? 2 : 1) : [];
     const big = sub && Wd > 600 && H > 110 ? wrap(sub, "text", 26, right - tx, 2) : [];
-    const by = big.length > 1 ? 39 : big.length ? H / 2 - 6 : H / 2 + 11;
+    const by = big.length > 1 ? 39 : H / 2 - 6;
     const ty = subLines.length > 1 ? H / 2 - 12 : subLines.length ? H / 2 - 2 : H / 2 + 6;
+    const name = (size, y) => ts.text(title, { style: "bold", size, x: tx, y, fill: C.text, max: (Wd - tx - 24) * .95 });
+    const nameOnly = name(Wd > 600 ? 34 : 30, H / 2 + 11);
     return {
-      css: ENTER,
+      css: ENTER + (big.length ? PHONE : ""),
       body: `<g class="in">${iconBox(ix, iy, s, color)}
 ${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s / 2, y: H / 2 + 6.5, anchor: "middle", fill: "#fff" })}
 <g class="w">${ts.text(title, { style: "bold", size: 17, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
 ${subLines.map((l, i) => ts.text(l, { style: "text", size: 13, x: tx, y: ty + 21 + i * 19, fill: C.muted })).join("")}
 ${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
-<g class="n">${ts.text(title, { style: "bold", size: Wd > 600 && big.length < 2 ? 34 : 30, x: tx, y: by, fill: C.text, max: (Wd - tx - 24) * .95 })}
+<g class="n">${big.length ? `<g class="m">${name(big.length > 1 ? 30 : 34, by)}
 ${big.map((l, i) => ts.text(l, { style: "text", size: 26, x: tx, y: by + 33 + i * 31, fill: C.muted })).join("")}</g>
+<g class="p">${nameOnly}</g>` : nameOnly}</g>
 ${chevron(Wd - M - 18, H / 2, color)}</g>`
     };
   }, narrowPx);
