@@ -5,9 +5,10 @@
   "recentCount": 2,
   "recentExclude": ["links"],
   "pinned": [
-    { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" },
+    { "repo": "lyricz", "url": "https://kotaooka.github.io/lyricz/" },
+    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" },
     { "repo": "packet-orbit", "url": "https://kotaooka.github.io/packet-orbit/" },
-    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" }
+    { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" }
   ],
   "historyRows": 8,
   "support": "https://buymeacoffee.com/kotaooka",
