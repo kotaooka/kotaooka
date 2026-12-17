@@ -116,6 +116,16 @@ test("QC Workbench のカードは名前を省略せず、URL を出さない", 
   assert.ok(!shown.some(t => t.includes("github.io")), shown.join(" / "));
 });
 
+test("狭い画面では、横幅いっぱいのカードに名前と説明を出し、半分の幅のカードは名前だけにする", async () => {
+  const { svgs } = await render(makeData({ repos: 4 }), { recentCount: 0, pinned: ["tool-0", "tool-1"] });
+  const narrow = n => texts(svgs[n].split('<g class="n">')[1]);
+  const lead = texts(svgs["tile-qc-workbench-840.svg"].split('<g class="n">')[0]).at(-1);
+  const wide = narrow("tile-qc-workbench-840.svg");
+  assert.equal(wide[0], "QC Workbench");
+  assert.equal(wide.slice(1).join(""), lead);
+  assert.deepEqual(narrow("tile-tool-0-412.svg"), ["tool-0"]);
+});
+
 test("Latest：2 列、端数は横幅いっぱい。0 件なら見出しごと出さない", async () => {
   for (const [n, want] of [[1, ["100%"]], [2, ["50%", "50%"]], [3, ["50%", "50%", "100%"]]]) {
     const { md } = await render(makeData({ repos: 4 }), { recentCount: n });
