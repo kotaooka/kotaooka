@@ -112,6 +112,8 @@ function row(Wd, H, { title, sub, meta, color, glyph, label }, narrowPx) {
     const ix = M + 18, s = 40, iy = H / 2 - s / 2, tx = ix + s + 18, right = Wd - M - 40;
     const metaW = meta ? width(meta, "text", 12) + 16 : 0;
     const subLines = sub ? wrap(sub, "text", 13, right - tx, H > 110 ? 2 : 1) : [];
+    const big = sub && Wd > 600 && H > 110 ? wrap(sub, "text", 26, right - tx, 2) : [];
+    const by = big.length > 1 ? 39 : big.length ? H / 2 - 6 : H / 2 + 11;
     const ty = subLines.length > 1 ? H / 2 - 12 : subLines.length ? H / 2 - 2 : H / 2 + 6;
     return {
       css: ENTER,
@@ -120,7 +122,8 @@ ${ts.text(glyph, { style: "display", size: glyph.length > 2 ? 13 : 17, x: ix + s
 <g class="w">${ts.text(title, { style: "bold", size: 17, x: tx, y: ty, fill: C.text, max: right - tx - metaW })}
 ${subLines.map((l, i) => ts.text(l, { style: "text", size: 13, x: tx, y: ty + 21 + i * 19, fill: C.muted })).join("")}
 ${meta ? ts.text(meta, { style: "text", size: 12, x: right, y: ty, anchor: "end", fill: C.muted }) : ""}</g>
-<g class="n">${ts.text(title, { style: "bold", size: Wd > 600 ? 34 : 30, x: tx, y: H / 2 + 11, fill: C.text, max: (Wd - tx - 24) * .95 })}</g>
+<g class="n">${ts.text(title, { style: "bold", size: Wd > 600 && big.length < 2 ? 34 : 30, x: tx, y: by, fill: C.text, max: (Wd - tx - 24) * .95 })}
+${big.map((l, i) => ts.text(l, { style: "text", size: 26, x: tx, y: by + 33 + i * 31, fill: C.muted })).join("")}</g>
 ${chevron(Wd - M - 18, H / 2, color)}</g>`
     };
   }, narrowPx);
