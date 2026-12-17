@@ -109,6 +109,13 @@ test("Works：1 件目は横幅いっぱい、残りは 2 列、端数は横幅�
   }
 });
 
+test("QC Workbench のカードは半分の幅でも名前を省略せず、URL を出さない", async () => {
+  const { svgs } = await render(makeData({ repos: 4 }), { recentCount: 0, pinned: ["tool-0", "tool-1"] });
+  const shown = texts(svgs["tile-qc-workbench-412.svg"]);
+  assert.ok(shown.includes("QC Workbench"), shown.join(" / "));
+  assert.ok(!shown.some(t => t.includes("github.io")), shown.join(" / "));
+});
+
 test("Latest：2 列、端数は横幅いっぱい。0 件なら見出しごと出さない", async () => {
   for (const [n, want] of [[1, ["100%"]], [2, ["50%", "50%"]], [3, ["50%", "50%", "100%"]]]) {
     const { md } = await render(makeData({ repos: 4 }), { recentCount: n });

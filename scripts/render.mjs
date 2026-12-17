@@ -48,7 +48,7 @@ const toWork = (r, url) => {
 };
 const featured = [
   ...pins.map(p => toWork(repoByName[p.repo.toLowerCase()], p.url)),
-  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench", meta: config.portal.replace(/^https?:\/\//, "").replace(/\/$/, "") }
+  { name: "QC Workbench", desc: portalLead, open: config.portal, lang: "QC", key: "qc-workbench" }
 ];
 const latest = data.repos
   .filter(r => r.createdAt && !r.archived && !exclude.has(r.name.toLowerCase()) && !pinned.has(r.name.toLowerCase()))
