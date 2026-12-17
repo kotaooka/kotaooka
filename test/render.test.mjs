@@ -116,13 +116,15 @@ test("QC Workbench のカードは名前を省略せず、URL を出さない", 
   assert.ok(!shown.some(t => t.includes("github.io")), shown.join(" / "));
 });
 
-test("狭い画面では、横幅いっぱいのカードに名前と説明を出し、半分の幅のカードは名前だけにする", async () => {
+test("狭い画面では、横幅いっぱいのカードに名前と説明を出し、スマホの幅と半分の幅のカードは名前だけにする", async () => {
   const { svgs } = await render(makeData({ repos: 4 }), { recentCount: 0, pinned: ["tool-0", "tool-1"] });
   const narrow = n => texts(svgs[n].split('<g class="n">')[1]);
   const lead = texts(svgs["tile-qc-workbench-840.svg"].split('<g class="n">')[0]).at(-1);
-  const wide = narrow("tile-qc-workbench-840.svg");
-  assert.equal(wide[0], "QC Workbench");
-  assert.equal(wide.slice(1).join(""), lead);
+  const [mid, phone] = svgs["tile-qc-workbench-840.svg"].split('<g class="n">')[1].split('<g class="p">').map(texts);
+  assert.equal(mid[0], "QC Workbench");
+  assert.equal(mid.slice(1).join(""), lead);
+  assert.deepEqual(phone, ["QC Workbench"]);
+  assert.match(svgs["tile-qc-workbench-840.svg"], /\.p\{display:none\}\n@media \(max-width: 420px\)\{\.m\{display:none\}\.p\{display:inline\}\}/);
   assert.deepEqual(narrow("tile-tool-0-412.svg"), ["tool-0"]);
 });
 
