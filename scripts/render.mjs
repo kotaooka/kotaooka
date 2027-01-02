@@ -240,15 +240,12 @@ ${ts.text(r.message, { style: "text", size: 13, x: M + 44, y: y + 38, fill: C.mu
 function pairWidths(n) {
   return [...Array(n)].map((_, i) => i < n - (n % 2) ? 412 : 840);
 }
-function tileWidths(n) {
-  return [...Array(n)].map((_, i) => i === 0 || (i === n - 1 && (n - 1) % 2 === 1) ? 840 : 412);
-}
 
 const out = new URL("assets/", root);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const files = {};
-const featuredWidths = tileWidths(featured.length);
+const featuredWidths = pairWidths(featured.length);
 const latestWidths = pairWidths(latest.length);
 const links = (config.links || []).map(l => ({ ...l, key: l.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "link" }));
 const linkWidths = pairWidths(links.length);
