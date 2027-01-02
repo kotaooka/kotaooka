@@ -5,9 +5,10 @@
   "recentCount": 2,
   "recentExclude": ["links"],
   "pinned": [
-    { "repo": "packet-orbit", "url": "https://kotaooka.github.io/packet-orbit/" },
     { "repo": "lyricz", "url": "https://kotaooka.github.io/lyricz/" },
-    { "repo": "claude-synclight-led", "url": "https://kotaooka.github.io/claude-synclight-led/" },
+    { "repo": "ac-futatsuzuka-touge" },
+    { "repo": "ac-wada-touge" },
+    { "repo": "ponchi-to-drawing", "url": "https://github.com/kotaooka/ponchi-to-drawing" },
     { "repo": "app-dev-workflow", "url": "https://kotaooka.github.io/app-dev-workflow/" }
   ],
   "historyRows": 8,

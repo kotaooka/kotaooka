@@ -14,7 +14,7 @@ README の並びは、リンク集のカード（`profile.config.json` の `link
 
 Works・Latest・Repositories は README の段落（`<p>`）を分け、群のあいだに間隔をあける。
 
-Works には先頭に QC Workbench を置き、続けて `pinned` に書いたリポジトリを書いた順に並べる。Latest には公開リポジトリ（フォーク・アーカイブ・入口ページ・`pinned`・`recentExclude` を除く）を作成日の新しい順に `recentCount` 件出す（0 件なら見出しごと出さない）。QC Workbench に載っているものは入口ページの名前・説明・図を使い、載っていないものはリポジトリの説明文（GitHub の About）を出してリポジトリへリンクする（図の代わりに主な言語名）。Works は 1 件目が横幅いっぱい、残りは 2 列。Latest は 2 列。どちらも端数は横幅いっぱいにする。タイルの画像のファイル名には幅を入れる（`tile-car-log-412.svg`）。GitHub は画像を最大 5 分キャッシュするので、新しいリポジトリができてタイルの位置が入れ替わったとき、同じ名前のままだと古い形の画像が新しい枠に入って崩れるため。出したくないリポジトリは `profile.config.json` の `recentExclude` にリポジトリ名で書く。作成日に関係なく常に出したいリポジトリは `pinned` に `{ "repo": リポジトリ名, "url": リンク先 }` で書く（`url` を省くとリポジトリの Website、それも無ければリポジトリへリンク）。`pinned` に書いたものは Latest には重ねて出さない。公開リポジトリに無い名前は出さない。すぐ反映したいときは Actions の「update-profile」を手動で実行する。
+Works には先頭に QC Workbench を置き、続けて `pinned` に書いたリポジトリを書いた順に並べる。Latest には公開リポジトリ（フォーク・アーカイブ・入口ページ・`pinned`・`recentExclude` を除く）を作成日の新しい順に `recentCount` 件出す（0 件なら見出しごと出さない）。QC Workbench に載っているものは入口ページの名前・説明・図を使い、載っていないものはリポジトリの説明文（GitHub の About）を出してリポジトリへリンクする（図の代わりに主な言語名）。Works も Latest も 2 列で、端数は横幅いっぱいにする。タイルの画像のファイル名には幅を入れる（`tile-car-log-412.svg`）。GitHub は画像を最大 5 分キャッシュするので、新しいリポジトリができてタイルの位置が入れ替わったとき、同じ名前のままだと古い形の画像が新しい枠に入って崩れるため。出したくないリポジトリは `profile.config.json` の `recentExclude` にリポジトリ名で書く。作成日に関係なく常に出したいリポジトリは `pinned` に `{ "repo": リポジトリ名, "url": リンク先 }` で書く（`url` を省くとリポジトリの Website、それも無ければリポジトリへリンク）。`pinned` に書いたものは Latest には重ねて出さない。公開リポジトリに無い名前は出さない。すぐ反映したいときは Actions の「update-profile」を手動で実行する。
 
 ## 手元で動かす（PowerShell）
 
